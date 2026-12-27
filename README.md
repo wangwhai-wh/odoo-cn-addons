@@ -1,6 +1,6 @@
 # Odoo 20 中国本地化扩展集（odoo20-cn-addons）
 
-面向中国中小制造/贸易企业的一套 Odoo 20 扩展模块，覆盖**备案合规、收款对账、中国会计（含往来账簿成套查询）、增值税申报、销售成本与毛利预警、业务单据-凭证核对、产线 MES、仓储与物流（三仓拆分 / 盘点与不良品 / 线边配送与成品发货）、AI 运营中台、网站运营（备案页脚 + SEO/AEO/GEO）、固定资产管理**业务，全部在 Odoo 20（`20.0+e-20261121`）实库安装、造数据、跑通业务闭环后开源。
+面向中国中小制造/贸易企业的一套 Odoo 20 扩展模块，覆盖**备案合规、收款对账、中国会计（含往来账簿成套查询）、增值税申报、销售成本与毛利预警、业务单据-凭证核对、采购协同、产线 MES、仓储与物流（三仓拆分 / 盘点与不良品 / 线边配送与成品发货）、AI 运营中台、网站运营（备案页脚 + SEO/AEO/GEO）、固定资产管理**业务，全部在 Odoo 20（`20.0+e-20261121`）实库安装、造数据、跑通业务闭环后开源。
 
 - 仓库：<https://github.com/wangwhai-wh/odoo20-cn-addons>
 - 镜像：<https://gitee.com/wangwhai/odoo20-cn-addons>
@@ -31,6 +31,7 @@
 | `sale_order_cost` | 20.0.1.0.0 | sale_management | 报价/下单环节成本与毛利测算：行成本、订单成本、毛利与毛利率三态（正常/低毛利/亏本），亏本订单普通人员不可确认、主管可放行 |
 | `cn_account_reconcile` | 20.0.1.1.0 | account, stock, stock_account | 业务单据 ↔ 会计凭证成套核对：库存出入库单、收款单、折旧凭证与凭证金额核对，状态分一致/金额不符/仅草稿凭证/未出凭证，汇总与穿透跳转 |
 | `cn_cost_manufacturing` | 20.0.1.0.0 | account, stock, stock_account, mrp, mrp_account | 制造成本归集分摊：料工费归集、制费按工时占比分摊、联副产品按售价比例分摊、归集/分摊/完工结转三段成本凭证 |
+| `cn_purchase_flow` | 20.0.1.0.0 | purchase, account, l10n_cn_plus | 采购协同：请购单审批流转、审批后转采购订单、供应商冻结/信用额度内控、预付款凭证 |
 
 ## 快速安装
 
@@ -43,7 +44,7 @@ git clone https://github.com/wangwhai-wh/odoo20-cn-addons.git /opt/odoo-addons-s
 
 # 3. 按依赖顺序安装（示例库 <your-db>）
 python3 -m odoo -c /etc/odoo/odoo.conf -d <your-db> \
-  -i filing_management,filing_management_contract,filing_management_project,account_asset,l10n_cn_plus,filing_management_asset,cn_payment_collection,cn_vat_report,mes_pipeline,cn_warehouse,cn_warehouse_qc,cn_logistics,doubao_ai_manager,website_cn_icp,cn_website_seo,cn_wechat_login,sale_order_cost,cn_account_reconcile,cn_cost_manufacturing \
+  -i filing_management,filing_management_contract,filing_management_project,account_asset,l10n_cn_plus,filing_management_asset,cn_payment_collection,cn_vat_report,mes_pipeline,cn_warehouse,cn_warehouse_qc,cn_logistics,doubao_ai_manager,website_cn_icp,cn_website_seo,cn_wechat_login,sale_order_cost,cn_account_reconcile,cn_cost_manufacturing,cn_purchase_flow \
   --stop-after-init
 
 # 4. 升级某个模块
@@ -95,6 +96,7 @@ odoo20-cn-addons/
 ├── sale_order_cost/              # 销售订单成本与毛利预警
 ├── cn_account_reconcile/         # 业务单据-凭证核对
 ├── cn_cost_manufacturing/         # 制造成本归集分摊
+├── cn_purchase_flow/             # 采购协同：请购/审批/转单/预付/供应商内控
 └── docs/                         # 技术文档 / 使用指南 / 用户指南
 ```
 
@@ -121,6 +123,8 @@ odoo20-cn-addons/
 `cn_account_reconcile` 20.0.1.1.0 实库验证（2026-12-26）：156 行核对（一致 113 / 仅草稿 12 / 未出凭证 31 / 不符 0），单据合计 1,170,946.22、凭证合计 1,049,884.72、差异 121,061.50；未出凭证行源于上游库存计价凭证链路主数据（计价方法与存货/成本/差异科目映射）尚未配齐，属上游现状，非本模块缺陷。`l10n_cn_plus` 往来账簿补验：试算平衡期初 4,121,766.77、本期 6,510,422.28、期末 10,499,289.05，差额全 0、平衡；客商往来 2 户 44 笔合计 506,825.06。
 
 `cn_cost_manufacturing` 20.0.1.0.0 实库验证（2026-12-27，`<your-db>` 库）：成本归集单归集料工费，材料 1000、人工 300、制费 200（合计 1500）；主产品售价 1200、副产品售价 300，按售价比例 80%/20% 分摊 1200/300；自动生成归集、制费分摊、完工结转三段凭证，5001/5101 期末勾稽清零；中文语言包 96 条译文成对校验通过。材料归集取自已完成领料移动估价，人工 / 折旧联动与真实工单领料报工取数待后续接入。
+
+`cn_purchase_flow` 20.0.1.0.0 实库验证（2026-12-27，`<your-db>` 库）：请购单 PR/2026/0005 两行 2×120 + 5×22 = 350，审批通过后转采购订单 P00002，预付 300，凭证借 1123 预付账款 / 贷 1002.01 银行存款，借贷平衡；供应商内控三路径实测——冻结供应商拦截、超额 warn 留消息预警放行、超额 block 阻止下单。询价比价、补货规则、采购协议单据、入库暂估与到票冲抵留待后续。
 
 ## 许可
 
