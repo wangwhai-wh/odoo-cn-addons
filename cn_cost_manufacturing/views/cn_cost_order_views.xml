@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="view_cn_cost_order_list" model="ir.ui.view">
+            <field name="name">cn.cost.order.list</field>
+            <field name="model">cn.cost.order</field>
+            <field name="arch" type="xml">
+                <list string="制造成本归集单">
+                    <field name="name" string="编号"/>
+                    <field name="mrp_production_id" string="工单"/>
+                    <field name="product_id" string="产品"/>
+                    <field name="qty_producing" string="完工数量"/>
+                    <field name="work_hours" string="工时"/>
+                    <field name="direct_material" string="直接材料"/>
+                    <field name="direct_labor" string="直接人工"/>
+                    <field name="overhead" string="制造费用"/>
+                    <field name="total_cost" string="归集总成本"/>
+                    <field name="finished_cost" string="完工结转"/>
+                    <field name="wip_cost" string="在产品"/>
+                    <field name="state" string="状态" widget="badge"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="view_cn_cost_order_form" model="ir.ui.view">
+            <field name="name">cn.cost.order.form</field>
+            <field name="model">cn.cost.order</field>
+            <field name="arch" type="xml">
+                <form string="制造成本归集单">
+                    <header>
+                        <button name="action_collect" string="归集材料" type="object"
+                                class="btn-secondary" invisible="state == 'posted'"/>
+                        <button name="action_allocate" string="分摊成本" type="object"
+                                class="btn-secondary" invisible="state == 'posted'"/>
+                        <button name="action_post" string="生成结转凭证" type="object"
+                                class="btn-primary" invisible="state == 'posted'"/>
+                        <button name="action_view_moves" string="查看凭证" type="object"
+                                class="btn-secondary" invisible="state != 'posted'"/>
+                        <field name="state" widget="statusbar"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_title">
+                            <field name="name" readonly="1"/>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="mrp_production_id"/>
+                                <field name="date"/>
+                                <field name="product_id" readonly="1"/>
+                                <field name="bom_id" readonly="1"/>
+                            </group>
+                            <group>
+                                <field name="qty_producing"/>
+                                <field name="work_hours"/>
+                                <field name="company_id" groups="base.group_multi_company"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="成本归集">
+                                <group>
+                                    <group>
+                                        <field name="direct_material"/>
+                                        <field name="direct_labor"/>
+                                        <field name="overhead"/>
+                                    </group>
+                                    <group>
+                                        <field name="total_cost" readonly="1"/>
+                                        <field name="finished_cost"/>
+                                        <field name="wip_cost" readonly="1"/>
+                                    </group>
+                                </group>
+                                <field name="allocation_line_ids">
+                                    <list>
+                                        <field name="sequence" widget="handle"/>
+                                        <field name="product_id"/>
+                                        <field name="qty"/>
+                                        <field name="sale_price" string="预计售价"/>
+                                        <field name="sales_value" readonly="1"/>
+                                        <field name="share_pct" readonly="1" string="分摊比例%"/>
+                                        <field name="allocated_cost" readonly="1" string="分摊成本"/>
+                                    </list>
+                                </field>
+                            </page>
+                            <page string="科目配置">
+                                <group>
+                                    <field name="account_raw_id" string="原材料科目"/>
+                                    <field name="account_wip_id" string="生产成本科目"/>
+                                    <field name="account_overhead_id" string="制造费用科目"/>
+                                    <field name="account_finished_id" string="库存商品科目"/>
+                                    <field name="account_labor_id" string="应付职工薪酬科目"/>
+                                    <field name="account_overhead_src_id" string="制费来源科目"/>
+                                    <field name="journal_id"/>
+                                </group>
+                            </page>
+                            <page string="备注">
+                                <field name="note" nolabel="1"/>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids"/>
+                        <field name="activity_ids"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_cn_cost_order" model="ir.actions.act_window">
+            <field name="name">制造成本归集单</field>
+            <field name="res_model">cn.cost.order</field>
+            <field name="view_mode">list,form</field>
+            <field name="context">{'default_state': 'draft'}</field>
+        </record>
+
+        <menuitem id="menu_cn_cost_root" name="制造成本" parent="account.menu_finance" sequence="55"
+                  groups="account.group_account_invoice"/>
+        <menuitem id="menu_cn_cost_order" name="成本归集单" parent="menu_cn_cost_root" sequence="1"
+                  action="action_cn_cost_order"/>
+
+    </data>
+</odoo>
