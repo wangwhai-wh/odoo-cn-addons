@@ -1,0 +1,3 @@
+id,name,model_id,group_id/id,operation,domain
+access_cn_cost_order,制造成本归集单,cn.cost.order,account.group_account_invoice,crud,
+access_cn_cost_allocation,成本分摊行,cn.cost.allocation,account.group_account_invoice,r,
