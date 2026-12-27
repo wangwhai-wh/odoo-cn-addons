@@ -1,3 +1,3 @@
 id,name,model_id,group_id/id,operation,domain
 access_cn_purchase_request,采购请购单,cn.purchase.request,account.group_account_invoice,crud,
-access_cn_purchase_request_line,请购明细行,cn.purchase.request.line,account.group_account_invoice,r,
+access_cn_purchase_request_line,请购明细行,cn.purchase.request.line,account.group_account_invoice,crud,

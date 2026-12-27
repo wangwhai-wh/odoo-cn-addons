@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 {
     "name": "采购协同 (cn_purchase_flow)",
-    "version": "20.0.1.0.0",
+    "version": "20.0.1.0.1",
     "author": "Custom (cn_purchase_flow)",
     "category": "Accounting/Localizations",
     "summary": "请购申请与审批、供应商内控（冻结/信用额度警告或阻止）、预付款凭证链路，审批后转采购订单",

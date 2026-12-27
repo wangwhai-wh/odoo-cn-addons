@@ -135,6 +135,7 @@ class CnPurchaseRequest(models.Model):
                 "date_order": rec.date,
                 "order_line": order_lines,
                 "note": rec.note,
+                "cn_purchase_request_id": rec.id,
             })
             rec.po_order_id = po.id
             rec.state = "converted"
