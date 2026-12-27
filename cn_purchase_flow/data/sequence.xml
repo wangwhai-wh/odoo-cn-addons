@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <record id="seq_cn_purchase_request" model="ir.sequence">
+            <field name="name">采购请购单</field>
+            <field name="code">cn.purchase.request</field>
+            <field name="prefix">PR/%(year)s/</field>
+            <field name="padding">4</field>
+            <field name="company_id" ref="base.main_company"/>
+        </record>
+
+    </data>
+</odoo>
