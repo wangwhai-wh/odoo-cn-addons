@@ -1,1 +1,526 @@
-"# Translation of Odoo Server.\n# This file contains the translation of the following modules:\n# \t* cn_purchase_flow\n#\nmsgid \"\"\nmsgstr \"\"\n\"Project-Id-Version: Odoo Server 20.0-20261217\\n\"\n\"Report-Msgid-Bugs-To: \\n\"\n\"POT-Creation-Date: 2026-12-27 05:05+0000\\n\"\n\"PO-Revision-Date: 2026-12-27 05:05+0000\\n\"\n\"Last-Translator: \\n\"\n\"Language-Team: \\n\"\n\"MIME-Version: 1.0\\n\"\n\"Content-Type: text/plain; charset=UTF-8\\n\"\n\"Content-Transfer-Encoding: \\n\"\n\"Plural-Forms: \\n\"\n\n#. module: cn_purchase_flow\n#: model:ir.module.module,description:base.module_cn_purchase_flow\nmsgid \"\"\n\"\\n\"\n\"采购协同（cn_purchase_flow）\\n\"\n\"================================\\n\"\n\"\\n\"\n\"在标准 purchase 之上补一层中国习惯的采购协同流程：\\n\"\n\"\\n\"\n\"* **请购单**：部门/申请人/建议供应商/协议编号/明细行，提交审批、驳回；\\n\"\n\"* **转采购订单**：审批通过后按请购行生成标准采购订单并回链；\\n\"\n\"* **供应商内控**：冻结供应商禁止转单；信用额度按策略警告或阻止；\\n\"\n\"* **预付款凭证**：采购订单预付生成预付账款凭证，兼容中国凭证审核态。\\n\"\n\"\\n\"\n\"科目映射（企业准则 cn_large_bis）\\n\"\n\"--------------------------------\\n\"\n\"* 预付款：借 1123 预付账款 / 贷 银行存款；\\n\"\n\"* 到票结算：原生采购账单确认后冲抵预付（原生流程，本模块回链预付凭证）。\\n\"\n\"\\n\"\n\"边界：询价比价、补货规则自动触发采购申请、采购协议合同单据、入库暂估凭证\\n\"\n\"属后续采购/MRP 链路，本模块不重复实现。\\n\"\nmsgstr \"\""
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* cn_purchase_flow
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261217\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-27 05:05+0000\n"
+"PO-Revision-Date: 2026-12-27 05:05+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: cn_purchase_flow
+#: model:ir.module.module,description:base.module_cn_purchase_flow
+msgid ""
+"\n"
+"采购协同（cn_purchase_flow）\n"
+"================================\n"
+"\n"
+"在标准 purchase 之上补一层中国习惯的采购协同流程：\n"
+"\n"
+"* **请购单**：部门/申请人/建议供应商/协议编号/明细行，提交审批、驳回；\n"
+"* **转采购订单**：审批通过后按请购行生成标准采购订单并回链；\n"
+"* **供应商内控**：冻结供应商禁止转单；信用额度按策略警告或阻止；\n"
+"* **预付款凭证**：采购订单预付生成预付账款凭证，兼容中国凭证审核态。\n"
+"\n"
+"科目映射（企业准则 cn_large_bis）\n"
+"--------------------------------\n"
+"* 预付款：借 1123 预付账款 / 贷 银行存款；\n"
+"* 到票结算：原生采购账单确认后冲抵预付（原生流程，本模块回链预付凭证）。\n"
+"\n"
+"边界：询价比价、补货规则自动触发采购申请、采购协议合同单据、入库暂估凭证\n"
+"属后续采购/MRP 链路，本模块不重复实现。\n"
+msgstr ""
+
+#. module: cn_purchase_flow
+#: model:ir.model.fields,field_description:cn_purchase_flow.field_cn_purchase_request__message_needaction
+msgid "Action Needed"
+msgstr ""
+
+#. module: cn_purchase_flow
+#: model:ir.model.fields,field_description:cn_purchase_flow.field_cn_purchase_request__activity_ids
+msgid "Activities"
+msgstr ""
+
+#. module: cn_purchase_flow
+#: model:ir.model.fields,field_description:cn_purchase_flow.field_cn_purchase_request__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr ""
+
+#. module: cn_purchase_flow
+#: model:ir.model.fields,field_description:cn_purchase_flow.field_cn_purchase_request__activity_plans_ids
+msgid "Activity Plans"
+msgstr ""
+
+#. module: cn_purchase_flow
+#: model:ir.model.fields,field_description:cn_purchase_flow.field_cn_purchase_request__activity_state
+msgid "Activity State"
+msgstr ""
+
+#. module: cn_purchase_flow
+#: model:ir.model.fields,field_description:cn_purchase_flow.field_cn_purchase_request__activity_type_icon
+msgid "Activity Type Icon"
+msgstr ""
+
+#. module: cn_purchase_flow
+#: model:ir.model.fields,field_description:cn_purchase_flow.field_cn_purchase_request__message_attachment_count
+msgid "Attachment Count"
+msgstr ""
+
+#. module: cn_purchase_flow
+#: model:ir.model,name:cn_purchase_flow.model_res_partner
+msgid "Contact"
+msgstr ""
+
+#. module: cn_purchase_flow
+#: model:ir.model.fields,field_description:cn_purchase_flow.field_cn_purchase_request__create_uid
+#: model:ir.model.fields,field_description:cn_purchase_flow.field_cn_purchase_request_line__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: cn_purchase_flow
+#: model:ir.model.fields,field_description:cn_purchase_flow.field_cn_purchase_request__create_date
+#: model:ir.model.fields,field_description:cn_purchase_flow.field_cn_purchase_request_line__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: cn_purchase_flow
+#: model:ir.model.fields,field_description:cn_purchase_flow.field_account_move__display_name
+#: model:ir.model.fields,field_description:cn_purchase_flow.field_cn_purchase_request__display_name
+#: model:ir.model.fields,field_description:cn_purchase_flow.field_cn_purchase_request_line__display_name
+#: model:ir.model.fields,field_description:cn_purchase_flow.field_purchase_order__display_name
+#: model:ir.model.fields,field_description:cn_purchase_flow.field_res_partner__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: cn_purchase_flow
+#: model:ir.model.fields,field_description:cn_purchase_flow.field_cn_purchase_request__message_follower_ids
+msgid "Followers"
+msgstr ""
+
+#. module: cn_purchase_flow
+#: model:ir.model.fields,field_description:cn_purchase_flow.field_cn_purchase_request__message_partner_ids
+msgid "Followers (Partners)"
+msgstr ""
+
+#. module: cn_purchase_flow
+#: model:ir.model.fields,field_description:cn_purchase_flow.field_cn_purchase_request__has_message
+msgid "Has Message"
+msgstr ""
+
+#. module: cn_purchase_flow
+#: model:ir.model.fields,field_description:cn_purchase_flow.field_account_move__id
+#: model:ir.model.fields,field_description:cn_purchase_flow.field_cn_purchase_request__id
+#: model:ir.model.fields,field_description:cn_purchase_flow.field_cn_purchase_request_line__id
+#: model:ir.model.fields,field_description:cn_purchase_flow.field_purchase_order__id
+#: model:ir.model.fields,field_description:cn_purchase_flow.field_res_partner__id
+msgid "ID"
+msgstr ""
+
+#. module: cn_purchase_flow
+#: model:ir.model.fields,field_description:cn_purchase_flow.field_cn_purchase_request__activity_exception_icon
+msgid "Icon"
+msgstr ""
+
+#. module: cn_purchase_flow
+#: model:ir.model.fields,help:cn_purchase_flow.field_cn_purchase_request__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr ""
+
+#. module: cn_purchase_flow
+#: model:ir.model.fields,help:cn_purchase_flow.field_cn_purchase_request__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr ""
+
+#. module: cn_purchase_flow
+#: model:ir.model.fields,help:cn_purchase_flow.field_cn_purchase_request__message_has_error
+#: model:ir.model.fields,help:cn_purchase_flow.field_cn_purchase_request__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr ""
+
+#. module: cn_purchase_flow
+#: model:ir.model.fields,field_description:cn_purchase_flow.field_cn_purchase_request__message_is_follower
+msgid "Is Follower"
+msgstr ""
+
+#. module: cn_purchase_flow
+#: model:ir.model,name:cn_purchase_flow.model_account_move
+msgid "Journal Entry"
+msgstr ""
+
+#. module: cn_purchase_flow
+#: model:ir.model.fields,field_description:cn_purchase_flow.field_cn_purchase_request__write_uid
+#: model:ir.model.fields,field_description:cn_purchase_flow.field_cn_purchase_request_line__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: cn_purchase_flow
+#: model:ir.model.fields,field_description:cn_purchase_flow.field_cn_purchase_request__write_date
+#: model:ir.model.fields,field_description:cn_purchase_flow.field_cn_purchase_request_line__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: cn_purchase_flow
+#: model:ir.model.fields,help:cn_purchase_flow.field_cn_purchase_request__activity_type_icon
+msgid "Material Symbols icon e.g. checklist"
+msgstr ""
+
+#. module: cn_purchase_flow
+#: model:ir.model.fields,field_description:cn_purchase_flow.field_cn_purchase_request__message_has_error
+msgid "Message Delivery error"
+msgstr ""
+
+#. module: cn_purchase_flow
+#: model:ir.model.fields,field_description:cn_purchase_flow.field_cn_purchase_request__message_ids
+msgid "Messages"
+msgstr ""
+
+#. module: cn_purchase_flow
+#: model:ir.model.fields,field_description:cn_purchase_flow.field_cn_purchase_request__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr ""
+
+#. module: cn_purchase_flow
+#: model:ir.model.fields,field_description:cn_purchase_flow.field_cn_purchase_request__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr ""
+
+#. module: cn_purchase_flow
+#: model:ir.model.fields,field_description:cn_purchase_flow.field_cn_purchase_request__activity_summary
+msgid "Next Activity Summary"
+msgstr ""
+
+#. module: cn_purchase_flow
+#: model:ir.model.fields,field_description:cn_purchase_flow.field_cn_purchase_request__activity_type_id
+msgid "Next Activity Type"
+msgstr ""
+
+#. module: cn_purchase_flow
+#: model:ir.model.fields,field_description:cn_purchase_flow.field_cn_purchase_request__message_needaction_counter
+msgid "Number of Actions"
+msgstr ""
+
+#. module: cn_purchase_flow
+#: model:ir.model.fields,field_description:cn_purchase_flow.field_cn_purchase_request__message_has_error_counter
+msgid "Number of errors"
+msgstr ""
+
+#. module: cn_purchase_flow
+#: model:ir.model.fields,help:cn_purchase_flow.field_cn_purchase_request__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr ""
+
+#. module: cn_purchase_flow
+#: model:ir.model.fields,help:cn_purchase_flow.field_cn_purchase_request__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr ""
+
+#. module: cn_purchase_flow
+#: model:ir.model,name:cn_purchase_flow.model_purchase_order
+msgid "Purchase Order"
+msgstr ""
+
+#. module: cn_purchase_flow
+#: model:ir.model.fields,field_description:cn_purchase_flow.field_cn_purchase_request__rating_ids
+msgid "Ratings"
+msgstr ""
+
+#. module: cn_purchase_flow
+#: model:ir.model.fields,field_description:cn_purchase_flow.field_cn_purchase_request__activity_user_id
+msgid "Responsible User"
+msgstr ""
+
+#. module: cn_purchase_flow
+#: model:ir.model.fields,field_description:cn_purchase_flow.field_cn_purchase_request__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr ""
+
+#. module: cn_purchase_flow
+#: model:ir.model.fields,help:cn_purchase_flow.field_cn_purchase_request__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+
+#. module: cn_purchase_flow
+#: model:ir.model.fields,help:cn_purchase_flow.field_cn_purchase_request__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr ""
+
+#. module: cn_purchase_flow
+#: model:ir.model.fields,field_description:cn_purchase_flow.field_cn_purchase_request__journal_id
+#: model_terms:ir.ui.view,arch_db:cn_purchase_flow.view_cn_purchase_request_form
+msgid "付款日记账"
+msgstr ""
+
+#. module: cn_purchase_flow
+#: model:ir.model.fields,field_description:cn_purchase_flow.field_res_partner__cn_control_policy
+#: model:ir.model.fields,field_description:cn_purchase_flow.field_res_users__cn_control_policy
+msgid "信用额度策略"
+msgstr ""
+
+#. module: cn_purchase_flow
+#: model:ir.model.fields,field_description:cn_purchase_flow.field_cn_purchase_request__company_id
+msgid "公司"
+msgstr ""
+
+#. module: cn_purchase_flow
+#: model:ir.model.fields,field_description:cn_purchase_flow.field_res_partner__cn_control_note
+#: model:ir.model.fields,field_description:cn_purchase_flow.field_res_users__cn_control_note
+msgid "冻结/内控说明"
+msgstr ""
+
+#. module: cn_purchase_flow
+#: model:ir.model.fields,field_description:cn_purchase_flow.field_res_partner__cn_supplier_blocked
+#: model:ir.model.fields,field_description:cn_purchase_flow.field_res_users__cn_supplier_blocked
+msgid "冻结供应商"
+msgstr ""
+
+#. module: cn_purchase_flow
+#: model:ir.model.fields,help:cn_purchase_flow.field_res_partner__cn_supplier_blocked
+#: model:ir.model.fields,help:cn_purchase_flow.field_res_users__cn_supplier_blocked
+msgid "冻结后禁止由请购单转采购订单。"
+msgstr ""
+
+#. module: cn_purchase_flow
+#: model:ir.model.fields,field_description:cn_purchase_flow.field_cn_purchase_request__agreement_no
+#: model_terms:ir.ui.view,arch_db:cn_purchase_flow.view_cn_purchase_request_list
+msgid "协议编号"
+msgstr ""
+
+#. module: cn_purchase_flow
+#: model:ir.model.fields,field_description:cn_purchase_flow.field_cn_purchase_request__note
+#: model:ir.model.fields,field_description:cn_purchase_flow.field_cn_purchase_request_line__remark
+msgid "备注"
+msgstr ""
+
+#. module: cn_purchase_flow
+#: model_terms:ir.ui.view,arch_db:cn_purchase_flow.view_cn_purchase_request_form
+msgid "审批通过"
+msgstr ""
+
+#. module: cn_purchase_flow
+#: model:ir.model.fields.selection,name:cn_purchase_flow.selection__cn_purchase_request__state__approved
+msgid "已审批"
+msgstr ""
+
+#. module: cn_purchase_flow
+#: model:ir.model.fields.selection,name:cn_purchase_flow.selection__cn_purchase_request__state__converted
+msgid "已转采购订单"
+msgstr ""
+
+#. module: cn_purchase_flow
+#: model:ir.model.fields.selection,name:cn_purchase_flow.selection__cn_purchase_request__state__rejected
+msgid "已驳回"
+msgstr ""
+
+#. module: cn_purchase_flow
+#: model:ir.model.fields,field_description:cn_purchase_flow.field_cn_purchase_request__currency_id
+#: model:ir.model.fields,field_description:cn_purchase_flow.field_cn_purchase_request_line__currency_id
+msgid "币种"
+msgstr ""
+
+#. module: cn_purchase_flow
+#: model:ir.model.fields,field_description:cn_purchase_flow.field_cn_purchase_request_line__sequence
+msgid "序号"
+msgstr ""
+
+#. module: cn_purchase_flow
+#: model:ir.model.fields,field_description:cn_purchase_flow.field_cn_purchase_request__partner_id
+#: model_terms:ir.ui.view,arch_db:cn_purchase_flow.view_cn_purchase_request_list
+msgid "建议供应商"
+msgstr ""
+
+#. module: cn_purchase_flow
+#: model:ir.model.fields,field_description:cn_purchase_flow.field_cn_purchase_request_line__qty
+msgid "数量"
+msgstr ""
+
+#. module: cn_purchase_flow
+#: model:ir.model.fields,field_description:cn_purchase_flow.field_cn_purchase_request__prepay_amount
+msgid "本次预付"
+msgstr ""
+
+#. module: cn_purchase_flow
+#: model_terms:ir.ui.view,arch_db:cn_purchase_flow.view_cn_purchase_request_form
+msgid "查看凭证"
+msgstr ""
+
+#. module: cn_purchase_flow
+#: model_terms:ir.ui.view,arch_db:cn_purchase_flow.view_cn_purchase_request_form
+msgid "查看采购订单"
+msgstr ""
+
+#. module: cn_purchase_flow
+#: model:ir.model.fields,field_description:cn_purchase_flow.field_cn_purchase_request_line__product_id
+msgid "物料"
+msgstr ""
+
+#. module: cn_purchase_flow
+#: model:ir.model.fields,field_description:cn_purchase_flow.field_cn_purchase_request__state
+#: model_terms:ir.ui.view,arch_db:cn_purchase_flow.view_cn_purchase_request_list
+msgid "状态"
+msgstr ""
+
+#. module: cn_purchase_flow
+#: model_terms:ir.ui.view,arch_db:cn_purchase_flow.view_cn_purchase_request_form
+msgid "生成预付凭证"
+msgstr ""
+
+#. module: cn_purchase_flow
+#: model:ir.model.fields,field_description:cn_purchase_flow.field_cn_purchase_request__requested_by
+#: model_terms:ir.ui.view,arch_db:cn_purchase_flow.view_cn_purchase_request_list
+msgid "申请人"
+msgstr ""
+
+#. module: cn_purchase_flow
+#: model:ir.model.fields,field_description:cn_purchase_flow.field_cn_purchase_request__move_ids
+msgid "相关凭证"
+msgstr ""
+
+#. module: cn_purchase_flow
+#: model_terms:ir.ui.view,arch_db:cn_purchase_flow.view_cn_purchase_request_form
+msgid "科目与备注"
+msgstr ""
+
+#. module: cn_purchase_flow
+#: model:ir.model.fields,field_description:cn_purchase_flow.field_cn_purchase_request__name
+#: model_terms:ir.ui.view,arch_db:cn_purchase_flow.view_cn_purchase_request_list
+msgid "编号"
+msgstr ""
+
+#. module: cn_purchase_flow
+#: model:ir.model.fields.selection,name:cn_purchase_flow.selection__cn_purchase_request__state__draft
+msgid "草稿"
+msgstr ""
+
+#. module: cn_purchase_flow
+#: model:ir.model.fields,field_description:cn_purchase_flow.field_cn_purchase_request_line__request_id
+#: model:ir.ui.menu,name:cn_purchase_flow.menu_cn_purchase_request
+msgid "请购单"
+msgstr ""
+
+#. module: cn_purchase_flow
+#: model:ir.model.fields,field_description:cn_purchase_flow.field_cn_purchase_request__date
+#: model_terms:ir.ui.view,arch_db:cn_purchase_flow.view_cn_purchase_request_list
+msgid "请购日期"
+msgstr ""
+
+#. module: cn_purchase_flow
+#: model:ir.model.fields,field_description:cn_purchase_flow.field_cn_purchase_request__line_ids
+#: model_terms:ir.ui.view,arch_db:cn_purchase_flow.view_cn_purchase_request_form
+msgid "请购明细"
+msgstr ""
+
+#. module: cn_purchase_flow
+#: model:ir.model,name:cn_purchase_flow.model_cn_purchase_request_line
+msgid "请购明细行"
+msgstr ""
+
+#. module: cn_purchase_flow
+#: model:ir.module.module,summary:base.module_cn_purchase_flow
+msgid "请购申请与审批、供应商内控（冻结/信用额度警告或阻止）、预付款凭证链路，审批后转采购订单"
+msgstr ""
+
+#. module: cn_purchase_flow
+#: model:ir.model.fields,field_description:cn_purchase_flow.field_cn_purchase_request__amount_total
+#: model_terms:ir.ui.view,arch_db:cn_purchase_flow.view_cn_purchase_request_list
+msgid "请购金额"
+msgstr ""
+
+#. module: cn_purchase_flow
+#: model:ir.model.fields.selection,name:cn_purchase_flow.selection__res_partner__cn_control_policy__warn
+msgid "超额度仅警告"
+msgstr ""
+
+#. module: cn_purchase_flow
+#: model:ir.model.fields.selection,name:cn_purchase_flow.selection__res_partner__cn_control_policy__block
+msgid "超额度阻止下单"
+msgstr ""
+
+#. module: cn_purchase_flow
+#: model_terms:ir.ui.view,arch_db:cn_purchase_flow.view_cn_purchase_request_form
+msgid "转采购订单"
+msgstr ""
+
+#. module: cn_purchase_flow
+#: model:ir.model.fields,field_description:cn_purchase_flow.field_cn_purchase_request__department
+#: model_terms:ir.ui.view,arch_db:cn_purchase_flow.view_cn_purchase_request_list
+msgid "部门"
+msgstr ""
+
+#. module: cn_purchase_flow
+#: model_terms:ir.ui.view,arch_db:cn_purchase_flow.view_cn_partner_control_form
+msgid "采购内控"
+msgstr ""
+
+#. module: cn_purchase_flow
+#: model:ir.ui.menu,name:cn_purchase_flow.menu_cn_purchase_root
+msgid "采购协同"
+msgstr ""
+
+#. module: cn_purchase_flow
+#: model:ir.module.module,shortdesc:base.module_cn_purchase_flow
+msgid "采购协同 (cn_purchase_flow)"
+msgstr ""
+
+#. module: cn_purchase_flow
+#: model:ir.model.fields,field_description:cn_purchase_flow.field_cn_purchase_request__po_order_id
+msgid "采购订单"
+msgstr ""
+
+#. module: cn_purchase_flow
+#: model:ir.actions.act_window,name:cn_purchase_flow.action_cn_purchase_request
+#: model:ir.model,name:cn_purchase_flow.model_cn_purchase_request
+#: model:ir.model.fields,field_description:cn_purchase_flow.field_account_bank_statement_line__cn_purchase_request_id
+#: model:ir.model.fields,field_description:cn_purchase_flow.field_account_move__cn_purchase_request_id
+#: model:ir.model.fields,field_description:cn_purchase_flow.field_purchase_order__cn_purchase_request_id
+#: model_terms:ir.ui.view,arch_db:cn_purchase_flow.view_cn_purchase_request_form
+#: model_terms:ir.ui.view,arch_db:cn_purchase_flow.view_cn_purchase_request_list
+msgid "采购请购单"
+msgstr ""
+
+#. module: cn_purchase_flow
+#: model:ir.model.fields,field_description:cn_purchase_flow.field_cn_purchase_request_line__amount
+msgid "金额"
+msgstr ""
+
+#. module: cn_purchase_flow
+#: model:ir.model.fields,field_description:cn_purchase_flow.field_cn_purchase_request__account_bank_id
+#: model_terms:ir.ui.view,arch_db:cn_purchase_flow.view_cn_purchase_request_form
+msgid "银行存款科目"
+msgstr ""
+
+#. module: cn_purchase_flow
+#: model:ir.model.fields,field_description:cn_purchase_flow.field_cn_purchase_request_line__date_need
+msgid "需求日期"
+msgstr ""
+
+#. module: cn_purchase_flow
+#: model:ir.model.fields,field_description:cn_purchase_flow.field_cn_purchase_request__prepay_move_id
+msgid "预付凭证"
+msgstr ""
+
+#. module: cn_purchase_flow
+#: model:ir.model.fields,field_description:cn_purchase_flow.field_cn_purchase_request__account_prepay_id
+#: model_terms:ir.ui.view,arch_db:cn_purchase_flow.view_cn_purchase_request_form
+msgid "预付账款科目"
+msgstr ""
+
+#. module: cn_purchase_flow
+#: model:ir.model.fields,field_description:cn_purchase_flow.field_cn_purchase_request_line__price_unit
+msgid "预估单价"
+msgstr ""
+
+#. module: cn_purchase_flow
+#: model_terms:ir.ui.view,arch_db:cn_purchase_flow.view_cn_purchase_request_form
+msgid "驳回"
+msgstr ""

@@ -1,5 +1,17 @@
 # 变更记录
 
+## v1.13.0 — 采购协同（cn_purchase_flow 2026-12-27）
+
+### 新模块 `cn_purchase_flow 20.0.1.0.0`（depends purchase, account, l10n_cn_plus）
+
+- **请购单 `cn.purchase.request`**：申请人 / 部门 / 建议供应商 / 协议编号 / 明细行；状态 draft → approved → rejected / converted；编号序列 PR/年/序号。
+- **请购明细行 `cn.purchase.request.line`**：物料、数量、预估单价、金额（数量 × 单价）、需求日期、备注；金额按明细自动汇总。
+- **供应商内控**：`res.partner` 扩展 `cn_supplier_blocked`（冻结）、`cn_control_policy`（仅警告 warn / 阻止 block）、`cn_control_note`；冻结供应商审批与转单直接拦截；信用额度复用原生 `credit_limit` 与已用信用 `credit`，超额时 warn 记 chatter 预警放行、block 抛错阻止下单。
+- **转采购订单**：审批通过后按请购行生成标准 `purchase.order` 并回链，已转单禁止重复转单；`purchase.order` / `account.move` 扩展 `cn_purchase_request_id`。
+- **预付款凭证**：填预付金额后生成凭证，借 1123 预付账款 / 贷银行存款（日记账默认科目）；兼容 `l10n_cn_plus` 凭证审核态，需他人审核后才过账，否则留草稿。
+- **实库验证（<your-db>，2026-12-27）**：请购单 PR/2026/0005，两行 2×120 + 5×22 = 350；转采购订单 P00002，预付 300，凭证借 1123 / 贷 1002.01，借贷平衡；内控三路径——冻结拦截、超额 warn 留 1 条预警、超额 block 拦截，测试后供应商设置已还原；中文语言包 91 条译文成对、引号配对 BAD 0。
+- **边界**：询价比价、补货规则自动触发、采购协议单据、价格表（复用原生 supplierinfo）、入库暂估（GRIR / 应付暂估）与到票冲抵链路留待后续。
+
 ## v1.12.0 — 制造成本归集分摊（cn_cost_manufacturing 2026-12-27）
 
 ### 新模块 `cn_cost_manufacturing 20.0.1.0.0`（depends account, stock, stock_account, mrp, mrp_account）
