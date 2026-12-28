@@ -17,7 +17,7 @@ msgstr ""
 
 #. module: filing_management
 #: model:ir.module.module,shortdesc:base.module_filing_management
-msgid "Filing Management"
+msgid "Website Filing Management"
 msgstr "备案管理"
 
 #. module: filing_management

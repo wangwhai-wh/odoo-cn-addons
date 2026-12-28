@@ -7,7 +7,8 @@
                 Chinese company website, as mainland hosting compliance requires, without touching templates.
             </p>
             <p class="text-center text-muted">
-                Odoo 20 - Community and Enterprise - License LGPL-3 - Depends on <b>Filing Management</b>
+                Odoo 20 - Community and Enterprise - License LGPL-3 - Depends on <b>Website</b> and <b>Website Filing
+                Management</b>
             </p>
         </div>
     </div>
@@ -39,6 +40,26 @@
     </div>
 
     <div class="row mt-4">
+        <div class="col-12">
+            <h3>Where it sits in Website</h3>
+            <p style="font-size:15px; line-height:1.7;">The module does not add a new application. It plugs into the
+                Website app you already run, at three points:</p>
+            <ul style="font-size:15px; line-height:1.7;">
+                <li><b>Website - Configuration - Filing Information.</b> A dedicated list of your websites with the
+                    four filing fields, so a marketing user can maintain the numbers without editing the website
+                    record in developer mode.</li>
+                <li><b>Website - Settings - Website - Filing Information tab.</b> The same four fields on the website
+                    form itself, next to the domain and the company.</li>
+                <li><b>Website front end - footer.</b> The rendered line under the copyright, on every page served by
+                    that website.</li>
+            </ul>
+            <p style="font-size:15px; line-height:1.7;">Because the numbers are stored per website, multi-website and
+                multi-company setups can show a different ICP number on each domain - for example a mainland domain
+                and a Hong Kong domain of the same group.</p>
+        </div>
+    </div>
+
+    <div class="row mt-4">
         <div class="col-md-6">
             <img class="img-fluid" src="screenshot-1-settings.png" alt="Filing tab on the website form"/>
             <p class="text-muted mt-2">The <i>Filing Information</i> tab on the website form: ICP number, query link,
@@ -55,8 +76,8 @@
         <div class="col-12">
             <h3>Installation</h3>
             <ol style="font-size:15px; line-height:1.7;">
-                <li>Install <b>Filing Management</b> first (it is published from the same repository), then install
-                    this module.</li>
+                <li>Install <b>Website Filing Management</b> first (it is published from the same repository), then
+                    install this module.</li>
                 <li>Open Website - Configuration - Filing Information (or Website - Settings - Website - <i>Filing
                     Information</i> tab).</li>
                 <li>Fill in the ICP number and, if you have one, the public security filing number. Save.</li>

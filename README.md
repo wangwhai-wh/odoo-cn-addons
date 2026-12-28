@@ -12,7 +12,7 @@
 
 | 模块 | 版本 | 依赖 | 一句话说明 |
 |---|---|---|---|
-| `filing_management` | 20.0.1.0.0 | base, mail | 备案台账 + 两级审批 + 到期预警 + 备案登记表 PDF |
+| `filing_management` | 20.0.1.0.2 | base, mail | 备案台账（Website Filing Management）+ 两级审批 + 到期预警 + 备案登记表 PDF |
 | `filing_management_contract` | 20.0.1.0.0 | filing_management, sale, purchase | 销售/采购订单上关联备案 |
 | `filing_management_project` | 20.0.1.0.0 | filing_management, project | 项目卡上关联备案 |
 | `account_asset` | 20.0.1.0.0 | account, mail | 企业版 `account_asset` 的社区平替：资产卡片、折旧计划、月度折旧凭证、中国凭证审核衔接 |
@@ -25,7 +25,7 @@
 | `cn_warehouse_qc` | 20.0.1.0.0 | stock, cn_warehouse | 月 / 季 / 半年盘点与人工复核校验、不良品仓与退回供应商、残次品转库、报废审批与追踪报表 |
 | `cn_logistics` | 20.0.1.0.1 | stock, mrp, sale_stock, cn_warehouse, mes_pipeline | 按生产计划 BOM 展开把物料配送到岗位线边库位（缺料拦截 + 退回线边）+ 成品发货登记与销售单据关联、发货留痕 |
 | `doubao_ai_manager` | 20.0.1.1.0 | base, mail, account, sale, purchase, stock, stock_account | 销售/采购/库存三账自动对账 + 客户来信 AI 自动客服 + 调用日志/熔断/提示词模板 |
-| `website_cn_icp` | 20.0.1.0.0 | website, filing_management | 网站页脚 ICP/公安备案号，网站配置内可维护 |
+| `website_cn_icp` | 20.0.1.0.2 | website, filing_management | 网站页脚 ICP/公安备案号，网站配置内可维护 |
 | `cn_website_seo` | 20.0.1.0.0 | website | 网站 SEO / AEO / GEO：关键词库与标题覆盖率、页面 100 分体检 + 全站批次、JSON-LD `@graph`、robots AI 爬虫策略、llms.txt、爬虫抓取日志（含 404 死链） |
 | `cn_wechat_login` | 20.0.1.1.0 | base, web | 微信/企业微信扫码登录 + 账号绑定：绑定收进用户资料页签、已绑定/未绑定按钮同一位置、解绑后才可重绑、令牌一次性 |
 | `sale_order_cost` | 20.0.1.0.0 | sale_management | 报价/下单环节成本与毛利测算：行成本、订单成本、毛利与毛利率三态（正常/低毛利/亏本），亏本订单普通人员不可确认、主管可放行 |

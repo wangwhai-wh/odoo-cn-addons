@@ -1,6 +1,6 @@
 {
-    'name': 'Filing Management',
-    'summary': 'Filing ledger with two-step approval, expiry reminders and a printable registration form',
+    'name': 'Website Filing Management',
+    'summary': 'Website ICP, project, seal and asset filing ledger with two-step approval, expiry reminders and a printable registration form',
     'description': """
 备案管理
 ========
@@ -18,8 +18,8 @@
 配套桥接模块：filing_management_contract / _project / _asset，
 把台账挂到销售订单、采购订单、项目和企业资产上。
     """,
-    'category': 'Productivity/Documents',
-    'version': '20.0.1.0.1',
+    'category': 'Website/Website',
+    'version': '20.0.1.0.2',
     'license': 'LGPL-3',
     'author': 'Custom',
     'support': '317102972@qq.com',

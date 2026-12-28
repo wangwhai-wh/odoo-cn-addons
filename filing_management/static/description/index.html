@@ -1,10 +1,11 @@
 <section class="oe_container">
     <div class="row">
         <div class="col-12">
-            <h2 class="text-center" style="color:#8a4b00;">Filing Management</h2>
+            <h2 class="text-center" style="color:#8a4b00;">Website Filing Management</h2>
             <p class="text-center" style="font-size:16px;">
-                A filing ledger for the registrations a Chinese company has to keep and prove: one configurable filing
-                type master data, a two-step approval, expiry reminders and a printable registration form.
+                A filing ledger for the registrations a Chinese company has to keep and prove - website and domain ICP
+                filing first, then project, seal and asset filings: one configurable filing type master data, a
+                two-step approval, expiry reminders and a printable registration form.
             </p>
             <p class="text-center text-muted">
                 Odoo 20 - Community and Enterprise - License LGPL-3 - Depends on <b>base</b> and <b>mail</b> only
@@ -50,6 +51,27 @@
             <img class="img-fluid" src="screenshot-2-record.png" alt="Filing record form"/>
             <p class="text-muted mt-2">A filing record: the status stepper, the external registration number, the
                 authority, the linked business documents and the responsible people.</p>
+        </div>
+    </div>
+
+    <div class="row mt-4">
+        <div class="col-12">
+            <h3>Website filing out of the box</h3>
+            <p style="font-size:15px; line-height:1.7;">The <b>Website / domain ICP</b> filing type is shipped ready:
+                the record keeps the ICP number, the public security filing number, the authority, the issue and expiry
+                dates, and the domain it belongs to. Pair it with <b>Website CN ICP Footer</b> from the same repository
+                and the number filed here is the number printed in the footer - one record, two places, no
+                retyping.</p>
+            <table class="table table-sm" style="font-size:14px;">
+                <tbody>
+                <tr><td style="width:38%;">Website side</td><td>The website record carries the four footer fields and an
+                    optional link to a filing record; the footer renders the number on every page.</td></tr>
+                <tr><td>Filing side</td><td>This ledger keeps the certificate, the approval trail, the expiry date and
+                    the printable form for the same filing.</td></tr>
+                <tr><td>If you only need the footer</td><td>Install <b>Website CN ICP Footer</b> after this module; the
+                    ledger also works on its own for non-website filings.</td></tr>
+                </tbody>
+            </table>
         </div>
     </div>
 
