@@ -12,7 +12,7 @@
 * 页脚渲染在版权行下方，链接默认指向工信部与公安部备案查询入口；
 * 未填写时页脚不显示任何内容，不影响原有版面。
 """,
-    "version": "20.0.1.0.0",
+    "version": "20.0.1.0.1",
     "category": "Website/Website",
     "license": "LGPL-3",
     "author": "Custom",

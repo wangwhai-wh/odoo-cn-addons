@@ -19,7 +19,7 @@
 把台账挂到销售订单、采购订单、项目和企业资产上。
     """,
     'category': 'Productivity/Documents',
-    'version': '20.0.1.0.0',
+    'version': '20.0.1.0.1',
     'license': 'LGPL-3',
     'author': 'Custom',
     'support': '317102972@qq.com',
