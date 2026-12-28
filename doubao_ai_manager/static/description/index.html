@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>Doubao AI Manager</title>
+<style>
+  body { font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color: #2f2f2f; margin: 0; line-height: 1.6; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 24px 48px; }
+  h1 { font-size: 34px; margin: 28px 0 6px; color: #714B67; }
+  h2 { font-size: 22px; margin: 40px 0 12px; color: #714B67; border-bottom: 1px solid #e6e6e6; padding-bottom: 6px; }
+  h3 { font-size: 17px; margin: 22px 0 6px; }
+  p.lead { font-size: 17px; color: #555; margin-top: 0; }
+  .meta { background: #f7f4f7; border-left: 4px solid #714B67; padding: 12px 16px; margin: 18px 0 8px; font-size: 14px; }
+  ul { padding-left: 20px; }
+  li { margin: 4px 0; }
+  img { max-width: 100%; border: 1px solid #ddd; border-radius: 6px; margin: 10px 0 4px; }
+  .cap { font-size: 13px; color: #777; margin: 0 0 22px; }
+  code { background: #f2f2f2; padding: 1px 5px; border-radius: 3px; font-size: 90%; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; margin: 10px 0; }
+  th, td { border: 1px solid #e2e2e2; padding: 7px 10px; text-align: left; }
+  th { background: #f7f4f7; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>Doubao AI Manager</h1>
+<p class="lead">Two operations that usually need a spreadsheet and a support inbox, inside Odoo: cross-ledger reconciliation for sales, purchases and stock, plus an AI first-line customer service desk with FAQ grounding and human escalation.</p>
+
+<div class="meta">
+  <strong>Odoo 20</strong> · Community and Enterprise · License LGPL-3 · No external service required to install
+</div>
+
+<h2>What it does</h2>
+
+<h3>1. Cross-ledger reconciliation</h3>
+<p>Rules compare the documents of one business flow against each other and report every gap as a line you can act on:</p>
+<ul>
+  <li>Sales order ↔ invoice ↔ payment</li>
+  <li>Purchase order ↔ receipt ↔ vendor bill</li>
+  <li>Stock valuation ↔ inventory account balance</li>
+</ul>
+<p>Each run stores the number of documents checked, the number of differences, the severe ones and the total difference amount. Lines carry a severity, the document and partner involved, the expected and the actual amount, and a handling status, so a controller can ignore, escalate or close them. Runs can be scheduled daily.</p>
+<img src="screenshot-1-reconcile.png" alt="Reconciliation runs"/>
+<p class="cap">Reconciliation runs, one line per rule and period, with document count, differences and total amount.</p>
+
+<img src="screenshot-2-differences.png" alt="Difference lines"/>
+<p class="cap">Difference lines with severity, document, partner, difference amount and handling status.</p>
+
+<h3>2. AI customer service</h3>
+<p>Incoming customer mail is turned into service tickets. The module searches the FAQ knowledge base, then asks a large language model for an answer, and keeps the model on a short leash:</p>
+<ul>
+  <li><strong>Confidence gate</strong>: answers below the configured threshold never leave the system.</li>
+  <li><strong>Grounding gate</strong>: an answer without a matching FAQ entry is kept as a draft only.</li>
+  <li><strong>Sensitive topics</strong>: price, stock, delivery dates and refunds stay in draft for a human.</li>
+  <li><strong>Commitment check</strong>: a reply that asserts a refund, compensation or cancellation is blocked server-side.</li>
+  <li><strong>Prompt injection defence</strong>: customer text is wrapped as untrusted data, and the escalation decision is taken by the server, not by the model.</li>
+</ul>
+<p>A human can take over, rewrite and send at any time, and any ticket can be pushed into the knowledge base in one click.</p>
+
+<img src="screenshot-4-knowledge.png" alt="FAQ knowledge base"/>
+<p class="cap">FAQ knowledge base: standard answer, trigger keywords, category and hit counter.</p>
+
+<h3>3. Any OpenAI-compatible provider</h3>
+<p>Point the module at your provider's base URL, key and model. Volcengine Ark (Doubao) is the reference setup; any OpenAI-compatible chat endpoint works. Without a key the module falls back to keyword FAQ matching and template replies, so the workflow never stalls.</p>
+
+<img src="screenshot-3-ai-settings.png" alt="AI settings"/>
+<p class="cap">Settings: endpoint, key, model, temperature, timeout, retries, circuit breaker and auto-reply mode.</p>
+
+<h3>4. Observability and cost control</h3>
+<ul>
+  <li>Every call is logged: purpose, model, duration, HTTP status, retry count, token usage, provider error text.</li>
+  <li>Transient failures (network, 429, 5xx, model not yet activated) are retried; a burst of failures opens a circuit breaker so a slow provider cannot block tickets.</li>
+  <li>Prompt templates are data records, so wording can be changed without touching code.</li>
+  <li>A reply deadline per ticket can be configured; overdue tickets are flagged.</li>
+</ul>
+
+<h2>Installation</h2>
+<ol>
+  <li>Copy the <code>doubao_ai_manager</code> folder into your addons path and update the apps list.</li>
+  <li>Install <em>Doubao AI Manager</em>. Dependencies are standard Odoo modules (base, mail, account, sale, purchase, stock, stock_account).</li>
+  <li>Open <em>Doubao AI Manager → Configuration → AI Settings</em>, enter the endpoint, the API key and the model name, then use <em>Test connection</em>.</li>
+  <li>Create reconciliation rules and FAQ entries, or load the demo rules and start with a single FAQ.</li>
+</ol>
+
+<h2>Good to know</h2>
+<table>
+  <tr><th>Item</th><th>Detail</th></tr>
+  <tr><td>Series</td><td>Odoo 20.0</td></tr>
+  <tr><td>License</td><td>LGPL-3, source available on GitHub</td></tr>
+  <tr><td>UI language</td><td>Chinese labels and messages; the technical model names are English</td></tr>
+  <tr><td>Odoo Online</td><td>Not installable on Odoo Online (the module contains Python code)</td></tr>
+  <tr><td>Provider cost</td><td>Paid separately by the customer to the AI provider; the module itself has no runtime fee</td></tr>
+</table>
+
+<p style="margin-top:28px;font-size:13px;color:#777;">Doubao AI Manager is an independent community module. It is not published by, endorsed by or affiliated with Odoo S.A. or with Volcengine.</p>
+
+</div>
+</body>
+</html>

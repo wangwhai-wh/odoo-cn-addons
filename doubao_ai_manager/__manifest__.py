@@ -1,9 +1,11 @@
 # -*- coding: utf-8 -*-
 {
-    'name': '豆包AI管理',
+    'name': 'Doubao AI Manager',
     'version': '20.0.1.1.5',
     'category': 'Productivity/Automation',
-    'summary': '销售/采购/库存自动对账 + 客户来信 AI 自动客服',
+    'summary': 'Cross-ledger reconciliation plus AI customer service with FAQ grounding',
+    'support': '317102972@qq.com',
+    'images': ['static/description/cover.png'],
     'description': """
 豆包AI管理
 ===========
