@@ -1,0 +1,923 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* filing_management
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261217\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-27 03:24+0000\n"
+"PO-Revision-Date: 2026-12-27 03:24+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: filing_management
+#: model:ir.module.module,description:base.module_filing_management
+msgid ""
+"\n"
+"备案管理\n"
+"========\n"
+"通用备案台账模块，用一个可配置的“备案类型”主数据覆盖网站 ICP 备案、\n"
+"项目投资备案、印章证照备案、资产设备备案等场景。\n"
+"\n"
+"主要能力：\n"
+"- 备案台账：编号自动生成\n"
+"- 两级审批：提交初审 → 初审通过 → 终审通过 → 已备案，任一级可驳回\n"
+"- 有效期管理与到期预警（每日巡检 + 负责人待办活动）\n"
+"- 变更记录留痕、附件与沟通记录\n"
+"- 多公司隔离、备案专员/主管两级权限\n"
+"- PDF《备案登记表》打印\n"
+"\n"
+"配套桥接模块：filing_management_contract / _project / _asset，\n"
+"把台账挂到销售订单、采购订单、项目和企业资产上。\n"
+msgstr ""
+
+#. module: filing_management
+#: model:ir.actions.report,print_report_name:filing_management.action_report_filing_record
+msgid "'备案登记表-%s' % (object.reference or object.name)"
+msgstr ""
+
+#. module: filing_management
+#: model_terms:ir.ui.view,arch_db:filing_management.view_filing_record_search
+msgid "30 天内到期"
+msgstr ""
+
+#. module: filing_management
+#: model:ir.model.fields,field_description:filing_management.field_filing_record__message_needaction
+msgid "Action Needed"
+msgstr ""
+
+#. module: filing_management
+#: model:ir.model.fields,field_description:filing_management.field_filing_record__activity_ids
+msgid "Activities"
+msgstr ""
+
+#. module: filing_management
+#: model:ir.model.fields,field_description:filing_management.field_filing_record__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr ""
+
+#. module: filing_management
+#: model:ir.model.fields,field_description:filing_management.field_filing_record__activity_plans_ids
+msgid "Activity Plans"
+msgstr ""
+
+#. module: filing_management
+#: model:ir.model.fields,field_description:filing_management.field_filing_record__activity_state
+msgid "Activity State"
+msgstr ""
+
+#. module: filing_management
+#: model:ir.model.fields,field_description:filing_management.field_filing_record__activity_type_icon
+msgid "Activity Type Icon"
+msgstr ""
+
+#. module: filing_management
+#: model:ir.model.fields,field_description:filing_management.field_filing_record__message_attachment_count
+msgid "Attachment Count"
+msgstr ""
+
+#. module: filing_management
+#: model:ir.model.fields,field_description:filing_management.field_filing_category__create_uid
+#: model:ir.model.fields,field_description:filing_management.field_filing_change__create_uid
+#: model:ir.model.fields,field_description:filing_management.field_filing_record__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: filing_management
+#: model:ir.model.fields,field_description:filing_management.field_filing_category__create_date
+#: model:ir.model.fields,field_description:filing_management.field_filing_change__create_date
+#: model:ir.model.fields,field_description:filing_management.field_filing_record__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: filing_management
+#: model:ir.model.fields,field_description:filing_management.field_filing_category__display_name
+#: model:ir.model.fields,field_description:filing_management.field_filing_change__display_name
+#: model:ir.model.fields,field_description:filing_management.field_filing_record__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: filing_management
+#: model:ir.model.fields,field_description:filing_management.field_filing_record__message_follower_ids
+msgid "Followers"
+msgstr ""
+
+#. module: filing_management
+#: model:ir.model.fields,field_description:filing_management.field_filing_record__message_partner_ids
+msgid "Followers (Partners)"
+msgstr ""
+
+#. module: filing_management
+#: model:ir.model.fields,field_description:filing_management.field_filing_record__has_message
+msgid "Has Message"
+msgstr ""
+
+#. module: filing_management
+#: model:ir.model.fields,field_description:filing_management.field_filing_category__id
+#: model:ir.model.fields,field_description:filing_management.field_filing_change__id
+#: model:ir.model.fields,field_description:filing_management.field_filing_record__id
+msgid "ID"
+msgstr ""
+
+#. module: filing_management
+#: model:ir.model.fields,field_description:filing_management.field_filing_record__activity_exception_icon
+msgid "Icon"
+msgstr ""
+
+#. module: filing_management
+#: model:ir.model.fields,help:filing_management.field_filing_record__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr ""
+
+#. module: filing_management
+#: model:ir.model.fields,help:filing_management.field_filing_record__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr ""
+
+#. module: filing_management
+#: model:ir.model.fields,help:filing_management.field_filing_record__message_has_error
+#: model:ir.model.fields,help:filing_management.field_filing_record__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr ""
+
+#. module: filing_management
+#: model:ir.model.fields,field_description:filing_management.field_filing_record__message_is_follower
+msgid "Is Follower"
+msgstr ""
+
+#. module: filing_management
+#: model:ir.model.fields,field_description:filing_management.field_filing_category__write_uid
+#: model:ir.model.fields,field_description:filing_management.field_filing_change__write_uid
+#: model:ir.model.fields,field_description:filing_management.field_filing_record__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: filing_management
+#: model:ir.model.fields,field_description:filing_management.field_filing_category__write_date
+#: model:ir.model.fields,field_description:filing_management.field_filing_change__write_date
+#: model:ir.model.fields,field_description:filing_management.field_filing_record__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: filing_management
+#: model:ir.model.fields,help:filing_management.field_filing_record__activity_type_icon
+msgid "Material Symbols icon e.g. checklist"
+msgstr ""
+
+#. module: filing_management
+#: model:ir.model.fields,field_description:filing_management.field_filing_record__message_has_error
+msgid "Message Delivery error"
+msgstr ""
+
+#. module: filing_management
+#: model:ir.model.fields,field_description:filing_management.field_filing_record__message_ids
+msgid "Messages"
+msgstr ""
+
+#. module: filing_management
+#: model:ir.model.fields,field_description:filing_management.field_filing_record__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr ""
+
+#. module: filing_management
+#: model:ir.model.fields,field_description:filing_management.field_filing_record__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr ""
+
+#. module: filing_management
+#: model:ir.model.fields,field_description:filing_management.field_filing_record__activity_summary
+msgid "Next Activity Summary"
+msgstr ""
+
+#. module: filing_management
+#: model:ir.model.fields,field_description:filing_management.field_filing_record__activity_type_id
+msgid "Next Activity Type"
+msgstr ""
+
+#. module: filing_management
+#: model:res.groups.privilege,placeholder:filing_management.privilege_filing
+msgid "No"
+msgstr ""
+
+#. module: filing_management
+#: model:ir.model.fields,field_description:filing_management.field_filing_record__message_needaction_counter
+msgid "Number of Actions"
+msgstr ""
+
+#. module: filing_management
+#: model:ir.model.fields,field_description:filing_management.field_filing_record__message_has_error_counter
+msgid "Number of errors"
+msgstr ""
+
+#. module: filing_management
+#: model:ir.model.fields,help:filing_management.field_filing_record__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr ""
+
+#. module: filing_management
+#: model:ir.model.fields,help:filing_management.field_filing_record__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr ""
+
+#. module: filing_management
+#: model:ir.model.fields,field_description:filing_management.field_filing_record__activity_user_id
+msgid "Responsible User"
+msgstr ""
+
+#. module: filing_management
+#: model:ir.model.fields,field_description:filing_management.field_filing_record__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr ""
+
+#. module: filing_management
+#: model:ir.model.fields,help:filing_management.field_filing_record__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+
+#. module: filing_management
+#: model:ir.model.fields,help:filing_management.field_filing_record__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr ""
+
+#. module: filing_management
+#: model_terms:ir.ui.view,arch_db:filing_management.view_filing_category_form
+msgid "WEB_ICP"
+msgstr ""
+
+#. module: filing_management
+#: model_terms:ir.ui.view,arch_db:filing_management.view_filing_record_form
+msgid "主体与责任"
+msgstr ""
+
+#. module: filing_management
+#: model_terms:ir.ui.view,arch_db:filing_management.view_filing_record_search
+msgid "事项名称"
+msgstr ""
+
+#. module: filing_management
+#: model_terms:ir.ui.view,arch_db:filing_management.view_filing_record_form
+msgid "例如：公司官网 ICP 备案"
+msgstr ""
+
+#. module: filing_management
+#: model_terms:ir.ui.view,arch_db:filing_management.view_filing_category_form
+msgid "例如：网站/域名 ICP 备案"
+msgstr ""
+
+#. module: filing_management
+#: model:ir.model.fields.selection,name:filing_management.selection__filing_change__change_type__modify
+msgid "信息变更"
+msgstr ""
+
+#. module: filing_management
+#: model:ir.model.fields,field_description:filing_management.field_filing_change__company_id
+#: model:ir.model.fields,field_description:filing_management.field_filing_record__company_id
+#: model_terms:ir.ui.view,arch_db:filing_management.view_filing_record_search
+msgid "公司"
+msgstr ""
+
+#. module: filing_management
+#: model:ir.model.fields,field_description:filing_management.field_filing_record__reviewer_id
+#: model_terms:ir.ui.view,arch_db:filing_management.report_filing_record
+msgid "初审人"
+msgstr ""
+
+#. module: filing_management
+#: model:ir.model.fields,field_description:filing_management.field_filing_record__review_note
+msgid "初审意见"
+msgstr ""
+
+#. module: filing_management
+#: model:ir.model.fields,field_description:filing_management.field_filing_record__review_date
+#: model_terms:ir.ui.view,arch_db:filing_management.report_filing_record
+msgid "初审日期"
+msgstr ""
+
+#. module: filing_management
+#: model_terms:ir.ui.view,arch_db:filing_management.view_filing_record_form
+msgid "初审通过"
+msgstr ""
+
+#. module: filing_management
+#: model_terms:ir.ui.view,arch_db:filing_management.view_filing_record_form
+msgid "初审驳回"
+msgstr ""
+
+#. module: filing_management
+#: model:ir.model.fields,field_description:filing_management.field_filing_record__days_to_expiry
+#: model_terms:ir.ui.view,arch_db:filing_management.report_filing_record
+msgid "剩余天数"
+msgstr ""
+
+#. module: filing_management
+#: model:ir.model.fields,field_description:filing_management.field_filing_category__description
+#: model_terms:ir.ui.view,arch_db:filing_management.view_filing_category_form
+msgid "办理要点"
+msgstr ""
+
+#. module: filing_management
+#: model:ir.model.fields,help:filing_management.field_filing_category__requires_expiry
+msgid "勾选后，台账转为“已备案”时必须填写有效期至"
+msgstr ""
+
+#. module: filing_management
+#: model:filing.category,name:filing_management.filing_category_seal
+msgid "印章/证照备案"
+msgstr ""
+
+#. module: filing_management
+#: model:ir.model.fields.selection,name:filing_management.selection__filing_record__expiry_state__expiring
+msgid "即将到期"
+msgstr ""
+
+#. module: filing_management
+#: model:ir.model.fields.selection,name:filing_management.selection__filing_record__state__change
+msgid "变更中"
+msgstr ""
+
+#. module: filing_management
+#: model:ir.model.fields,field_description:filing_management.field_filing_change__before_text
+#: model_terms:ir.ui.view,arch_db:filing_management.report_filing_record
+msgid "变更前"
+msgstr ""
+
+#. module: filing_management
+#: model:ir.model.fields,field_description:filing_management.field_filing_change__after_text
+#: model_terms:ir.ui.view,arch_db:filing_management.report_filing_record
+msgid "变更后"
+msgstr ""
+
+#. module: filing_management
+#: model:ir.model.fields,field_description:filing_management.field_filing_change__change_date
+#: model_terms:ir.ui.view,arch_db:filing_management.report_filing_record
+msgid "变更日期"
+msgstr ""
+
+#. module: filing_management
+#: model:ir.model.fields,field_description:filing_management.field_filing_change__change_type
+#: model_terms:ir.ui.view,arch_db:filing_management.report_filing_record
+msgid "变更类型"
+msgstr ""
+
+#. module: filing_management
+#: model:ir.model.fields,field_description:filing_management.field_filing_record__change_ids
+#: model_terms:ir.ui.view,arch_db:filing_management.report_filing_record
+#: model_terms:ir.ui.view,arch_db:filing_management.view_filing_record_form
+msgid "变更记录"
+msgstr ""
+
+#. module: filing_management
+#: model:res.groups,comment:filing_management.group_filing_user
+msgid "可登记、维护备案台账与变更记录，备案类型只读。"
+msgstr ""
+
+#. module: filing_management
+#: model:res.groups,comment:filing_management.group_filing_manager
+msgid "可维护备案类型、删除记录，并对台账做最终确认。"
+msgstr ""
+
+#. module: filing_management
+#: model:ir.model.constraint,message:filing_management.constraint_filing_record_reference_unique
+msgid "同一公司内备案编号必须唯一。"
+msgstr ""
+
+#. module: filing_management
+#: model:ir.model.fields,field_description:filing_management.field_filing_category__active
+#: model:ir.model.fields,field_description:filing_management.field_filing_record__active
+msgid "启用"
+msgstr ""
+
+#. module: filing_management
+#: model:ir.model.fields,help:filing_management.field_filing_category__code
+msgid "唯一标识，用于报表筛选与外部系统对接"
+msgstr ""
+
+#. module: filing_management
+#: model_terms:ir.ui.view,arch_db:filing_management.view_filing_category_form
+msgid "基本信息"
+msgstr ""
+
+#. module: filing_management
+#: model:ir.model.fields,field_description:filing_management.field_filing_change__record_id
+#: model_terms:ir.ui.view,arch_db:filing_management.view_filing_category_form
+msgid "备案"
+msgstr ""
+
+#. module: filing_management
+#: model:res.groups,name:filing_management.group_filing_user
+msgid "备案专员"
+msgstr ""
+
+#. module: filing_management
+#: model:res.groups,name:filing_management.group_filing_manager
+msgid "备案主管"
+msgstr ""
+
+#. module: filing_management
+#: model:ir.model.fields,field_description:filing_management.field_filing_record__name
+#: model_terms:ir.ui.view,arch_db:filing_management.report_filing_record
+msgid "备案事项名称"
+msgstr ""
+
+#. module: filing_management
+#: model_terms:ir.ui.view,arch_db:filing_management.view_filing_record_form
+msgid "备案信息"
+msgstr ""
+
+#. module: filing_management
+#: model:ir.model,name:filing_management.model_filing_change
+msgid "备案变更记录"
+msgstr ""
+
+#. module: filing_management
+#: model:ir.actions.act_window,name:filing_management.action_filing_record
+#: model:ir.model,name:filing_management.model_filing_record
+#: model:ir.ui.menu,name:filing_management.menu_filing_record
+#: model_terms:ir.ui.view,arch_db:filing_management.view_filing_record_list
+#: model_terms:ir.ui.view,arch_db:filing_management.view_filing_record_search
+msgid "备案台账"
+msgstr ""
+
+#. module: filing_management
+#: model:ir.module.module,summary:base.module_filing_management
+msgid "备案台账、两级审批、有效期预警与备案登记表"
+msgstr ""
+
+#. module: filing_management
+#: model:ir.model.fields,field_description:filing_management.field_filing_record__date_filed
+#: model_terms:ir.ui.view,arch_db:filing_management.report_filing_record
+msgid "备案完成日期"
+msgstr ""
+
+#. module: filing_management
+#: model:ir.model.fields,field_description:filing_management.field_filing_category__record_count
+msgid "备案数量"
+msgstr ""
+
+#. module: filing_management
+#: model:ir.model.fields,field_description:filing_management.field_filing_record__authority
+#: model_terms:ir.ui.view,arch_db:filing_management.report_filing_record
+msgid "备案机关"
+msgstr ""
+
+#. module: filing_management
+#: model_terms:ir.ui.view,arch_db:filing_management.view_filing_record_form
+msgid "备案登记"
+msgstr ""
+
+#. module: filing_management
+#: model:ir.actions.report,name:filing_management.action_report_filing_record
+#: model_terms:ir.ui.view,arch_db:filing_management.report_filing_record
+msgid "备案登记表"
+msgstr ""
+
+#. module: filing_management
+#: model:ir.module.module,shortdesc:base.module_filing_management
+#: model:ir.ui.menu,name:filing_management.menu_filing_root
+#: model:res.groups.privilege,name:filing_management.privilege_filing
+msgid "备案管理"
+msgstr ""
+
+#. module: filing_management
+#: model:ir.actions.server,name:filing_management.ir_cron_filing_expiry_ir_actions_server
+msgid "备案管理: 有效期巡检"
+msgstr ""
+
+#. module: filing_management
+#: model:ir.actions.act_window,name:filing_management.action_filing_category
+#: model:ir.model,name:filing_management.model_filing_category
+#: model:ir.model.fields,field_description:filing_management.field_filing_record__category_id
+#: model:ir.ui.menu,name:filing_management.menu_filing_category
+#: model_terms:ir.ui.view,arch_db:filing_management.report_filing_record
+#: model_terms:ir.ui.view,arch_db:filing_management.view_filing_category_form
+#: model_terms:ir.ui.view,arch_db:filing_management.view_filing_category_list
+#: model_terms:ir.ui.view,arch_db:filing_management.view_filing_category_search
+#: model_terms:ir.ui.view,arch_db:filing_management.view_filing_record_search
+msgid "备案类型"
+msgstr ""
+
+#. module: filing_management
+#: model:ir.model.constraint,message:filing_management.constraint_filing_category_code_unique
+msgid "备案类型代码必须唯一。"
+msgstr ""
+
+#. module: filing_management
+#: model:ir.model.fields,field_description:filing_management.field_filing_record__reference
+#: model_terms:ir.ui.view,arch_db:filing_management.report_filing_record
+msgid "备案编号"
+msgstr ""
+
+#. module: filing_management
+#: model_terms:ir.ui.view,arch_db:filing_management.report_filing_record
+msgid "备案范围/事项"
+msgstr ""
+
+#. module: filing_management
+#: model:ir.model.fields,field_description:filing_management.field_filing_record__filing_scope
+#: model_terms:ir.ui.view,arch_db:filing_management.view_filing_record_form
+msgid "备案范围/事项说明"
+msgstr ""
+
+#. module: filing_management
+#: model:ir.model.fields,field_description:filing_management.field_filing_record__note
+#: model_terms:ir.ui.view,arch_db:filing_management.view_filing_record_form
+msgid "备注"
+msgstr ""
+
+#. module: filing_management
+#: model_terms:ir.ui.view,arch_db:filing_management.report_filing_record
+msgid "外部备案号"
+msgstr ""
+
+#. module: filing_management
+#: model:ir.model.fields,field_description:filing_management.field_filing_record__external_no
+msgid "外部备案号/证书编号"
+msgstr ""
+
+#. module: filing_management
+#: model:ir.model.fields,help:filing_management.field_filing_category__description
+msgid "如所需材料、办理机关、常见退回原因"
+msgstr ""
+
+#. module: filing_management
+#: model_terms:ir.ui.view,arch_db:filing_management.view_filing_record_form
+msgid "审批信息"
+msgstr ""
+
+#. module: filing_management
+#: model:ir.model.fields.selection,name:filing_management.selection__filing_record__state__filed
+#: model_terms:ir.ui.view,arch_db:filing_management.view_filing_record_search
+msgid "已备案"
+msgstr ""
+
+#. module: filing_management
+#: model:ir.model.fields.selection,name:filing_management.selection__filing_record__state__expired
+msgid "已失效"
+msgstr ""
+
+#. module: filing_management
+#: model_terms:ir.ui.view,arch_db:filing_management.view_filing_record_search
+msgid "已失效/已注销"
+msgstr ""
+
+#. module: filing_management
+#: model:ir.model.fields.selection,name:filing_management.selection__filing_record__state__cancelled
+#: model_terms:ir.ui.view,arch_db:filing_management.view_filing_record_form
+msgid "已注销"
+msgstr ""
+
+#. module: filing_management
+#: model:ir.model.fields.selection,name:filing_management.selection__filing_record__expiry_state__expired
+#: model_terms:ir.ui.view,arch_db:filing_management.view_filing_record_search
+msgid "已超期"
+msgstr ""
+
+#. module: filing_management
+#: model:ir.model.fields,field_description:filing_management.field_filing_record__user_id
+msgid "建档人"
+msgstr ""
+
+#. module: filing_management
+#: model_terms:ir.actions.act_window,help:filing_management.action_filing_record
+msgid "建立第一条备案记录"
+msgstr ""
+
+#. module: filing_management
+#: model_terms:ir.ui.view,arch_db:filing_management.report_filing_record
+msgid "当前状态"
+msgstr ""
+
+#. module: filing_management
+#: model:ir.model.fields.selection,name:filing_management.selection__filing_record__state__submitted
+msgid "待初审"
+msgstr ""
+
+#. module: filing_management
+#: model_terms:ir.ui.view,arch_db:filing_management.view_filing_record_search
+msgid "待办"
+msgstr ""
+
+#. module: filing_management
+#: model_terms:ir.ui.view,arch_db:filing_management.view_filing_record_search
+msgid "待审批"
+msgstr ""
+
+#. module: filing_management
+#: model:ir.model.fields.selection,name:filing_management.selection__filing_record__state__first_approved
+msgid "待终审"
+msgstr ""
+
+#. module: filing_management
+#: model_terms:ir.ui.view,arch_db:filing_management.view_filing_record_search
+msgid "我初审的"
+msgstr ""
+
+#. module: filing_management
+#: model_terms:ir.ui.view,arch_db:filing_management.view_filing_record_search
+msgid "我的备案"
+msgstr ""
+
+#. module: filing_management
+#: model_terms:ir.ui.view,arch_db:filing_management.view_filing_record_search
+msgid "我终审的"
+msgstr ""
+
+#. module: filing_management
+#: model_terms:ir.ui.view,arch_db:filing_management.view_filing_category_form
+msgid "所需材料、办理机关、常见退回原因"
+msgstr ""
+
+#. module: filing_management
+#: model:ir.model.fields,field_description:filing_management.field_filing_record__org_unit
+#: model_terms:ir.ui.view,arch_db:filing_management.report_filing_record
+msgid "承办部门"
+msgstr ""
+
+#. module: filing_management
+#: model:ir.model.fields,field_description:filing_management.field_filing_record__date_submitted
+msgid "报送日期"
+msgstr ""
+
+#. module: filing_management
+#: model_terms:ir.actions.act_window,help:filing_management.action_filing_record
+msgid "按备案类型登记事项、主体、有效期与负责人，系统自动编号并对到期做预警。"
+msgstr ""
+
+#. module: filing_management
+#: model:ir.model.fields,field_description:filing_management.field_filing_category__sequence
+msgid "排序"
+msgstr ""
+
+#. module: filing_management
+#: model_terms:ir.ui.view,arch_db:filing_management.view_filing_record_form
+msgid "提交初审"
+msgstr ""
+
+#. module: filing_management
+#: model:ir.model.fields,field_description:filing_management.field_filing_category__reminder_days
+#: model:ir.model.fields,field_description:filing_management.field_filing_record__reminder_days
+msgid "提前预警天数"
+msgstr ""
+
+#. module: filing_management
+#: model:ir.model.fields,help:filing_management.field_filing_category__default_validity_days
+msgid "新建备案时按备案完成日期自动推算有效期至"
+msgstr ""
+
+#. module: filing_management
+#: model:ir.model.fields.selection,name:filing_management.selection__filing_record__expiry_state__none
+msgid "无有效期"
+msgstr ""
+
+#. module: filing_management
+#: model_terms:ir.ui.view,arch_db:filing_management.report_filing_record
+msgid "日期："
+msgstr ""
+
+#. module: filing_management
+#: model_terms:ir.ui.view,arch_db:filing_management.view_filing_record_form
+msgid "时间节点"
+msgstr ""
+
+#. module: filing_management
+#: model:ir.model.fields.selection,name:filing_management.selection__filing_record__expiry_state__ok
+msgid "有效"
+msgstr ""
+
+#. module: filing_management
+#: model_terms:ir.ui.view,arch_db:filing_management.view_filing_record_form
+msgid "有效期"
+msgstr ""
+
+#. module: filing_management
+#: model:ir.model.fields,field_description:filing_management.field_filing_record__expiry_state
+msgid "有效期状态"
+msgstr ""
+
+#. module: filing_management
+#: model:ir.model.fields,field_description:filing_management.field_filing_record__date_expiry
+#: model_terms:ir.ui.view,arch_db:filing_management.report_filing_record
+#: model_terms:ir.ui.view,arch_db:filing_management.view_filing_record_kanban
+msgid "有效期至"
+msgstr ""
+
+#. module: filing_management
+#: model_terms:ir.ui.view,arch_db:filing_management.view_filing_category_form
+msgid "有效期默认值"
+msgstr ""
+
+#. module: filing_management
+#: model:ir.model.fields.selection,name:filing_management.selection__filing_change__change_type__cancel
+msgid "注销"
+msgstr ""
+
+#. module: filing_management
+#: model_terms:ir.ui.view,arch_db:filing_management.view_filing_record_form
+msgid "注销备案"
+msgstr ""
+
+#. module: filing_management
+#: model_terms:ir.ui.view,arch_db:filing_management.view_filing_record_form
+msgid "涉及域名、项目、印章、设备清单等"
+msgstr ""
+
+#. module: filing_management
+#: model:ir.model.fields,field_description:filing_management.field_filing_record__state
+#: model_terms:ir.ui.view,arch_db:filing_management.view_filing_record_search
+msgid "状态"
+msgstr ""
+
+#. module: filing_management
+#: model:ir.model.fields,field_description:filing_management.field_filing_record__date_start
+#: model_terms:ir.ui.view,arch_db:filing_management.report_filing_record
+msgid "生效日期"
+msgstr ""
+
+#. module: filing_management
+#: model_terms:ir.ui.view,arch_db:filing_management.report_filing_record
+msgid "申报主体"
+msgstr ""
+
+#. module: filing_management
+#: model:ir.model.fields,field_description:filing_management.field_filing_record__subject_id
+msgid "申报主体/单位"
+msgstr ""
+
+#. module: filing_management
+#: model:ir.model.fields,field_description:filing_management.field_filing_record__date_apply
+#: model_terms:ir.ui.view,arch_db:filing_management.report_filing_record
+msgid "申请日期"
+msgstr ""
+
+#. module: filing_management
+#: model_terms:ir.ui.view,arch_db:filing_management.view_filing_record_form
+msgid "登记变更"
+msgstr ""
+
+#. module: filing_management
+#: model_terms:ir.ui.view,arch_db:filing_management.view_filing_category_search
+msgid "类型"
+msgstr ""
+
+#. module: filing_management
+#: model:ir.model.fields,field_description:filing_management.field_filing_category__code
+msgid "类型代码"
+msgstr ""
+
+#. module: filing_management
+#: model:ir.model.fields,field_description:filing_management.field_filing_category__name
+msgid "类型名称"
+msgstr ""
+
+#. module: filing_management
+#: model:ir.model.fields,help:filing_management.field_filing_record__reference
+msgid "系统内唯一编号，保存时按年份自动生成"
+msgstr ""
+
+#. module: filing_management
+#: model:ir.model.fields,field_description:filing_management.field_filing_record__approver_id
+#: model_terms:ir.ui.view,arch_db:filing_management.report_filing_record
+msgid "终审人"
+msgstr ""
+
+#. module: filing_management
+#: model:ir.model.fields,field_description:filing_management.field_filing_record__approve_note
+msgid "终审意见"
+msgstr ""
+
+#. module: filing_management
+#: model:ir.model.fields,field_description:filing_management.field_filing_record__approve_date
+#: model_terms:ir.ui.view,arch_db:filing_management.report_filing_record
+msgid "终审日期"
+msgstr ""
+
+#. module: filing_management
+#: model_terms:ir.ui.view,arch_db:filing_management.view_filing_record_form
+msgid "终审通过"
+msgstr ""
+
+#. module: filing_management
+#: model_terms:ir.ui.view,arch_db:filing_management.view_filing_record_form
+msgid "终审驳回"
+msgstr ""
+
+#. module: filing_management
+#: model:ir.model.fields,field_description:filing_management.field_filing_change__user_id
+#: model:ir.model.fields,field_description:filing_management.field_filing_record__handler_id
+#: model_terms:ir.ui.view,arch_db:filing_management.report_filing_record
+msgid "经办人"
+msgstr ""
+
+#. module: filing_management
+#: model_terms:ir.ui.view,arch_db:filing_management.report_filing_record
+msgid "经办人签字："
+msgstr ""
+
+#. module: filing_management
+#: model:ir.model.fields,field_description:filing_management.field_filing_record__credit_code
+#: model_terms:ir.ui.view,arch_db:filing_management.report_filing_record
+msgid "统一社会信用代码"
+msgstr ""
+
+#. module: filing_management
+#: model:ir.model.fields.selection,name:filing_management.selection__filing_change__change_type__renew
+msgid "续期"
+msgstr ""
+
+#. module: filing_management
+#: model:filing.category,name:filing_management.filing_category_web_icp
+msgid "网站/域名 ICP 备案"
+msgstr ""
+
+#. module: filing_management
+#: model:ir.model.fields.selection,name:filing_management.selection__filing_record__state__draft
+msgid "草稿"
+msgstr ""
+
+#. module: filing_management
+#: model_terms:ir.ui.view,arch_db:filing_management.view_filing_record_form
+msgid "补充说明、办理经过等"
+msgstr ""
+
+#. module: filing_management
+#: model:ir.model.fields.selection,name:filing_management.selection__filing_change__change_type__correct
+msgid "补正"
+msgstr ""
+
+#. module: filing_management
+#: model:ir.model.fields,field_description:filing_management.field_filing_change__note
+#: model_terms:ir.ui.view,arch_db:filing_management.report_filing_record
+msgid "说明"
+msgstr ""
+
+#. module: filing_management
+#: model:ir.model.fields,field_description:filing_management.field_filing_record__owner_id
+#: model_terms:ir.ui.view,arch_db:filing_management.report_filing_record
+#: model_terms:ir.ui.view,arch_db:filing_management.view_filing_record_search
+msgid "负责人"
+msgstr ""
+
+#. module: filing_management
+#: model_terms:ir.ui.view,arch_db:filing_management.report_filing_record
+msgid "负责人签字："
+msgstr ""
+
+#. module: filing_management
+#: model:filing.category,name:filing_management.filing_category_asset
+msgid "资产/设备备案"
+msgstr ""
+
+#. module: filing_management
+#: model:ir.ui.menu,name:filing_management.menu_filing_configuration
+msgid "配置"
+msgstr ""
+
+#. module: filing_management
+#: model_terms:ir.ui.view,arch_db:filing_management.view_filing_record_form
+msgid "重新打开"
+msgstr ""
+
+#. module: filing_management
+#: model_terms:ir.ui.view,arch_db:filing_management.view_filing_record_search
+msgid "需处理"
+msgstr ""
+
+#. module: filing_management
+#: model:ir.model.fields,field_description:filing_management.field_filing_category__requires_expiry
+#: model_terms:ir.ui.view,arch_db:filing_management.view_filing_category_search
+msgid "需登记有效期"
+msgstr ""
+
+#. module: filing_management
+#: model:filing.category,name:filing_management.filing_category_project
+msgid "项目投资备案"
+msgstr ""
+
+#. module: filing_management
+#: model:ir.model.fields,help:filing_management.field_filing_record__reject_reason
+msgid "驳回前必填，驳回后回到草稿并写入沟通记录"
+msgstr ""
+
+#. module: filing_management
+#: model:ir.model.fields,field_description:filing_management.field_filing_record__reject_reason
+msgid "驳回原因"
+msgstr ""
+
+#. module: filing_management
+#: model:ir.model.fields,field_description:filing_management.field_filing_category__default_validity_days
+msgid "默认有效天数"
+msgstr ""
+
+#. module: filing_management
+#: model_terms:ir.ui.view,arch_db:filing_management.report_filing_record
+msgid "（单位盖章）"
+msgstr ""

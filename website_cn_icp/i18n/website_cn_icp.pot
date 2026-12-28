@@ -1,0 +1,144 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* website_cn_icp
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261217\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-27 03:25+0000\n"
+"PO-Revision-Date: 2026-12-27 03:25+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: website_cn_icp
+#: model:ir.module.module,description:base.module_website_cn_icp
+msgid ""
+"\n"
+"网站页脚备案信息\n"
+"================\n"
+"\n"
+"按中国大陆网站合规要求，在企业官网页脚展示 ICP 备案号与公安备案号，并在「网站 → 配置」下提供管理菜单。\n"
+"\n"
+"* 备案号维护在网站记录上，一处填写全站生效；\n"
+"* 可关联「备案管理」中的网站/域名 ICP 备案记录，自动取外部备案号，避免重复录入；\n"
+"* 页脚渲染在版权行下方，链接默认指向工信部与公安部备案查询入口；\n"
+"* 未填写时页脚不显示任何内容，不影响原有版面。\n"
+msgstr ""
+
+#. module: website_cn_icp
+#: model:ir.model.fields,field_description:website_cn_icp.field_website__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: website_cn_icp
+#: model_terms:ir.ui.view,arch_db:website_cn_icp.view_website_form_cn_icp
+msgid "ICP 备案"
+msgstr ""
+
+#. module: website_cn_icp
+#: model:ir.model.fields,field_description:website_cn_icp.field_website__cn_icp_no
+msgid "ICP 备案号"
+msgstr ""
+
+#. module: website_cn_icp
+#: model:ir.model.fields,field_description:website_cn_icp.field_website__cn_icp_url
+msgid "ICP 查询链接"
+msgstr ""
+
+#. module: website_cn_icp
+#: model:ir.model.fields,field_description:website_cn_icp.field_website__id
+msgid "ID"
+msgstr ""
+
+#. module: website_cn_icp
+#: model:ir.model,name:website_cn_icp.model_website
+msgid "Website"
+msgstr ""
+
+#. module: website_cn_icp
+#: model:ir.module.module,shortdesc:base.module_website_cn_icp
+msgid "Website CN ICP Footer"
+msgstr ""
+
+#. module: website_cn_icp
+#: model_terms:ir.ui.view,arch_db:website_cn_icp.view_website_form_cn_icp
+msgid "例如：皖ICP备2026000123号-1"
+msgstr ""
+
+#. module: website_cn_icp
+#: model:ir.model.fields,help:website_cn_icp.field_website__cn_icp_no
+msgid "例如：皖ICP备2026000123号-1，将显示在网站页脚"
+msgstr ""
+
+#. module: website_cn_icp
+#: model:ir.model.fields,help:website_cn_icp.field_website__cn_police_no
+#: model_terms:ir.ui.view,arch_db:website_cn_icp.view_website_form_cn_icp
+msgid "例如：皖公网安备 34020202000123号"
+msgstr ""
+
+#. module: website_cn_icp
+#: model_terms:ir.actions.act_window,help:website_cn_icp.action_website_cn_icp
+msgid "先在「网站」应用中创建网站，再回到这里填写页脚备案号。"
+msgstr ""
+
+#. module: website_cn_icp
+#: model_terms:ir.ui.view,arch_db:website_cn_icp.view_website_form_cn_icp
+msgid "公安备案"
+msgstr ""
+
+#. module: website_cn_icp
+#: model:ir.model.fields,field_description:website_cn_icp.field_website__cn_police_no
+msgid "公安备案号"
+msgstr ""
+
+#. module: website_cn_icp
+#: model:ir.model.fields,field_description:website_cn_icp.field_website__cn_police_url
+msgid "公安备案查询链接"
+msgstr ""
+
+#. module: website_cn_icp
+#: model:ir.model.fields,field_description:website_cn_icp.field_website__cn_filing_record_id
+msgid "关联备案记录"
+msgstr ""
+
+#. module: website_cn_icp
+#: model_terms:ir.ui.view,arch_db:website_cn_icp.view_website_form_cn_icp
+msgid "填写后自动显示在网站页脚版权行下方；未填写则不显示。关联备案记录时，未手填备案号会取该记录的外部备案号。"
+msgstr ""
+
+#. module: website_cn_icp
+#: model:ir.actions.act_window,name:website_cn_icp.action_website_cn_icp
+#: model:ir.ui.menu,name:website_cn_icp.menu_website_cn_icp
+#: model_terms:ir.ui.view,arch_db:website_cn_icp.view_website_form_cn_icp
+msgid "备案信息"
+msgstr ""
+
+#. module: website_cn_icp
+#: model:ir.model.fields,help:website_cn_icp.field_website__cn_icp_url
+msgid "点击备案号跳转的地址，默认工信部备案查询入口"
+msgstr ""
+
+#. module: website_cn_icp
+#: model:ir.module.module,summary:base.module_website_cn_icp
+msgid "网站页脚备案信息（ICP/公安备案）+ 网站管理菜单"
+msgstr ""
+
+#. module: website_cn_icp
+#: model_terms:ir.actions.act_window,help:website_cn_icp.action_website_cn_icp
+msgid "还没有网站"
+msgstr ""
+
+#. module: website_cn_icp
+#: model:ir.model.fields,help:website_cn_icp.field_website__cn_filing_record_id
+msgid "选择备案台账中的网站/域名备案记录，未手填备案号时自动取该记录的外部备案号"
+msgstr ""
+
+#. module: website_cn_icp
+#: model:ir.model.fields,field_description:website_cn_icp.field_website__cn_icp_text
+msgid "页脚显示备案号"
+msgstr ""

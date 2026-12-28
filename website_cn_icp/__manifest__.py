@@ -1,6 +1,6 @@
 {
     "name": "Website CN ICP Footer",
-    "summary": "网站页脚备案信息（ICP/公安备案）+ 网站管理菜单",
+    "summary": "Show China ICP and public security filing numbers in the website footer",
     "description": """
 网站页脚备案信息
 ================
@@ -15,7 +15,9 @@
     "version": "20.0.1.0.0",
     "category": "Website/Website",
     "license": "LGPL-3",
-    "author": "cn_test",
+    "author": "Custom",
+    "support": "317102972@qq.com",
+    "images": ["static/description/cover.png"],
     "depends": ["website", "filing_management"],
     "data": [
         "views/website_views.xml",

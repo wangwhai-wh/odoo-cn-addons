@@ -1,0 +1,92 @@
+<section class="oe_container">
+    <div class="row">
+        <div class="col-12">
+            <h2 class="text-center" style="color:#8a4b00;">Filing Management</h2>
+            <p class="text-center" style="font-size:16px;">
+                A filing ledger for the registrations a Chinese company has to keep and prove: one configurable filing
+                type master data, a two-step approval, expiry reminders and a printable registration form.
+            </p>
+            <p class="text-center text-muted">
+                Odoo 20 - Community and Enterprise - License LGPL-3 - Depends on <b>base</b> and <b>mail</b> only
+            </p>
+        </div>
+    </div>
+
+    <div class="row mt-4">
+        <div class="col-12">
+            <img class="img-fluid" src="cover.png" alt="Filing ledger grouped by state"/>
+        </div>
+    </div>
+
+    <div class="row mt-4">
+        <div class="col-12">
+            <h3>What it does</h3>
+            <ul style="font-size:15px; line-height:1.7;">
+                <li><b>Filing types as master data.</b> Website/domain ICP filing, investment project filing, seal and
+                    licence filing, asset and equipment filing ship ready to use - add your own types with a code and a
+                    prefix.</li>
+                <li><b>Automatic references.</b> Each filing record gets a year-based sequence reference such as
+                    BA/2026/0001, so the ledger stays citable across departments.</li>
+                <li><b>Two-step approval.</b> Draft, submitted for first review, first review passed, final review
+                    passed, filed. Either reviewer can reject with a reason, and every step is traced in the chatter
+                    and in a change log.</li>
+                <li><b>Validity and reminders.</b> An issue date, an expiry date and a daily cron: records close to
+                    expiry are flagged and the responsible user receives an activity, so nothing lapses silently.</li>
+                <li><b>Printable registration form.</b> A PDF report renders the filing as the paper form companies
+                    keep in their compliance binder.</li>
+                <li><b>Two-level rights.</b> A filing officer group can create and submit, a filing manager group
+                    approves; multi-company rules keep subsidiaries apart.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="row mt-4">
+        <div class="col-md-6">
+            <img class="img-fluid" src="screenshot-1-ledger.png" alt="Filing ledger kanban"/>
+            <p class="text-muted mt-2">The ledger as a kanban by state: drafts, records waiting for first review and
+                filed records, each card showing the type and the expiry date.</p>
+        </div>
+        <div class="col-md-6">
+            <img class="img-fluid" src="screenshot-2-record.png" alt="Filing record form"/>
+            <p class="text-muted mt-2">A filing record: the status stepper, the external registration number, the
+                authority, the linked business documents and the responsible people.</p>
+        </div>
+    </div>
+
+    <div class="row mt-4">
+        <div class="col-12">
+            <h3>Installation</h3>
+            <ol style="font-size:15px; line-height:1.7;">
+                <li>Install the module. The four filing types and their sequences are created on install; demo data is
+                    only loaded in demo databases.</li>
+                <li>Give the filing officer and filing manager groups to the people who maintain the ledger.</li>
+                <li>Create a record, fill the external number and the authority, submit it and run the two approvals.</li>
+                <li>Print the registration form from the record's print menu.</li>
+            </ol>
+        </div>
+    </div>
+
+    <div class="row mt-4">
+        <div class="col-12">
+            <h3>Good to know</h3>
+            <table class="table table-sm" style="font-size:14px;">
+                <tbody>
+                <tr><td style="width:38%;">Optional companions</td><td>Bridge modules that attach a filing to sale
+                    orders, purchase orders, projects or company assets exist in the same source repository; they are
+                    not required for the ledger itself.</td></tr>
+                <tr><td>Expiry job</td><td>A daily scheduled action; it creates activities for the responsible user and
+                    does not send mail by itself.</td></tr>
+                <tr><td>Numbering</td><td>One sequence shared by all types, <code>BA/&lt;year&gt;/&lt;0001&gt;</code>;
+                    the filing type carries its own validity defaults and reminder lead time instead.</td></tr>
+                <tr><td>Attachments</td><td>The record keeps attachments and the chatter, so the approval trail and the
+                    scanned certificate stay together.</td></tr>
+                <tr><td>What it is not</td><td>It does not submit anything to a government portal; it tracks and proves
+                    what you filed.</td></tr>
+                </tbody>
+            </table>
+            <p class="text-muted" style="font-size:13px;">
+                Support: 317102972@qq.com - Source and issues: github.com/wangwhai-wh (mirror: gitee.com/wangwhai).
+            </p>
+        </div>
+    </div>
+</section>

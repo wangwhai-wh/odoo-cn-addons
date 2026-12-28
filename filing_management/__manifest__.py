@@ -1,6 +1,6 @@
 {
-    'name': '备案管理',
-    'summary': '备案台账、两级审批、有效期预警与备案登记表',
+    'name': 'Filing Management',
+    'summary': 'Filing ledger with two-step approval, expiry reminders and a printable registration form',
     'description': """
 备案管理
 ========
@@ -22,6 +22,8 @@
     'version': '20.0.1.0.0',
     'license': 'LGPL-3',
     'author': 'Custom',
+    'support': '317102972@qq.com',
+    'images': ['static/description/cover.png'],
     'depends': ['base', 'mail'],
     'data': [
         'security/filing_security.xml',

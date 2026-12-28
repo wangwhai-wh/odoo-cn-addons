@@ -1,0 +1,90 @@
+<section class="oe_container">
+    <div class="row">
+        <div class="col-12">
+            <h2 class="text-center" style="color:#1f3864;">Website CN ICP Footer</h2>
+            <p class="text-center" style="font-size:16px;">
+                Put the ICP filing number and the public security filing number on the footer of every page of your
+                Chinese company website, as mainland hosting compliance requires, without touching templates.
+            </p>
+            <p class="text-center text-muted">
+                Odoo 20 - Community and Enterprise - License LGPL-3 - Depends on <b>Filing Management</b>
+            </p>
+        </div>
+    </div>
+
+    <div class="row mt-4">
+        <div class="col-12">
+            <img class="img-fluid" src="cover.png" alt="Filing numbers configured on the website record"/>
+        </div>
+    </div>
+
+    <div class="row mt-4">
+        <div class="col-12">
+            <h3>What it does</h3>
+            <ul style="font-size:15px; line-height:1.7;">
+                <li><b>One place to fill in.</b> The ICP number, its query link, the public security number and its
+                    query link live on the website record, so every page of the site picks them up at once.</li>
+                <li><b>Rendered under the copyright line.</b> The numbers appear as a single line below the existing
+                    footer copyright, each one linking to the official query service
+                    (beian.miit.gov.cn / beian.mps.gov.cn).</li>
+                <li><b>Nothing when empty.</b> If the fields are blank, the footer renders exactly as before - no
+                    empty line, no broken layout.</li>
+                <li><b>Optional link to the filing ledger.</b> Pick a website/domain filing record from <i>Filing
+                    Management</i> and the footer takes its external filing number automatically, so you do not type
+                    the same number twice.</li>
+                <li><b>Menu entry.</b> A <i>Filing Information</i> entry is added under Website - Configuration, so
+                    the numbers are reachable without opening developer mode.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="row mt-4">
+        <div class="col-md-6">
+            <img class="img-fluid" src="screenshot-1-settings.png" alt="Filing tab on the website form"/>
+            <p class="text-muted mt-2">The <i>Filing Information</i> tab on the website form: ICP number, query link,
+                public security number and the optional ledger link.</p>
+        </div>
+        <div class="col-md-6">
+            <img class="img-fluid" src="screenshot-2-footer.png" alt="Filing numbers on the website footer"/>
+            <p class="text-muted mt-2">The published footer: ICP and public security numbers under the copyright line,
+                both clickable.</p>
+        </div>
+    </div>
+
+    <div class="row mt-4">
+        <div class="col-12">
+            <h3>Installation</h3>
+            <ol style="font-size:15px; line-height:1.7;">
+                <li>Install <b>Filing Management</b> first (it is published from the same repository), then install
+                    this module.</li>
+                <li>Open Website - Configuration - Filing Information (or Website - Settings - Website - <i>Filing
+                    Information</i> tab).</li>
+                <li>Fill in the ICP number and, if you have one, the public security filing number. Save.</li>
+                <li>Reload the front end: the numbers are now under the copyright line on every page.</li>
+            </ol>
+        </div>
+    </div>
+
+    <div class="row mt-4">
+        <div class="col-12">
+            <h3>Good to know</h3>
+            <table class="table table-sm" style="font-size:14px;">
+                <tbody>
+                <tr><td style="width:38%;">Where the numbers are stored</td><td>On <code>website</code> (4 fields),
+                    not in a separate model - so multi-website setups can show different numbers per site.</td></tr>
+                <tr><td>Default query links</td><td>Pre-filled with the MIIT and MPS query entry points; editable per
+                    website.</td></tr>
+                <tr><td>Hard dependency</td><td><code>filing_management</code> is required for the optional ledger
+                    link; the footer line itself only needs the website fields.</td></tr>
+                <tr><td>Language of the injected text</td><td>It is your own number, stored as data - nothing is
+                    translated or generated.</td></tr>
+                <tr><td>Scope</td><td>Footer rendering only. The module does not file anything for you and does not
+                    replace legal advice on filing obligations.</td></tr>
+                </tbody>
+            </table>
+            <p class="text-muted" style="font-size:13px;">
+                Support: 317102972@qq.com - Source and issues: github.com/wangwhai-wh (mirror: gitee.com/wangwhai).
+            </p>
+        </div>
+    </div>
+</section>
