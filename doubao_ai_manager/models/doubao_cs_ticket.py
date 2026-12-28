@@ -162,6 +162,36 @@ class DoubaoTicket(models.Model):
     # ------------------------------------------------------------------
     # AI 处理流程
     # ------------------------------------------------------------------
+    def _ai_risk(self):
+        """服务端风险裁决：与模型结论独立，模型只能建议转人工，不能否定转人工。"""
+        self.ensure_one()
+        return self.env['doubao.ai.service'].assess_untrusted(self.body or '')
+
+    def _ai_flag_labels(self, risk):
+        labels = []
+        if risk.get('injection'):
+            labels.append('疑似提示注入：%s' % '、'.join(risk['injection'][:5]))
+        if risk.get('high_risk'):
+            labels.append('高风险主题：%s' % '、'.join(risk['high_risk'][:5]))
+        if risk.get('soft_risk'):
+            labels.append('需人工把关：%s' % '、'.join(risk['soft_risk'][:5]))
+        return labels
+
+    def _ai_escalate(self, reason):
+        """落成「待人工」并留痕；已回复/已关闭的工单只留痕不改状态。"""
+        self.ensure_one()
+        if self.state in ('sent', 'closed'):
+            self.message_post(
+                body='AI 客服：%s。工单已回复，请人工复核。' % reason,
+                subtype_xmlid='mail.mt_note')
+            return True
+        if self.state != 'needs_human':
+            self.state = 'needs_human'
+            self.message_post(
+                body='AI 客服：%s。已强制转人工，该判定不受模型输出影响。' % reason,
+                subtype_xmlid='mail.mt_note')
+        return True
+
     def _auto_handle(self):
         self.ensure_one()
         service = self.env['doubao.ai.service']
@@ -170,13 +200,23 @@ class DoubaoTicket(models.Model):
         if mode == 'off':
             return
         self.action_generate_reply()
-        if self.state in ('sent', 'closed'):
+        if self.state in ('sent', 'closed', 'needs_human'):
             return
+        risk = self._ai_risk()
         threshold = cfg['auto_reply_threshold']
+        # 第 1 道闸：服务端判定为注入或高风险，一律不自动对外发送
+        if risk['blocking']:
+            self.state = 'needs_human'
+            return
         if self.ai_confidence < threshold or not self.ai_reply:
             self.state = 'needs_human'
             return
-        if mode == 'auto':
+        # 第 2 道闸：没有知识库依据的答复只做草稿，不直接发客户
+        if not self.matched_faq_id:
+            self.state = 'drafted'
+            return
+        # 第 3 道闸：价格/库存/交期等需人工把关的话题只出草稿
+        if mode == 'auto' and not risk['soft_risk']:
             self.action_send_reply()
         else:
             self.state = 'drafted'
@@ -184,6 +224,7 @@ class DoubaoTicket(models.Model):
     def action_generate_reply(self):
         self.ensure_one()
         result = self.env['doubao.ai.service'].generate_customer_reply(self)
+        risk = result.get('risk') or self._ai_risk()
         self.write({
             'ai_reply': result['reply'],
             'ai_confidence': result['confidence'],
@@ -193,6 +234,16 @@ class DoubaoTicket(models.Model):
         })
         if result['matched_faq']:
             result['matched_faq'].action_mark_hit()
+        # 服务端裁决优先：模型返回的 need_human 只能往上抬，不能把人工判定取消
+        if risk['blocking']:
+            notes = '；'.join(self._ai_flag_labels(risk))
+            self._ai_escalate(notes)
+            return True
+        # 答复侧裁决：没有知识库依据的承诺类表述（已退款/赔付/补偿…）同样不放行
+        flags = result.get('reply_flags') or []
+        if flags:
+            self._ai_escalate('答复含无知识库依据的承诺：%s' % '、'.join(flags))
+            return True
         if result['need_human'] or result['confidence'] < 0.5:
             self.state = 'needs_human'
         elif self.state == 'new':
