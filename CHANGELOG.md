@@ -1,5 +1,12 @@
 # 变更记录
 
+## v1.20.0 — 并入 documents_community / sign_community 两个独立仓库（2026-12-30）
+
+- **仓库合并**：独立仓库 `odoo-documents-community`（Documents 社区平替）与 `odoo-sign-community`（Sign 社区平替）整体并入本仓库，目录名与模块技术名对齐为 `documents_community`（20.0.1.3.1）、`sign_community`（20.0.1.1.1）。代码与合并前一致，只把 `__manifest__.py` 的 `website` 指向本仓库，并去掉单仓库才需要的 `.gitignore`、`README.rst` 与重复的 `LICENSE`（根目录已有一份）。
+- **README**：模块表补两行（依赖与一句话说明）、目录结构与文档索引各补两处、快速安装的 `-i` 列表补两个模块；顺手校正三个已升级但没同步的版本号——`sale_order_cost` 20.0.1.0.1、`cn_cost_manufacturing` 20.0.1.0.1、`cn_purchase_flow` 20.0.1.0.2。
+- **静态校验**：16 个 Python 文件编译通过、11 个 XML 解析通过、各模块 `zh_CN.po` 与 `.pot` 在位、模块内无旧仓库名残留引用。
+- **边界**：两个原仓库未删除、保持现状；后续维护以本仓库为准，不再单独更新它们。
+
 ## v1.19.1 — 修复销售订单「成本测算」字段重叠（2026-12-30）
 
 - **现象**：销售订单表单底部「成本测算」区块里 `¥1,000.00`、`¥800.00`、`¥0.00` 与毛利率数字互相压叠，成本状态徽章被裁成半个字。
