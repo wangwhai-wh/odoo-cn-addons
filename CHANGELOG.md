@@ -1,5 +1,18 @@
 # 变更记录
 
+## v1.17.0 — 新增 cn_no_enterprise（屏蔽企业版设置入口 + 自研替代，2026-12-30）
+
+- **新模块 `cn_no_enterprise` 20.0.1.0.0**：社区版 `stock` / `mrp` 设置页里只对企业版有意义的入口统一收敛，并换成自研模块入口。
+  - 库存设置：移除「质量」`quality_control` 与整块「条码」`barcode_setting_container`（条码扫描器 + 库存条形码数据库，两项都属企业版，整块移除避免留空标题）。
+  - 制造设置：移除「工单扫码」`process_mrp_barcodes`、「质量」`quality_control_mrp`、只剩 MPS 的「计划」区块 `block[setting[@id='mrp_mps']]`。
+  - 替代入口：扫码作业 → `mes_pipeline` 扫码台 / 扫码枪配置 / 扫描记录；质量检验 → `mes_pipeline` 首件确认 + `cn_warehouse_qc` 不良品转库 / 盘点计划；生产计划 → `mes_shift_planning` 工序排产 / 排班计划。
+  - 不依赖任何企业版模块，只改设置页视图，卸载即恢复原样。
+- **`cn_warehouse` 20.0.1.0.2**：把上一版临时加的设置页隐藏视图移交给 `cn_no_enterprise`（同一节点被两个模块先后 replace 会报 `cannot be located in parent view`），`data` 清空。
+- **踩坑**：`//block[@title='Planning']` 被 Odoo 拒绝（可翻译属性不能做选择器），改用相对谓词；多个自研模块不要重复 replace 同一节点，移除逻辑集中在一个模块。
+- **实库验收（2026-12-30）**：8 项断言全 PASS（库存质量/条码区块、制造工单扫码/质量/MPS 均不在合并视图；两个替代区块已插入且按钮解析到真实动作）；`-i cn_no_enterprise` 日志 0 ERROR，服务 active。
+
+## v1.16.1 — cn_warehouse 20.0.1.0.1 隐藏库存设置企业版入口（2026-12-30）
+
 ## v1.16.0 — 扫码登录正式模式改官方内嵌二维码（cn_wechat_login 20.0.1.3.0，2026-12-30）
 
 ### 按《网站应用微信登录开发指南》接入

@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 {
     "name": "仓库布局：来料 / 半成品 / 成品三仓 (cn_warehouse)",
-    "version": "20.0.1.0.1",
+    "version": "20.0.1.0.2",
     "category": "Inventory/Inventory",
     "author": "Custom (cn_warehouse)",
     "summary": "来料仓、半成品仓、成品仓分立，来料两步收货（收货待检 → 来料入库），各仓独立存放库位",
@@ -33,7 +33,7 @@
 * `cn_warehouse.loc_fg_stock`（成品存放）
     """,
     "depends": ["base", "stock", "mrp"],
-    "data": ["views/res_config_settings_views.xml"],
+    "data": [],
     "post_init_hook": "post_init_hook",
     "installable": True,
     "application": False,

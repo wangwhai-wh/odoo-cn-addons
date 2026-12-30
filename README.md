@@ -22,12 +22,13 @@
 | `cn_vat_report` | 20.0.1.1.0 | account | 社区版增值税申报：主表 + 附表一（销售）+ 附表二（进项）+ 附表校验，行定义表与税种归类可维护，一般纳税人 / 小规模两套口径，不依赖企业版 `account_reports` |
 | `mes_pipeline` | 20.0.1.1.0 | base, product, mail | 27 道工序扫码防错 + 扫码枪自动适配 + 工艺指南按岗位上发与阅读确认 |
 | `mes_shift_planning` | 20.0.1.0.0 | mes_pipeline, mrp, mail | 生产计划与排班：班次 → 排班 → 工序计划，排产按上岗证与负荷自动选人，扫码回写实际并算延期 |
-| `cn_warehouse` | 20.0.1.0.0 | stock, mrp, mes_pipeline | 仓库按「来料仓 / 半成品仓 / 成品仓」拆分，存放库位中文名 + 17 个活跃作业类型，MES 完工入库自动落成品仓/成品存放 |
+| `cn_warehouse` | 20.0.1.0.2 | stock, mrp, mes_pipeline | 仓库按「来料仓 / 半成品仓 / 成品仓」拆分，存放库位中文名 + 17 个活跃作业类型，MES 完工入库自动落成品仓/成品存放 |
 | `cn_warehouse_qc` | 20.0.1.0.0 | stock, cn_warehouse | 月 / 季 / 半年盘点与人工复核校验、不良品仓与退回供应商、残次品转库、报废审批与追踪报表 |
 | `cn_logistics` | 20.0.1.0.1 | stock, mrp, sale_stock, cn_warehouse, mes_pipeline | 按生产计划 BOM 展开把物料配送到岗位线边库位（缺料拦截 + 退回线边）+ 成品发货登记与销售单据关联、发货留痕 |
 | `doubao_ai_manager` | 20.0.1.1.0 | base, mail, account, sale, purchase, stock, stock_account | 销售/采购/库存三账自动对账 + 客户来信 AI 自动客服 + 调用日志/熔断/提示词模板 |
 | `website_cn_icp` | 20.0.1.0.2 | website, filing_management | 网站页脚 ICP/公安备案号，网站配置内可维护 |
 | `cn_website_seo` | 20.0.1.0.0 | website | 网站 SEO / AEO / GEO：关键词库与标题覆盖率、页面 100 分体检 + 全站批次、JSON-LD `@graph`、robots AI 爬虫策略、llms.txt、爬虫抓取日志（含 404 死链） |
+| `cn_no_enterprise` | 20.0.1.0.0 | stock, mrp, mes_pipeline, cn_warehouse_qc, mes_shift_planning | 社区版收敛：屏蔽库存/制造设置里只对企业版有意义的质量、条码、MPS 入口，换成自研的扫码台、首件确认、不良品与盘点、工序排产入口 |
 | `cn_wechat_login` | 20.0.1.3.0 | base, web | 微信/企业微信扫码登录 + 账号绑定：正式模式用官方 wxLogin.js 内嵌二维码并按官方口径做配置体检（https + 备案域名 + 凭据齐全才出码）；绑定收进用户资料页签、解绑后才可重绑、令牌一次性；演示模式只允许登录配置的唯一操作工账号 |
 | `sale_order_cost` | 20.0.1.0.0 | sale_management | 报价/下单环节成本与毛利测算：行成本、订单成本、毛利与毛利率三态（正常/低毛利/亏本），亏本订单普通人员不可确认、主管可放行 |
 | `cn_account_reconcile` | 20.0.1.1.0 | account, stock, stock_account | 业务单据 ↔ 会计凭证成套核对：库存出入库单、收款单、折旧凭证与凭证金额核对，状态分一致/金额不符/仅草稿凭证/未出凭证，汇总与穿透跳转 |
