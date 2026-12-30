@@ -1,5 +1,21 @@
 # 变更记录
 
+## v1.14.0 — 生产计划与排班（mes_shift_planning 20.0.1.0.0，2026-12-30）
+
+### 新模块 `mes_shift_planning`（depends mes_pipeline, mrp, mail）
+
+- **班次 `mes.shift`**：开始/结束时刻、休息时长、跨天班（20:00 → 次日 08:00）、有效工时；`_bounds(day)` 按用户时区换算 UTC 起止。内置常白班 DAY8（8h）、白班 DAY12、夜班 NIGHT12（跨天 12h）。
+- **排班 `mes.shift.schedule`**：日期 + 班次 + 岗位 + 上岗人员，草稿/已发布/已完成/已取消（chatter 跟踪）；自动算班次起止与工时，`task_ids` 承载当天排入工序并统计工序数、已排工时、负荷百分比；`unique(date, shift_id, user_id, company_id)` 保证同一人同班次唯一；`_get_or_create()` 排产时复用排班；已有人过站完成时禁止取消排班。
+- **工序计划**：`mes.order.process` 扩展 `plan_date / plan_shift_id / plan_workstation_id / plan_user_id / plan_schedule_id / plan_hours / planned_start / planned_end`，以及 `actual_start / actual_end / delay_hours`；`plan_state` 五态（未排产·已排产·已延期·已完成·已跳过）。
+- **扫码闭环**：扫码过站写 `state='done'` 时由本模块 `write()` 覆写自动回写实际开始/结束，**未修改 `mes_pipeline` 任何代码**；`action_reset` 复位时同步清空实际时间。
+- **资质校验前移**：约束 `_check_plan_user_skill` 在写计划人员/计划日期时按上岗证校验，证过期或资质不含该工序直接拦下；口径与扫码台一致（无资质记录放行）。
+- **排产向导 `mes.shift.assign.wizard`**：多选待加工序批量排产，按「岗位在岗 ∩ 资质覆盖 ∩ 证未过期」自动选人并取当日负荷最低者；两阶段校验——任一道不合格即整体不写库，返回「有 N 道工序不满足排产条件，本次未写入任何计划」；可选同时发布排班。
+- **工单侧**：`plan_summary`（已排 / 总数）、`plan_start`、`plan_end`、`plan_late_count`；表单「排产」按钮一键带出本单待加工序。
+- **界面**：制造 → Planning 下新增排班计划（列表/表单/日历/透视）、工序排产（列表/表单/搜索，延期行标红）、排班配置 → 班次；工单表单与工序明细补充计划与实际列。
+- **权限**：新增用户组「生产计划员」`group_mes_planner`，挂 MES 权限体系，隐含内部用户。
+- **实库验证（2026-12-30）**：27 岗位 / 5 操作工主数据下跑完整链路——3 条排班（含 1 条跨天夜班 20:00→次日 02:00）、5 道工序计划、2 道模拟过站（打磨提前 0.42h、清洗延期 2.17h）、2 类资质拦截（过期证、超授权工序）均整体回滚未留脏数据；工单摘要 4 / 27 与 1 / 27，负荷统计与手工核算一致。
+- **边界**：同班次内多道工序均从班次起点起排，未做顺序串联；未联动设备/工位产能；排班「已完成」需手动收口；计划变更通知未接。
+
 ## v1.13.1 — 采购协同补丁（cn_purchase_flow 20.0.1.0.1，2026-12-27）
 
 ### 修复

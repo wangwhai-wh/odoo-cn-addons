@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- ============ 班次 ============ -->
+        <record id="view_mes_shift_list" model="ir.ui.view">
+            <field name="name">mes.shift.list</field>
+            <field name="model">mes.shift</field>
+            <field name="arch" type="xml">
+                <list string="班次" editable="bottom">
+                    <field name="sequence" widget="handle"/>
+                    <field name="name"/>
+                    <field name="code"/>
+                    <field name="hour_from" widget="float_time"/>
+                    <field name="hour_to" widget="float_time"/>
+                    <field name="crossover"/>
+                    <field name="break_minutes"/>
+                    <field name="duration_hours"/>
+                    <field name="schedule_count"/>
+                    <field name="active" widget="boolean_toggle"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="view_mes_shift_form" model="ir.ui.view">
+            <field name="name">mes.shift.form</field>
+            <field name="model">mes.shift</field>
+            <field name="arch" type="xml">
+                <form string="班次">
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="name"/>
+                                <field name="code"/>
+                                <field name="sequence"/>
+                                <field name="active"/>
+                            </group>
+                            <group>
+                                <field name="hour_from" widget="float_time"/>
+                                <field name="hour_to" widget="float_time"/>
+                                <field name="break_minutes"/>
+                                <field name="crossover"/>
+                                <field name="duration_hours"/>
+                                <field name="schedule_count"/>
+                            </group>
+                        </group>
+                        <field name="note" placeholder="班次说明…"/>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_mes_shift" model="ir.actions.act_window">
+            <field name="name">班次</field>
+            <field name="res_model">mes.shift</field>
+            <field name="view_mode">list,form</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">先建班次，再排班</p>
+                <p>班次决定每天可排的时段：开始/结束时间、休息时长、是否跨天。</p>
+            </field>
+        </record>
+    </data>
+</odoo>

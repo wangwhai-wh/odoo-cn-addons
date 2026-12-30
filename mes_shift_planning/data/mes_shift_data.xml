@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="shift_day" model="mes.shift">
+            <field name="name">常白班</field>
+            <field name="code">DAY8</field>
+            <field name="sequence">1</field>
+            <field name="hour_from">8.0</field>
+            <field name="hour_to">17.0</field>
+            <field name="break_minutes">60</field>
+            <field name="color">4</field>
+            <field name="note">08:00-17:00，午休 1 小时</field>
+        </record>
+        <record id="shift_white" model="mes.shift">
+            <field name="name">白班</field>
+            <field name="code">DAY12</field>
+            <field name="sequence">2</field>
+            <field name="hour_from">8.0</field>
+            <field name="hour_to">20.0</field>
+            <field name="break_minutes">60</field>
+            <field name="color">2</field>
+            <field name="note">08:00-20:00，两班倒的日班</field>
+        </record>
+        <record id="shift_night" model="mes.shift">
+            <field name="name">夜班</field>
+            <field name="code">NIGHT12</field>
+            <field name="sequence">3</field>
+            <field name="hour_from">20.0</field>
+            <field name="hour_to">8.0</field>
+            <field name="break_minutes">60</field>
+            <field name="color">5</field>
+            <field name="note">20:00-次日 08:00，跨天班</field>
+        </record>
+    </data>
+</odoo>

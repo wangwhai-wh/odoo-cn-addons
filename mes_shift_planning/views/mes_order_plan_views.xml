@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- ============ 工序排产列表（计划员主界面） ============ -->
+        <record id="view_mes_process_plan_list" model="ir.ui.view">
+            <field name="name">mes.order.process.plan.list</field>
+            <field name="model">mes.order.process</field>
+            <field name="arch" type="xml">
+                <list string="工序排产" multi_edit="1"
+                      decoration-danger="is_late" decoration-success="state == 'done'">
+                    <field name="is_late" column_invisible="True"/>
+                    <field name="order_id"/>
+                    <field name="sequence"/>
+                    <field name="process_name"/>
+                    <field name="plan_date"/>
+                    <field name="plan_shift_id"/>
+                    <field name="plan_workstation_id" optional="show"/>
+                    <field name="plan_user_id"/>
+                    <field name="planned_start"/>
+                    <field name="planned_end"/>
+                    <field name="plan_hours"/>
+                    <field name="plan_state" widget="badge"
+                           decoration-info="plan_state == 'planned'"
+                           decoration-danger="plan_state == 'late'"
+                           decoration-success="plan_state == 'done'"
+                           decoration-muted="plan_state in ('unplanned', 'skipped')"/>
+                    <field name="state" optional="hide"/>
+                    <field name="actual_start" optional="hide"/>
+                    <field name="actual_end" optional="hide"/>
+                    <field name="delay_hours" optional="show"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="view_mes_process_plan_form" model="ir.ui.view">
+            <field name="name">mes.order.process.plan.form</field>
+            <field name="model">mes.order.process</field>
+            <field name="arch" type="xml">
+                <form string="工序排产">
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="order_id" readonly="1"/>
+                                <field name="process_name" readonly="1"/>
+                                <field name="sequence"/>
+                                <field name="state"/>
+                            </group>
+                            <group>
+                                <field name="plan_date"/>
+                                <field name="plan_shift_id"/>
+                                <field name="plan_workstation_id"/>
+                                <field name="plan_user_id"/>
+                                <field name="plan_hours"/>
+                                <field name="plan_schedule_id"/>
+                            </group>
+                        </group>
+                        <group string="计划与实际">
+                            <group>
+                                <field name="planned_start"/>
+                                <field name="planned_end"/>
+                                <field name="plan_state"/>
+                            </group>
+                            <group>
+                                <field name="actual_start"/>
+                                <field name="actual_end"/>
+                                <field name="delay_hours"/>
+                            </group>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="view_mes_process_plan_search" model="ir.ui.view">
+            <field name="name">mes.order.process.plan.search</field>
+            <field name="model">mes.order.process</field>
+            <field name="arch" type="xml">
+                <search string="工序排产">
+                    <field name="order_id"/>
+                    <field name="process_id"/>
+                    <field name="plan_user_id"/>
+                    <field name="plan_date"/>
+                    <filter name="filter_unplanned" string="未排产" domain="[('plan_date', '=', False)]"/>
+                    <filter name="filter_planned" string="已排产" domain="[('plan_date', '!=', False)]"/>
+                    <filter name="filter_pending" string="未过站" domain="[('state', '=', 'pending')]"/>
+                    <filter name="group_plan_date" domain="[]" string="按计划日期" context="{'group_by': 'plan_date'}"/>
+                    <filter name="group_shift" domain="[]" string="按班次" context="{'group_by': 'plan_shift_id'}"/>
+                    <filter name="group_workstation" domain="[]" string="按岗位" context="{'group_by': 'plan_workstation_id'}"/>
+                    <filter name="group_user" domain="[]" string="按人员" context="{'group_by': 'plan_user_id'}"/>
+                    <filter name="group_order" domain="[]" string="按生产订单" context="{'group_by': 'order_id'}"/>
+                </search>
+            </field>
+        </record>
+
+        <record id="action_mes_process_plan" model="ir.actions.act_window">
+            <field name="name">工序排产</field>
+            <field name="res_model">mes.order.process</field>
+            <field name="view_mode">list,form</field>
+            <field name="domain">[('state', '=', 'pending')]</field>
+            <field name="context">{'search_default_filter_unplanned': 1}</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">没有待排工序</p>
+                <p>工单开工后会生成 27 道工序明细，在这里勾选后批量排到班次与人上。</p>
+            </field>
+        </record>
+
+        <!-- ============ 工单排产向导入口 ============ -->
+        <record id="action_mes_shift_assign" model="ir.actions.act_window">
+            <field name="name">工序排产</field>
+            <field name="res_model">mes.shift.assign.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+            <field name="context">{'default_auto_user': True}</field>
+        </record>
+
+        <!-- ============ 工单表单：加排产按钮、排产进度与计划列 ============ -->
+        <record id="view_mes_order_form_plan" model="ir.ui.view">
+            <field name="name">mes.order.form.plan</field>
+            <field name="model">mes.order</field>
+            <field name="inherit_id" ref="mes_pipeline.view_mes_order_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//header/button[@name='action_start']" position="after">
+                    <button name="action_open_shift_assign" string="排产" type="object"
+                            invisible="state in ('done', 'cancelled')"/>
+                </xpath>
+                <xpath expr="//field[@name='progress']" position="after">
+                    <field name="plan_summary" string="排产进度"/>
+                    <field name="plan_start"/>
+                    <field name="plan_end"/>
+                </xpath>
+                <xpath expr="//field[@name='line_ids']/list/field[@name='qty_ng']" position="after">
+                    <field name="plan_date" optional="show"/>
+                    <field name="plan_shift_id" optional="show"/>
+                    <field name="plan_user_id" optional="show"/>
+                    <field name="plan_state" widget="badge"
+                           decoration-info="plan_state == 'planned'"
+                           decoration-danger="plan_state == 'late'"
+                           decoration-success="plan_state == 'done'"
+                           decoration-muted="plan_state == 'unplanned'"/>
+                    <field name="planned_end" optional="hide"/>
+                    <field name="actual_end" optional="hide"/>
+                    <field name="delay_hours" optional="hide"/>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

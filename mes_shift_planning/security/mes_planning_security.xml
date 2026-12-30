@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- 生产计划员：维护班次、排班与工序排产 -->
+        <record id="group_mes_planner" model="res.groups">
+            <field name="name">生产计划员</field>
+            <field name="privilege_id" ref="mes_pipeline.res_groups_privilege_mes"/>
+            <field name="comment">维护班次、排班计划、把工单工序排到人与岗位上</field>
+            <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+        </record>
+
+        <record id="base.user_admin" model="res.users">
+            <field name="group_ids" eval="[(4, ref('group_mes_planner'))]"/>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- ============ 排班列表 ============ -->
+        <record id="view_mes_shift_schedule_list" model="ir.ui.view">
+            <field name="name">mes.shift.schedule.list</field>
+            <field name="model">mes.shift.schedule</field>
+            <field name="arch" type="xml">
+                <list string="排班" multi_edit="1">
+                    <field name="date"/>
+                    <field name="shift_id"/>
+                    <field name="workstation_id"/>
+                    <field name="user_id"/>
+                    <field name="department_id" optional="hide"/>
+                    <field name="state" widget="badge"
+                           decoration-info="state == 'draft'"
+                           decoration-success="state == 'published'"
+                           decoration-muted="state in ('done', 'cancelled')"/>
+                    <field name="planned_hours"/>
+                    <field name="task_count" sum="工序数"/>
+                    <field name="load_hours" sum="已排工时"/>
+                    <field name="utilization" widget="progressbar"/>
+                    <field name="note" optional="hide"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="view_mes_shift_schedule_form" model="ir.ui.view">
+            <field name="name">mes.shift.schedule.form</field>
+            <field name="model">mes.shift.schedule</field>
+            <field name="arch" type="xml">
+                <form string="排班">
+                    <header>
+                        <button name="action_publish" string="发布" type="object" class="btn-primary"
+                                invisible="state != 'draft'"/>
+                        <button name="action_done" string="完成" type="object"
+                                invisible="state in ('done', 'cancelled')"/>
+                        <button name="action_cancel" string="取消" type="object"
+                                invisible="state in ('done', 'cancelled')"/>
+                        <field name="state" widget="statusbar" statusbar_visible="draft,published,done"/>
+                    </header>
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="date"/>
+                                <field name="shift_id"/>
+                                <field name="user_id"/>
+                            </group>
+                            <group>
+                                <field name="workstation_id"/>
+                                <field name="department_id"/>
+                                <field name="planned_hours"/>
+                                <field name="load_hours"/>
+                                <field name="utilization" widget="progressbar"/>
+                            </group>
+                        </group>
+                        <field name="note" placeholder="班次交接事项、注意事项…"/>
+                        <notebook>
+                            <page string="排入工序" name="tasks">
+                                <field name="task_ids">
+                                    <list string="排入工序">
+                                        <field name="order_id"/>
+                                        <field name="sequence"/>
+                                        <field name="process_name"/>
+                                        <field name="plan_date"/>
+                                        <field name="planned_start"/>
+                                        <field name="planned_end"/>
+                                        <field name="plan_hours"/>
+                                        <field name="state" widget="badge"
+                                               decoration-success="state == 'done'"
+                                               decoration-warning="state == 'pending'"/>
+                                        <field name="actual_end"/>
+                                    </list>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <chatter/>
+                </form>
+            </field>
+        </record>
+
+        <record id="view_mes_shift_schedule_calendar" model="ir.ui.view">
+            <field name="name">mes.shift.schedule.calendar</field>
+            <field name="model">mes.shift.schedule</field>
+            <field name="arch" type="xml">
+                <calendar string="排班日历" date_start="start_dt" date_stop="stop_dt"
+                          color="shift_id" mode="month" quick_create="false">
+                    <field name="user_id"/>
+                    <field name="workstation_id"/>
+                    <field name="shift_id"/>
+                </calendar>
+            </field>
+        </record>
+
+        <record id="view_mes_shift_schedule_pivot" model="ir.ui.view">
+            <field name="name">mes.shift.schedule.pivot</field>
+            <field name="model">mes.shift.schedule</field>
+            <field name="arch" type="xml">
+                <pivot string="排班负荷">
+                    <field name="date" interval="day" type="row"/>
+                    <field name="shift_id" type="col"/>
+                    <field name="workstation_id"/>
+                    <field name="user_id"/>
+                    <field name="task_count" type="measure"/>
+                    <field name="load_hours" type="measure"/>
+                    <field name="planned_hours" type="measure"/>
+                </pivot>
+            </field>
+        </record>
+
+        <record id="view_mes_shift_schedule_search" model="ir.ui.view">
+            <field name="name">mes.shift.schedule.search</field>
+            <field name="model">mes.shift.schedule</field>
+            <field name="arch" type="xml">
+                <search string="排班">
+                    <field name="date"/>
+                    <field name="shift_id"/>
+                    <field name="workstation_id"/>
+                    <field name="user_id"/>
+                    <filter name="filter_published" string="已发布" domain="[('state', '=', 'published')]"/>
+                    <filter name="filter_draft" string="草稿" domain="[('state', '=', 'draft')]"/>
+                    <filter name="group_date" domain="[]" string="按日期" context="{'group_by': 'date'}"/>
+                    <filter name="group_shift" domain="[]" string="按班次" context="{'group_by': 'shift_id'}"/>
+                    <filter name="group_workstation" domain="[]" string="按岗位" context="{'group_by': 'workstation_id'}"/>
+                    <filter name="group_user" domain="[]" string="按人员" context="{'group_by': 'user_id'}"/>
+                    <filter name="group_state" domain="[]" string="按状态" context="{'group_by': 'state'}"/>
+                </search>
+            </field>
+        </record>
+
+        <record id="action_mes_shift_schedule" model="ir.actions.act_window">
+            <field name="name">排班计划</field>
+            <field name="res_model">mes.shift.schedule</field>
+            <field name="view_mode">calendar,list,form,pivot</field>
+            <field name="context">{'search_default_group_date': 1}</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">还没有排班</p>
+                <p>按「日期 + 班次 + 岗位 + 人员」建排班，或从工单里点「排产」自动生成。</p>
+            </field>
+        </record>
+    </data>
+</odoo>

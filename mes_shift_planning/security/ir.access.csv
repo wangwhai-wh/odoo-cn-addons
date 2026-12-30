@@ -1,0 +1,9 @@
+id,name,model_id,group_id/id,operation,domain
+mes_shift_planner,mes.shift,mes.shift,mes_shift_planning.group_mes_planner,crud,
+mes_shift_manager,mes.shift,mes.shift,mes_pipeline.group_mes_manager,crud,
+mes_shift_read,mes.shift,mes.shift,base.group_user,r,
+mes_schedule_planner,mes.shift.schedule,mes.shift.schedule,mes_shift_planning.group_mes_planner,crud,
+mes_schedule_manager,mes.shift.schedule,mes.shift.schedule,mes_pipeline.group_mes_manager,crud,
+mes_schedule_tech,mes.shift.schedule,mes.shift.schedule,mes_pipeline.group_mes_tech,r,
+mes_schedule_operator,mes.shift.schedule,mes.shift.schedule,mes_pipeline.group_mes_operator,ru,
+mes_shift_assign,mes.shift.assign.wizard,mes.shift.assign.wizard,base.group_user,crud,

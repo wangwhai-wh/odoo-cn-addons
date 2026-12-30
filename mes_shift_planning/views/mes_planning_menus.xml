@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- 挂在「制造 → 排期」菜单组下，与原有排期菜单并列 -->
+        <menuitem id="menu_mes_planning_calendar" name="排班计划" sequence="1"
+                  parent="mrp.mrp_planning_menu_root" action="action_mes_shift_schedule"
+                  groups="group_mes_planner,mes_pipeline.group_mes_manager,mes_pipeline.group_mes_tech,mes_pipeline.group_mes_operator"/>
+
+        <menuitem id="menu_mes_process_plan" name="工序排产" sequence="2"
+                  parent="mrp.mrp_planning_menu_root" action="action_mes_process_plan"
+                  groups="group_mes_planner,mes_pipeline.group_mes_manager,mes_pipeline.group_mes_tech"/>
+
+        <menuitem id="menu_mes_planning_config" name="排班配置" sequence="20"
+                  parent="mrp.mrp_planning_menu_root"
+                  groups="group_mes_planner,mes_pipeline.group_mes_manager"/>
+
+        <menuitem id="menu_mes_shift" name="班次" sequence="1"
+                  parent="menu_mes_planning_config" action="action_mes_shift"
+                  groups="group_mes_planner,mes_pipeline.group_mes_manager,mes_pipeline.group_mes_tech"/>
+    </data>
+</odoo>
