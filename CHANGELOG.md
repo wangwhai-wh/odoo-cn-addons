@@ -1,5 +1,13 @@
 # 变更记录
 
+## v1.19.1 — 修复销售订单「成本测算」字段重叠（2026-12-30）
+
+- **现象**：销售订单表单底部「成本测算」区块里 `¥1,000.00`、`¥800.00`、`¥0.00` 与毛利率数字互相压叠，成本状态徽章被裁成半个字。
+- **根因**：该区块把 Bootstrap 栅格 `<div class="row"><div class="col-lg-3">` 塞进了 `<group>` 里。Odoo 的 group 渲染器自己按格子分配宽度，Bootstrap 栅格在里面不生效，每个 col 被压成极窄一列，字段宽度 100% 互相覆盖。
+- **修复**：改回标准两列 group 结构（外层 `<group string="成本测算">` + 两个子 `<group>`），毛利率加 `widget="percentage"` 显示 `%`；订单行「毛利率」列改 `optional="hide"` 默认隐藏，避免订单行表格被撑出横向滚动。`sale_order_cost` 升 20.0.1.0.1。
+- **验证（实库）**：`get_view(view_type='form')` 后 arch 中 `col-lg-` 残留 0 处、`sale_cost_summary` 分组 1 个、`widget="percentage"` 生效；`-u sale_order_cost` 日志 0 ERROR，服务 active。
+- **口径**：表单里做多列布局一律用 `<group>` 嵌套或 `<div class="o_row">`，不要用 Bootstrap 的 `row` / `col-*`。
+
 ## v1.19.0 — 修复请购单/成本归集单表单被 chatter 挤成窄条（2026-12-30）
 
 - **现象**：新建「采购请购单」时表体被压成左侧一条窄带，右侧顶出两张整宽的邮件/活动表格；窗口缩小和全屏都变形。`cn_cost_manufacturing` 的成本归集单同一写法，存在同样隐患。

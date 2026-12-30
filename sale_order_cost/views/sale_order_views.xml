@@ -8,23 +8,19 @@
         <field name="arch" type="xml">
             <xpath expr="//field[@name='order_line']//list" position="inside">
                 <field name="unit_cost" optional="show"/>
-                <field name="line_margin_rate" optional="show"/>
+                <field name="line_margin_rate" optional="hide"/>
             </xpath>
             <xpath expr="//sheet" position="inside">
-                <group string="成本测算" class="o_group_col_4">
-                    <div class="row">
-                        <div class="col-lg-3">
-                            <field name="cost_total" widget="monetary" readonly="1"/>
-                            <field name="extra_cost_amount" widget="monetary" readonly="1"/>
-                        </div>
-                        <div class="col-lg-3">
-                            <field name="margin_total" widget="monetary" readonly="1"/>
-                            <field name="margin_rate" readonly="1"/>
-                        </div>
-                        <div class="col-lg-3">
-                            <field name="cost_status" widget="badge" readonly="1"/>
-                        </div>
-                    </div>
+                <group string="成本测算" name="sale_cost_summary">
+                    <group>
+                        <field name="cost_total" widget="monetary"/>
+                        <field name="extra_cost_amount" widget="monetary"/>
+                    </group>
+                    <group>
+                        <field name="margin_total" widget="monetary"/>
+                        <field name="margin_rate" widget="percentage"/>
+                        <field name="cost_status" widget="badge"/>
+                    </group>
                 </group>
             </xpath>
         </field>
