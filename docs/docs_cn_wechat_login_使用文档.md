@@ -83,15 +83,28 @@ sudo systemctl restart odoo20
 4. 电脑端 2 秒内轮询到确认，自动建立会话并跳转 `/odoo`；
 5. 同一张二维码**只能登录一次**，再次轮询返回 `used`。
 
-### 4.2 扫码登录（正式 OAuth 模式）
+### 4.2 扫码登录（正式 OAuth 模式，按微信官方文档接入）
 
-1. 微信开放平台创建「网站应用」，拿到 AppID/AppSecret，配置授权回调域（如 `erp.example.com`）；
-2. 企业微信管理后台创建自建应用，拿到 CorpID / AgentId / Secret，配置可信域名与「企业微信授权登录」回调；
-3. 后台把 `mode` 改为 `oauth`，填全凭据与 `base_url`；
-4. 二维码内容变为 `open.weixin.qq.com/connect/qrconnect` / `open.work.weixin.qq.com/wwopen/sso/qrConnect` 授权链接，`state` 为一次性登录令牌；
-5. 用户扫码授权后回调 `/cn_wechat/oauth/<channel>`，服务端用 code 换 openid/userid，再按绑定关系登录。
+代码侧已按《网站应用微信登录开发指南》实现：桌面端用官方 `WxLogin` JS 内嵌二维码（`scope=snsapi_login`、`style=black`、`stylelite=1`、`self_redirect=true`），出的是微信「微信登录」标准样式（标题 + 二维码 + 「请使用微信扫描以下二维码即可登录 “应用名称”」），手机上出现微信自己的「应用登录 / 确认登录」页。下面 5 步里 **第 1 步只能由账号主体在开放平台完成**，其余已可在系统里配置。
 
-> 若该微信/企业微信尚未绑定任何 Odoo 账号，回调页会提示「该身份未绑定账号，请先登录后在个人资料里绑定」，不会自动建号。
+| 步骤 | 做在哪 | 具体要求（官方口径） |
+| --- | --- | --- |
+| 1. 创建网站应用并通过审核 | 微信开放平台 → 管理中心 → 网站应用 | 需完成**开发者资质认证（企业主体）**；填应用名称（会显示在二维码下方提示和手机确认页）、应用官网、**授权回调域** |
+| 2. 拿凭据 | 同一页面「应用详情」 | AppID + AppSecret（Secret 只在开放平台可见，填进 Odoo 后不再回显） |
+| 3. 授权回调域 | 开放平台填写 | 只填**已备案域名**（如 `erp.example.com`），不带 `https://`、不带路径、不能用 IP/内网地址；本站回调地址固定为 `https://<该域名>/cn_wechat/oauth/wechat` |
+| 4. Odoo 侧配置 | 设置 → 微信登录 | 登录方式切「正式」；对外访问地址填 `https://erp.example.com`（须与授权回调域同域）；填 AppID/AppSecret；企业微信另填 CorpID/AgentId/Secret 并在企业微信后台配可信域名 |
+| 5. 验收 | 登录页 | 登录页出现官方「微信登录」二维码 → 手机扫码 → 手机点「确认登录」→ 电脑端 2 秒内进入系统；库里 `cn_wechat_login_session.state=used`、`user_id` 为绑定账号 |
+
+出码前的**配置体检**（不合格直接不出码并说明原因，避免拿着错配置去扫）：
+
+- 对外访问地址必须是 `https://`；是 IP 字面量会被拒绝（微信不接受 IP 作为授权回调域）；
+- `mode=oauth` 时 AppID / AppSecret（企业微信的 CorpID / AgentId / Secret）必须齐全；
+- 演示模式（`mode=demo`）不走这套体检，用于内网无凭据验证流程。
+
+> 若该微信/企业微信尚未绑定任何 Odoo 账号，回调页会提示「该身份未绑定账号，请先登录后在个人资料里绑定」，不会自动建号。`code` 有效期 10 分钟且只能换一次 `access_token`，`state` 用一次性令牌防 CSRF。
+
+> 现状提醒：本机站点是 `https://192.168.10.129`（内网 IP + 自签证书），**不满足**微信回调要求，所以正式模式在此环境只做“体检+拒绝出码”，要真出码需先把站点挂到已备案域名 + 正式证书。
+
 
 ### 4.3 在个人资料里绑定 / 重绑 / 解绑
 
@@ -316,4 +329,28 @@ sudo systemctl restart odoo20
 | 8 | 测试后 `web.base.url` / `base_url` 仍为站点正式地址 | PASS |
 
 > 结论：演示模式从「任意选号登录」收敛为「只能登录设置里那一个操作工账号」，管理员账号在演示模式下无法作为登录目标。正式环境仍应切 `mode=oauth`，用微信开放平台网站应用授权。
+
+### 9.8 第六轮（正式模式改为官方内嵌二维码 + 配置体检，20.0.1.3.0）
+
+需求：严格按腾讯《网站应用微信登录开发指南》接入，桌面端效果与官方一致（微信「微信登录」标题 + 二维码 + 「请使用微信扫描以下二维码即可登录 “应用名称”」，手机端出现微信的「应用登录 / 确认登录」页）。
+
+| # | 改动 | 说明 |
+| --- | --- | --- |
+| 25 | 桌面端改用官方 `WxLogin` JS | 正式模式微信渠道不再用自绘 PNG，改为引入 `https://res.wx.qq.com/connect/zh_CN/htmledition/js/wxLogin.js` 并实例化 `WxLogin`：`scope=snsapi_login`、`style=black`、`stylelite=1`、`self_redirect=true`、`state`=一次性令牌、`redirect_uri` 经 UrlEncode |
+| 26 | `/cn_wechat/session` 返回官方参数 | 响应新增 `official / appid / redirect_uri`，前端据此决定挂官方 iframe 还是自绘二维码；企业微信仍走 qrConnect 自绘（官方无对应 JS） |
+| 27 | 出码前配置体检 | 新增 `_oauth_problems()`：正式模式下 `base_url` 必须 https、不能是 IP 字面量（授权回调域必须是备案域名）、AppID/AppSecret（企业微信 CorpID/AgentId/Secret）必须齐全；不合格直接返回原因、不出码 |
+| 28 | 设置页提示对齐官方口径 | 「对外访问地址」帮助文案写明须与开放平台「授权回调域」同域、必须 https 域名、IP / http / 自签证书均不可用 |
+
+**验证（实库 2026-12-30）**
+
+| # | 断言 | 结果 |
+| --- | --- | --- |
+| 1 | 演示模式仍正常出码（`demo=True`，payload 指向模拟页） | PASS |
+| 2 | `mode=oauth` + `base_url` 为内网 IP → 出码被拒，提示「192.168.10.129 是 IP 地址…」「AppID/AppSecret 未填写完整」 | PASS |
+| 3 | `mode=oauth` + `https://erp.example.com` + 假凭据 → 放行，回调为 `https://erp.example.com/cn_wechat/oauth/wechat` | PASS |
+| 4 | 二维码内容逐项核对官方参数：`qrconnect` / `response_type=code` / `scope=snsapi_login` / `state=<token>` / `redirect_uri` 已 UrlEncode / 结尾 `#wechat_redirect` | 6/6 PASS |
+| 5 | 浏览器实测：切正式模式后登录页挂出官方 iframe，`src` 为 `open.weixin.qq.com/connect/qrconnect?...&login_type=jssdk&self_redirect=true&style=black&stylelite=1`，自绘二维码容器隐藏 | PASS |
+| 6 | 测试后配置复原：`mode=demo`、`base_url=https://192.168.10.129`、`web.base.url` 未变 | PASS |
+
+> 边界：假 AppID 下官方 iframe 会由微信侧报参数错误（属预期）；真出码只差开放平台侧的三件东西——企业资质认证、网站应用审核通过后的 AppID/AppSecret、已备案域名（含正式证书）。这三项只能由账号主体在 open.weixin.qq.com 完成。
 

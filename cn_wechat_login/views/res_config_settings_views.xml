@@ -30,7 +30,7 @@
                             <field name="wx_session_ttl"/>
                         </setting>
                         <setting id="wx_base_url_setting" string="对外访问地址"
-                                 help="拼回调地址用，例如 https://erp.example.com；留空则用系统参数 web.base.url">
+                                 help="必须与微信开放平台「授权回调域」同域：填已备案的 https 域名，例如 https://erp.example.com；留空则用系统参数 web.base.url。IP 地址、http、自签证书都不满足微信回调要求，正式模式会拒绝出码">
                             <field name="wx_base_url" placeholder="https://erp.example.com"/>
                         </setting>
                     </block>

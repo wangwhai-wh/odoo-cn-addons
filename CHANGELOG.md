@@ -1,5 +1,16 @@
 # 变更记录
 
+## v1.16.0 — 扫码登录正式模式改官方内嵌二维码（cn_wechat_login 20.0.1.3.0，2026-12-30）
+
+### 按《网站应用微信登录开发指南》接入
+
+- **桌面端官方二维码**：正式模式微信渠道改用官方 `wxLogin.js` 内嵌二维码（`new WxLogin({self_redirect:true, appid, scope:'snsapi_login', redirect_uri:<UrlEncode>, state:<一次性令牌>, style:'black', stylelite:1})`），登录页即为微信「微信登录」标准样式，手机端是微信自己的「应用登录 / 确认登录」页。
+- **接口补齐官方参数**：`/cn_wechat/session` 新增 `official / appid / redirect_uri`，前端据此切官方 iframe 或自绘二维码（企业微信仍用 qrConnect 自绘）。
+- **出码前配置体检 `_oauth_problems()`**：正式模式下要求 `base_url` 为 https、非 IP 字面量（授权回调域必须是备案域名）、AppID+AppSecret（企业微信 CorpID/AgentId/Secret）齐全；不合格直接返回原因、不出码，避免拿错配置去扫。
+- **设置页文案对齐官方口径**：对外访问地址须与开放平台「授权回调域」同域、必须 https 域名，IP / http / 自签证书均不可用。
+- **验证（实库 2026-12-30）**：演示模式出码回归 PASS；`oauth + IP` 被拒并给出两条原因；`oauth + https 域名 + 假凭据` 放行且回调为 `https://erp.example.com/cn_wechat/oauth/wechat`；二维码内容 6 项官方参数全 PASS；浏览器实测登录页挂出官方 iframe（`login_type=jssdk&self_redirect=true&style=black&stylelite=1`），自绘二维码隐藏；测试后配置已复原。
+- **边界**：真出码依赖开放平台侧——企业资质认证、网站应用审核通过后的 AppID/AppSecret、已备案域名 + 正式证书；内网 IP + 自签证书环境只能演示模式验证流程。
+
 ## v1.15.0 — 扫码登录演示模式越权修复（cn_wechat_login 20.0.1.2.0，2026-12-30）
 
 ### 安全（严重）

@@ -27,7 +27,10 @@
                 </div>
 
                 <div class="cn-wx-body">
-                    <div class="cn-wx-qrbox">
+                    <div class="cn-wx-official d-none" id="cn_wx_official">
+                        <div id="cn_wx_official_box" class="cn-wx-official-box"></div>
+                    </div>
+                    <div class="cn-wx-qrbox" id="cn_wx_qrbox">
                         <img class="cn-wx-qr" alt="扫码登录二维码" src=""/>
                         <div class="cn-wx-mask">
                             <span class="cn-wx-mask-text">正在生成二维码…</span>
@@ -66,6 +69,9 @@
                              border-radius: 16px; padding: 4px 14px; font-size: 13px; cursor: pointer; }
                 .cn-wx-tab.active { background: #0b62d0; border-color: #0b62d0; color: #fff; }
                 .cn-wx-qrbox { position: relative; width: 188px; height: 188px; margin: 6px auto 0; }
+                .cn-wx-official { margin: 6px auto 0; min-height: 340px; }
+                .cn-wx-official-box { width: 100%; }
+                .cn-wx-official-box iframe { border: 0; display: block; margin: 0 auto; }
                 .cn-wx-qr { width: 188px; height: 188px; display: block; border-radius: 6px; }
                 .cn-wx-mask { position: absolute; inset: 0; display: flex; align-items: center;
                               justify-content: center; background: rgba(255,255,255,.92);
@@ -85,6 +91,10 @@
                 var csrf = root.getAttribute('data-csrf');
                 var demo = root.getAttribute('data-demo') === '1';
                 var img = root.querySelector('.cn-wx-qr');
+                var qrbox = document.getElementById('cn_wx_qrbox');
+                var officialBox = document.getElementById('cn_wx_official');
+                var officialInner = document.getElementById('cn_wx_official_box');
+                var wxJsLoading = false;
                 var mask = root.querySelector('.cn-wx-mask');
                 var maskText = root.querySelector('.cn-wx-mask-text');
                 var tip = document.getElementById('cn_wx_tip');
@@ -161,6 +171,50 @@
                     }).catch(function () { polling = false; });
                 }
 
+                // 官方内嵌二维码：按《网站应用微信登录开发指南》引入 wxLogin.js
+                function loadWxJs(cb) {
+                    if (window.WxLogin) { cb(); return; }
+                    if (wxJsLoading) { return; }
+                    wxJsLoading = true;
+                    var s = document.createElement('script');
+                    s.src = 'https://res.wx.qq.com/connect/zh_CN/htmledition/js/wxLogin.js';
+                    s.onload = function () { wxJsLoading = false; cb(); };
+                    s.onerror = function () {
+                        wxJsLoading = false;
+                        showMask(true, '微信登录组件加载失败');
+                        say('微信登录组件（wxLogin.js）加载失败，请检查外网访问后刷新');
+                    };
+                    document.head.appendChild(s);
+                }
+
+                function renderOfficial(d) {
+                    officialBox.classList.remove('d-none');
+                    qrbox.classList.add('d-none');
+                    loadWxJs(function () {
+                        officialInner.innerHTML = '';
+                        new window.WxLogin({
+                            self_redirect: true,
+                            id: 'cn_wx_official_box',
+                            appid: d.appid,
+                            scope: 'snsapi_login',
+                            redirect_uri: d.redirect_uri,
+                            state: d.token,
+                            style: 'black',
+                            stylelite: 1,
+                            href: '',
+                            onReady: function (ready) {
+                                if (ready) { say('请用微信扫描下方二维码，并在手机上点「确认登录」'); }
+                            }
+                        });
+                    });
+                }
+
+                function hideOfficial() {
+                    if (officialBox) { officialBox.classList.add('d-none'); }
+                    if (officialInner) { officialInner.innerHTML = ''; }
+                    if (qrbox) { qrbox.classList.remove('d-none'); }
+                }
+
                 function start(channel) {
                     stop();
                     showMask(true, '正在生成二维码…');
@@ -182,13 +236,18 @@
                             return;
                         }
                         token = d.token;
-                        img.src = d.qr + '?t=' + Date.now();
                         showMask(false);
+                        if (d.official) {
+                            renderOfficial(d);
+                        } else {
+                            hideOfficial();
+                            img.src = d.qr + '?t=' + Date.now();
+                        }
                         if (d.demo && d.mobile && demoLink) {
                             demoLink.href = d.mobile;
                             demoLink.classList.remove('d-none');
                             say('演示模式：打开模拟手机页扫码确认');
-                        } else {
+                        } else if (!d.official) {
                             say('请用手机扫码并在手机上确认登录');
                         }
                         timer = setInterval(poll, 2000);

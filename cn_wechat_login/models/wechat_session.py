@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 import logging
+import re
 import secrets
 from datetime import timedelta
 from urllib.parse import quote
@@ -97,6 +98,8 @@ class CnWechatLoginSession(models.Model):
             'wechat': cfg['wx_enabled'] and bool(cfg['wx_appid']),
             'wecom': cfg['wecom_enabled'] and bool(cfg['wecom_corp_id']),
             'demo': cfg['mode'] == 'demo' and bool(self._demo_user()),
+            'mode': cfg['mode'],
+            'appid': cfg['wx_appid'],
             'password_login': cfg['password_login'],
             'ttl': cfg['ttl'],
         }
@@ -105,6 +108,39 @@ class CnWechatLoginSession(models.Model):
     def _base_url(self):
         cfg = self._cfg()
         return cfg['base_url'] or self.env['ir.config_parameter'].sudo().get_str('web.base.url', '') or ''
+
+    @api.model
+    def _callback_url(self, channel):
+        base = self._base_url().rstrip('/')
+        return (base + CALLBACK_PATH[channel]) if base else ''
+
+    @api.model
+    def _oauth_problems(self, cfg, channel='wechat'):
+        """按微信开放平台 / 企业微信的硬性要求体检配置，返回未通过项。
+
+        依据《网站应用微信登录开发指南》：
+        - 站点须 https（授权回调地址走 https）；
+        - 授权回调域须为开放平台里填写的**已备案域名**，不能是 IP；
+        - AppID / AppSecret 须为已审核通过的网站应用凭据。
+        """
+        problems = []
+        base = cfg['base_url'] or self.env['ir.config_parameter'].sudo().get_str('web.base.url', '')
+        if not base:
+            problems.append('未配置「对外访问地址」，无法生成回调地址。')
+            return problems
+        if not base.lower().startswith('https://'):
+            problems.append('回调地址必须是 https：微信开放平台与企业微信都不接受 http 回调。')
+        host = base.split('://', 1)[-1].split('/', 1)[0].split(':', 1)[0]
+        if re.match(r'^\d+\.\d+\.\d+\.\d+$', host):
+            problems.append('「%s」是 IP 地址，微信要求授权回调域为已备案域名（如 erp.example.com），'
+                            'IP 无法在开放平台填写。' % host)
+        if cfg['mode'] == 'oauth':
+            if channel == 'wechat' and not (cfg['wx_appid'] and cfg['wx_secret']):
+                problems.append('微信 AppID / AppSecret 未填写完整（需已审核通过的网站应用凭据）。')
+            if channel == 'wecom' and not (cfg['wecom_corp_id'] and cfg['wecom_agent_id']
+                                           and cfg['wecom_secret']):
+                problems.append('企业微信 CorpID / AgentId / Secret 未填写完整。')
+        return problems
 
     # ------------------------------------------------------------ 会话生命周期
     @api.model
@@ -118,6 +154,11 @@ class CnWechatLoginSession(models.Model):
         if demo and not self._demo_user():
             raise UserError('演示模式尚未指定可用的演示账号（须为普通操作工，'
                             '管理员账号不能用于演示），请到「设置 → 微信登录 → 登录方式」里选择后再试。')
+        if not demo:
+            problems = self._oauth_problems(cfg, channel)
+            if problems:
+                raise UserError('正式（OAuth）模式暂时无法出码：\n· ' + '\n· '.join(problems) +
+                                '\n请到「设置 → 微信登录」修正；内网无凭据验证请先把登录方式切到演示模式。')
         ttl = cfg['ttl'] if cfg['ttl'] > 0 else 300
         vals = {
             'channel': channel,

@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 import logging
 from datetime import timedelta
+from urllib.parse import quote
 
 from odoo import fields, http
 from odoo.exceptions import AccessDenied, UserError
@@ -69,6 +70,8 @@ class CnWechatLoginController(http.Controller):
             sess = self._sess().create_session(channel, ip=self._ip(), user_agent=self._ua())
         except UserError as exc:
             return self._json({'ok': False, 'message': str(exc)}, status=400)
+        cfg = self._sess()._cfg()
+        callback = self._sess()._callback_url(channel)
         return self._json({
             'ok': True,
             'token': sess.token,
@@ -77,6 +80,10 @@ class CnWechatLoginController(http.Controller):
             'ttl': int((sess.expires_at - fields.Datetime.now()).total_seconds()),
             'qr': '/cn_wechat/qr/%s.png' % sess.token,
             'mobile': ('/cn_wechat/mobile/%s' % sess.token) if sess.demo else '',
+            # 官方内嵌二维码（WxLogin JS）所需参数，仅正式模式且微信渠道
+            'official': (not sess.demo) and channel == 'wechat' and bool(cfg['wx_appid']),
+            'appid': cfg['wx_appid'] if channel == 'wechat' else '',
+            'redirect_uri': quote(callback, safe='') if callback else '',
         })
 
     # ------------------------------------------------------------------ 二维码

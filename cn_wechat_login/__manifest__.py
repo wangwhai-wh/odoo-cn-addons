@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 {
     'name': '微信 / 企业微信扫码登录与账号绑定 (cn_wechat_login)',
-    'version': '20.0.1.2.0',
+    'version': '20.0.1.3.0',
     'category': 'Technical/Security',
     'summary': '微信、企业微信扫码登录 Odoo；Odoo 账号与 OpenID/UserID 一对一绑定；登录与绑定全程留痕',
     'description': """
@@ -11,6 +11,8 @@
 1. 扫码登录
    * 登录页提供「企业微信扫码」「微信扫码」两种入口，手机扫码确认后浏览器自动登录，无需输密码；
    * 二维码内容为微信开放平台 qrconnect / 企业微信 qrConnect 的授权链接，state 为一次性登录令牌（默认 5 分钟）；
+   * 正式模式下微信渠道使用官方内嵌二维码（wxLogin.js，scope=snsapi_login，stylelite 新样式），页面即为微信「微信登录」标准样式；
+   * 正式出码前按官方要求体检：回调地址须为 https、授权回调域须为已备案域名（不能是 IP）、AppID/AppSecret 须齐全，不合格直接给出原因不出码；
    * 浏览器轮询 /cn_wechat/status/<token>，确认后由服务端完成会话建立，前端只负责跳转。
 
 2. 账号绑定

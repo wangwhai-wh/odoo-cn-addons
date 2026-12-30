@@ -28,7 +28,7 @@
 | `doubao_ai_manager` | 20.0.1.1.0 | base, mail, account, sale, purchase, stock, stock_account | 销售/采购/库存三账自动对账 + 客户来信 AI 自动客服 + 调用日志/熔断/提示词模板 |
 | `website_cn_icp` | 20.0.1.0.2 | website, filing_management | 网站页脚 ICP/公安备案号，网站配置内可维护 |
 | `cn_website_seo` | 20.0.1.0.0 | website | 网站 SEO / AEO / GEO：关键词库与标题覆盖率、页面 100 分体检 + 全站批次、JSON-LD `@graph`、robots AI 爬虫策略、llms.txt、爬虫抓取日志（含 404 死链） |
-| `cn_wechat_login` | 20.0.1.2.0 | base, web | 微信/企业微信扫码登录 + 账号绑定：绑定收进用户资料页签、已绑定/未绑定按钮同一位置、解绑后才可重绑、令牌一次性；演示模式只允许登录配置的唯一操作工账号（修认证绕过） |
+| `cn_wechat_login` | 20.0.1.3.0 | base, web | 微信/企业微信扫码登录 + 账号绑定：正式模式用官方 wxLogin.js 内嵌二维码并按官方口径做配置体检（https + 备案域名 + 凭据齐全才出码）；绑定收进用户资料页签、解绑后才可重绑、令牌一次性；演示模式只允许登录配置的唯一操作工账号 |
 | `sale_order_cost` | 20.0.1.0.0 | sale_management | 报价/下单环节成本与毛利测算：行成本、订单成本、毛利与毛利率三态（正常/低毛利/亏本），亏本订单普通人员不可确认、主管可放行 |
 | `cn_account_reconcile` | 20.0.1.1.0 | account, stock, stock_account | 业务单据 ↔ 会计凭证成套核对：库存出入库单、收款单、折旧凭证与凭证金额核对，状态分一致/金额不符/仅草稿凭证/未出凭证，汇总与穿透跳转 |
 | `cn_cost_manufacturing` | 20.0.1.0.0 | account, stock, stock_account, mrp, mrp_account | 制造成本归集分摊：料工费归集、制费按工时占比分摊、联副产品按售价比例分摊、归集/分摊/完工结转三段成本凭证 |
