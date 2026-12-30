@@ -1,14 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
 
-    <!-- 库存设置：去掉企业版的质量 / 条码入口，换成自研的扫码台与质检入口 -->
+    <!--
+        ========== 库存设置：屏蔽企业版「质量」「条码」，换成自研扫码台与质检入口 ==========
+        统一用 invisible 属性隐藏而不是删节点：其它模块可能还锚定这些节点，
+        删掉会让它们的 xpath 报 cannot be located in parent view。
+    -->
     <record id="res_config_settings_view_form_stock_cn_alt" model="ir.ui.view">
         <field name="name">res.config.settings.form.stock.cn.alt</field>
         <field name="model">res.config.settings</field>
         <field name="inherit_id" ref="stock.res_config_settings_view_form"/>
         <field name="arch" type="xml">
-            <xpath expr="//setting[@id='quality_control']" position="replace"/>
-            <xpath expr="//block[@name='barcode_setting_container']" position="replace"/>
+            <xpath expr="//setting[@id='quality_control']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//block[@name='barcode_setting_container']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
             <xpath expr="//block[@name='shipping_setting_container']" position="before">
                 <block title="替代方案（社区版自带）" name="cn_alt_setting_container">
                     <setting id="cn_alt_scan" string="扫码作业" help="企业版的「条码扫描器」由自研 MES 扫码台承担：扫码枪即插即用、焦点常驻、扫完自动提交，按岗位分配扫码枪配置，自动匹配下一道待过工序。">
@@ -25,15 +33,21 @@
         </field>
     </record>
 
-    <!-- 制造设置：去掉企业版的工单扫码 / 质量 / MPS 入口，换成自研的排产与扫码入口 -->
+    <!-- ========== 制造设置：屏蔽工单扫码 / 质量 / MPS，换成自研排产与扫码入口 ========== -->
     <record id="res_config_settings_view_form_mrp_cn_alt" model="ir.ui.view">
         <field name="name">res.config.settings.form.mrp.cn.alt</field>
         <field name="model">res.config.settings</field>
         <field name="inherit_id" ref="mrp.res_config_settings_view_form"/>
         <field name="arch" type="xml">
-            <xpath expr="//setting[@id='process_mrp_barcodes']" position="replace"/>
-            <xpath expr="//setting[@id='quality_control_mrp']" position="replace"/>
-            <xpath expr="//block[setting[@id='mrp_mps']]" position="replace"/>
+            <xpath expr="//setting[@id='process_mrp_barcodes']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//setting[@id='quality_control_mrp']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//block[setting[@id='mrp_mps']]" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
             <xpath expr="//block[@name='process_operations_setting_container']" position="after">
                 <block title="替代方案（社区版自带）" name="cn_alt_mrp_setting_container">
                     <setting id="cn_alt_mrp_scan" string="工单扫码" help="企业版「条码」应用里的工单扫码，由自研扫码台承担：每道工序扫产品二维码过站，扫错工序、无上岗证、缺料都会被拦。">
@@ -45,6 +59,108 @@
                         <button string="排班计划" type="action" name="%(mes_shift_planning.action_mes_shift_schedule)d"/>
                     </setting>
                 </block>
+            </xpath>
+        </field>
+    </record>
+
+    <!--
+        ========== 会计设置：屏蔽 AvaTax / 汇率自动更新 / Intrastat / 批量付款 / SEPA / 发票 OCR / 预算 / QIF ==========
+        这些全是企业版应用（或美欧本地化专用），中国本地化用不上；换成自研税务与报表入口。
+    -->
+    <record id="res_config_settings_view_form_account_cn_alt" model="ir.ui.view">
+        <field name="name">res.config.settings.form.account.cn.alt</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="account.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//setting[@id='avatax_settings']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//setting[@id='update_exchange_rates']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//setting[@id='intrastat_statistics']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//setting[@id='account_batch_payment']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//setting[@id='collect_customer_payment']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//setting[@id='sepa_payments']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//setting[@id='account_ocr_settings']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//setting[@id='account_budget']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//setting[field[@name='module_account_bank_statement_import_qif']]" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//block[setting[@id='account_budget']]" position="after">
+                <block title="替代方案（社区版自带）" name="cn_alt_account_setting_container">
+                    <setting id="cn_alt_cn_reports" string="中国税务与报表" help="企业版会计报表引擎（account_reports）由自研模块承担：增值税申报表、利润表（新列报准则五类·分析填列）、资产负债表、科目余额表、明细账。">
+                        <button string="增值税申报" type="action" name="%(cn_vat_report.action_cn_vat_report_wizard)d"/>
+                        <button string="利润表（新准则）" type="action" name="%(l10n_cn_plus.action_cn_report_income_new)d"/>
+                        <button string="资产负债表" type="action" name="%(l10n_cn_plus.action_cn_report_balance_sheet)d"/>
+                    </setting>
+                    <setting id="cn_alt_reconcile" string="单据与凭证核对" help="企业版的批量付款 / 对账类能力，由自研的「业务单据 ↔ 会计凭证」成套核对与收款对账单承担。">
+                        <button string="业务单据-凭证核对" type="action" name="%(cn_account_reconcile.action_cn_reconcile_wizard)d"/>
+                        <button string="收款对账单" type="action" name="%(cn_payment_collection.action_cn_payment_statement)d"/>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- ========== 采购设置：屏蔽三单匹配（企业版），换成自研请购审批与单据核对 ========== -->
+    <record id="res_config_settings_view_form_purchase_cn_alt" model="ir.ui.view">
+        <field name="name">res.config.settings.form.purchase.cn.alt</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="purchase.res_config_settings_view_form_purchase"/>
+        <field name="arch" type="xml">
+            <xpath expr="//setting[@id='three_way_matching']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//block[setting[@id='three_way_matching']]" position="after">
+                <block title="替代方案（社区版自带）" name="cn_alt_purchase_setting_container">
+                    <setting id="cn_alt_purchase_flow" string="采购内控" help="企业版的三单匹配由自研采购协同承担：请购单审批 → 转采购订单 → 收货 → 业务单据与凭证成套核对，供应商冻结与信用额度可拦截。">
+                        <button string="采购请购单" type="action" name="%(cn_purchase_flow.action_cn_purchase_request)d"/>
+                        <button string="业务单据-凭证核对" type="action" name="%(cn_account_reconcile.action_cn_reconcile_wizard)d"/>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- ========== 产品设置：屏蔽条码数据库（企业版 barcodelookup，在线查库依赖外网服务） ========== -->
+    <record id="res_config_settings_view_form_product_cn_alt" model="ir.ui.view">
+        <field name="name">res.config.settings.form.product.cn.alt</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="product.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//setting[@id='process_barcode_lookup_setting']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- ========== 销售设置：屏蔽佣金 / Amazon / Shopee 连接器（企业版） ========== -->
+    <record id="res_config_settings_view_form_sale_cn_alt" model="ir.ui.view">
+        <field name="name">res.config.settings.form.sale.cn.alt</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="sale.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//setting[@id='setting_commission']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//setting[@id='amazon_connector']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//setting[@id='shopee_connector']" position="attributes">
+                <attribute name="invisible">1</attribute>
             </xpath>
         </field>
     </record>

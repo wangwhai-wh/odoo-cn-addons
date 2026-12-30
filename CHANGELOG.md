@@ -1,5 +1,13 @@
 # 变更记录
 
+## v1.18.0 — cn_no_enterprise 20.0.1.0.1 收全站企业版设置入口，改隐藏不删节点（2026-12-30）
+
+- **覆盖面扩到 6 个设置页**：库存（质量 + 条码整块）、制造（工单扫码 + 质量 + MPS 区块）、会计（AvaTax、汇率自动更新、Intrastat、批量付款、SEPA 代扣、SEPA/ISO20022、发票 OCR、预算、QIF 导入）、采购（三单匹配）、产品（条码数据库）、销售（佣金、Amazon、Shopee）——共 16 个 `upgrade_boolean` 开关 + 2 个整块 + 1 个无 id 的 QIF 条目。
+- **实现方式改为 `position="attributes"` + `invisible="1"`**：不再用 `replace` 删节点。删节点会让其它模块锚定同一节点的 xpath 报 `cannot be located in parent view`（v1.17.0 已踩过一次），隐藏属性既保留继承链又不改别人的视图。
+- **替代入口扩到 4 个区块**：库存（扫码台 / 首件确认 / 不良品转库 / 盘点计划）、制造（扫码台 / 扫描记录 / 工序排产 / 排班计划）、会计（增值税申报 / 利润表新准则 / 资产负债表 / 业务单据-凭证核对 / 收款对账单）、采购（采购请购单 / 业务单据-凭证核对）。
+- **验证（实库）**：16 个 setting + QIF + 2 个区块全部带上 `invisible="1"`（PASS）；4 个替代区块与 7 个替代 setting 均在合并视图里；全站“仍可见的企业版开关”计数为 0；`-u` 日志 0 ERROR，服务 active。
+- 依赖补齐：`account`、`purchase`、`product`、`sale` 及自研 `cn_vat_report`、`l10n_cn_plus`、`cn_account_reconcile`、`cn_payment_collection`、`cn_purchase_flow`（替代按钮要引用它们的动作）。
+
 ## v1.17.0 — 新增 cn_no_enterprise（屏蔽企业版设置入口 + 自研替代，2026-12-30）
 
 - **新模块 `cn_no_enterprise` 20.0.1.0.0**：社区版 `stock` / `mrp` 设置页里只对企业版有意义的入口统一收敛，并换成自研模块入口。
