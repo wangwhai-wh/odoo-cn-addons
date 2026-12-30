@@ -1,5 +1,13 @@
 # 变更记录
 
+## v1.20.1 — 修 sale_order_cost 毛利率显示放大 100 倍（2026-12-30）
+
+- **现象**：销售订单表单「成本测算」里毛利率显示 `4444%`，正确值应为 44.44%（未税 1,800、成本 1,000、毛利 800）。
+- **根因**：`margin_rate` 字段按百分数存储（`44.44` 即 44.44%，公司阈值 `min_margin_rate` 同为百分数口径），v1.19.1 给它加了 `widget="percentage"`；该 widget 按「小数 × 100」渲染，于是又放大 100 倍。
+- **修复**：视图改回普通 Float 显示（去掉 widget）。字段口径、阈值比较、低毛利/亏本判定与消息文案一律不动；列表视图本来没加 widget，所以列表一直显示正确。
+- **验证**：`-u sale_order_cost` 0 ERROR、服务 active，`get_view` 中 `margin_rate` 节点已无 percentage widget；同批订单毛利率 S00017 −20.0（亏本）、S00014 7.0（低毛利）、S00013 33.33（正常），与「毛利 ÷ 未税金额」手算一致。
+- **口径**：Odoo 的 `percentage` widget 只适用于存小数的字段（0.4444 → 44.44%），存百分数的字段不能用，否则显示放大 100 倍。
+
 ## v1.20.0 — 并入 documents_community / sign_community 两个独立仓库（2026-12-30）
 
 - **仓库合并**：独立仓库 `odoo-documents-community`（Documents 社区平替）与 `odoo-sign-community`（Sign 社区平替）整体并入本仓库，目录名与模块技术名对齐为 `documents_community`（20.0.1.3.1）、`sign_community`（20.0.1.1.1）。代码与合并前一致，只把 `__manifest__.py` 的 `website` 指向本仓库，并去掉单仓库才需要的 `.gitignore`、`README.rst` 与重复的 `LICENSE`（根目录已有一份）。

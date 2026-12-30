@@ -30,7 +30,7 @@
 | `cn_website_seo` | 20.0.1.0.0 | website | 网站 SEO / AEO / GEO：关键词库与标题覆盖率、页面 100 分体检 + 全站批次、JSON-LD `@graph`、robots AI 爬虫策略、llms.txt、爬虫抓取日志（含 404 死链） |
 | `cn_no_enterprise` | 20.0.1.0.1 | stock, mrp, account, purchase, product, sale, mes_pipeline, cn_warehouse_qc, mes_shift_planning, cn_vat_report, l10n_cn_plus, cn_account_reconcile, cn_payment_collection, cn_purchase_flow | 社区版收敛：库存/制造/会计/采购/产品/销售设置里 16 个企业版开关 + 2 个整块 + QIF 一律用 `invisible` 隐藏（不删节点），并在原位置换成自研扫码台、首件确认、不良品与盘点、工序排产、增值税与报表、单据核对、请购审批入口 |
 | `cn_wechat_login` | 20.0.1.3.0 | base, web | 微信/企业微信扫码登录 + 账号绑定：正式模式用官方 wxLogin.js 内嵌二维码并按官方口径做配置体检（https + 备案域名 + 凭据齐全才出码）；绑定收进用户资料页签、解绑后才可重绑、令牌一次性；演示模式只允许登录配置的唯一操作工账号 |
-| `sale_order_cost` | 20.0.1.0.1 | sale_management | 报价/下单环节成本与毛利测算：行成本、订单成本、毛利与毛利率三态（正常/低毛利/亏本），亏本订单普通人员不可确认、主管可放行 |
+| `sale_order_cost` | 20.0.1.0.2 | sale_management | 报价/下单环节成本与毛利测算：行成本、订单成本、毛利与毛利率三态（正常/低毛利/亏本），亏本订单普通人员不可确认、主管可放行 |
 | `cn_account_reconcile` | 20.0.1.1.0 | account, stock, stock_account | 业务单据 ↔ 会计凭证成套核对：库存出入库单、收款单、折旧凭证与凭证金额核对，状态分一致/金额不符/仅草稿凭证/未出凭证，汇总与穿透跳转 |
 | `cn_cost_manufacturing` | 20.0.1.0.1 | account, stock, stock_account, mrp, mrp_account | 制造成本归集分摊：料工费归集、制费按工时占比分摊、联副产品按售价比例分摊、归集/分摊/完工结转三段成本凭证 |
 | `cn_purchase_flow` | 20.0.1.0.2 | purchase, account, l10n_cn_plus | 采购协同：请购单审批流转、审批后转采购订单、供应商冻结/信用额度内控、预付款凭证 |
