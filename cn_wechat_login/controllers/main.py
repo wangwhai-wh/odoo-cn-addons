@@ -232,6 +232,18 @@ class CnWechatLoginController(http.Controller):
         return Users.search([('wecom_userid', '=', profile['userid'])], limit=1), ''
 
     # ------------------------------------------------------- 演示：模拟手机页
+    def _demo_guard(self, sess):
+        """模拟手机页只给「发起二维码的那台设备」用，且只认一个普通演示账号。
+
+        历史问题（2026-12-30 整改）：该页 auth=public 且列出全部可登录用户，
+        confirm 又直接吃 POST 里的 user_id，等于任何人拿到链接就能以管理员登录。
+        """
+        ip = self._ip() or ''
+        if sess.ip and ip and sess.ip != ip and ip not in ('127.0.0.1', '::1'):
+            _logger.warning('演示确认来源不匹配：会话 ip=%s，请求 ip=%s', sess.ip, ip)
+            return '这个演示二维码不是从发起登录的那台设备打开的，已拒绝。请回到原浏览器重新点「演示模式」。'
+        return ''
+
     @http.route('/cn_wechat/mobile/<string:token>', type='http', auth='public', methods=['GET'],
                 csrf=False)
     def mobile_page(self, token, **kw):
@@ -240,34 +252,42 @@ class CnWechatLoginController(http.Controller):
             return self._render_error('二维码不存在或已失效。')
         if not sess.demo:
             return self._render_error('当前是正式模式，请直接用手机扫码，不要打开此页。')
+        refused = self._demo_guard(sess)
+        if refused:
+            return self._render_error(refused, status=403)
         sess._touch_expired()
-        users = request.env['res.users'].sudo().browse()
-        if sess.purpose == 'login':
-            users = request.env['res.users'].sudo().search([
-                ('share', '=', False), ('active', '=', True), ('wechat_login_allowed', '=', True),
-            ], order='id', limit=30)
+        demo_user = sess._demo_user()
+        if sess.purpose == 'login' and not demo_user:
+            return self._render_error(
+                '演示模式没有可用的演示账号：需要在「设置 → 微信登录 → 登录方式」里指定一个'
+                '普通操作工账号；管理员账号不允许用于演示登录。', status=403)
         return request.render('cn_wechat_login.mobile_page', {
             'sess': sess,
-            'users': users,
+            'demo_user': demo_user,
             'channel_label': CHANNEL_LABEL[sess.channel],
             'csrf_token': request.csrf_token(),
         })
 
     @http.route('/cn_wechat/mobile/<string:token>/confirm', type='http', auth='public',
                 methods=['POST'], csrf=True)
-    def mobile_confirm(self, token, user_id=None, **kw):
+    def mobile_confirm(self, token, **kw):
         sess = self._sess().search([('token', '=', token)], limit=1)
         if not sess:
             return self._render_error('二维码不存在或已失效。')
         if not sess.demo:
             return self._render_error('当前是正式模式，不能通过模拟页确认。')
+        refused = self._demo_guard(sess)
+        if refused:
+            return self._render_error(refused, status=403)
         if sess.state not in ('pending', 'scanned'):
             return self._render_error('该二维码已使用或已过期，请回到电脑刷新。')
-        user = request.env['res.users'].sudo().browse(int(user_id or 0)).exists()
-        if sess.purpose == 'bind':
-            user = sess.bind_user_id
+        # 账号只由服务端决定：绑定用会话里的目标账号，登录用配置的演示账号；
+        # 一律忽略请求里传的 user_id（防越权指定身份）。
+        user = sess.bind_user_id if sess.purpose == 'bind' else sess._demo_user()
         if not user:
-            return self._render_error('请选择一个要登录的账号。')
+            return self._render_error(
+                '演示模式没有可用的演示账号：需要在「设置 → 微信登录 → 登录方式」里指定一个'
+                '普通操作工账号；管理员账号不允许用于演示登录。', status=403)
         # 模拟身份：正式环境由微信返回 openid，演示时用固定前缀便于区分
         identity = ('demo-wx-%s' if sess.channel == 'wechat' else 'demo-wecom-%s') % user.id
         sess.action_scan(identity, user.name)
@@ -277,7 +297,7 @@ class CnWechatLoginController(http.Controller):
             return self._render_error(str(exc))
         return request.render('cn_wechat_login.mobile_page', {
             'sess': sess,
-            'users': request.env['res.users'].sudo().browse(),
+            'demo_user': sess._demo_user(),
             'channel_label': CHANNEL_LABEL[sess.channel],
             'csrf_token': request.csrf_token(),
         })

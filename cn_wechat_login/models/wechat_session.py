@@ -66,7 +66,28 @@ class CnWechatLoginSession(models.Model):
             'password_login': ICP.get_bool('cn_wechat_login.password_login', True),
             'ttl': ICP.get_int('cn_wechat_login.ttl', 300) or 300,
             'base_url': (ICP.get_str('cn_wechat_login.base_url', '') or '').rstrip('/'),
+            'demo_user_id': ICP.get_int('cn_wechat_login.demo_user_id', 0) or 0,
         }
+
+    @api.model
+    def _demo_user(self):
+        """演示模式唯一允许登录的账号。
+
+        演示模式的模拟手机页对公网可访问，如果能自由挑账号，等于任何知道链接的人
+        都能以管理员身份登录（2026-12-30 安全整改）。因此这里只认配置里指定的
+        一个普通操作工账号，且管理员账号一律拒绝。
+        """
+        uid = self._cfg().get('demo_user_id') or 0
+        empty = self.env['res.users'].sudo().browse()
+        if not uid:
+            return empty
+        user = self.env['res.users'].sudo().browse(int(uid)).exists()
+        if not user or not user.active or not user.wechat_login_allowed:
+            return empty
+        if user.has_group('base.group_system') or user.has_group('base.group_erp_manager'):
+            _logger.warning('演示账号 %s 属于管理权限组，拒绝用于演示登录', user.login)
+            return empty
+        return user
 
     @api.model
     def _login_page_config(self):
@@ -75,7 +96,7 @@ class CnWechatLoginSession(models.Model):
             'enabled': cfg['wx_enabled'] or cfg['wecom_enabled'],
             'wechat': cfg['wx_enabled'] and bool(cfg['wx_appid']),
             'wecom': cfg['wecom_enabled'] and bool(cfg['wecom_corp_id']),
-            'demo': cfg['mode'] == 'demo',
+            'demo': cfg['mode'] == 'demo' and bool(self._demo_user()),
             'password_login': cfg['password_login'],
             'ttl': cfg['ttl'],
         }
@@ -94,6 +115,9 @@ class CnWechatLoginSession(models.Model):
         cfg = self._cfg()
         if demo is None:
             demo = cfg['mode'] == 'demo'
+        if demo and not self._demo_user():
+            raise UserError('演示模式尚未指定可用的演示账号（须为普通操作工，'
+                            '管理员账号不能用于演示），请到「设置 → 微信登录 → 登录方式」里选择后再试。')
         ttl = cfg['ttl'] if cfg['ttl'] > 0 else 300
         vals = {
             'channel': channel,

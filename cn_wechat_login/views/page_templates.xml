@@ -158,19 +158,21 @@
                             </form>
                         </div>
                         <div t-else="">
-                            <p>选择要登录的账号：</p>
+                            <p>确认以该账号登录：</p>
+                            <div class="cn-user">
+                                <span>
+                                    <b t-out="demo_user.name"/>
+                                    <span class="cn-login" t-out="demo_user.login"/>
+                                </span>
+                                <span class="cn-tag">演示账号</span>
+                            </div>
                             <form t-attf-action="/cn_wechat/mobile/#{sess.token}/confirm" method="post">
                                 <input type="hidden" name="csrf_token" t-att-value="csrf_token"/>
-                                <label class="cn-user" t-foreach="users" t-as="u">
-                                    <input type="radio" name="user_id" t-att-value="u.id" required="required"/>
-                                    <span>
-                                        <b t-out="u.name"/>
-                                        <span class="cn-login" t-out="u.login"/>
-                                    </span>
-                                    <span class="cn-tag" t-if="u.wechat_bound or u.wecom_bound">已绑定</span>
-                                </label>
-                                <button type="submit" class="cn-btn">确认</button>
+                                <button type="submit" class="cn-btn">确认登录</button>
                             </form>
+                            <p class="text-muted small mt-2">
+                                演示账号由管理员在「设置 → 微信登录」里指定，页面不能选别的账号。
+                            </p>
                         </div>
                     </div>
 

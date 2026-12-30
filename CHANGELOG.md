@@ -1,5 +1,20 @@
 # 变更记录
 
+## v1.15.0 — 扫码登录演示模式越权修复（cn_wechat_login 20.0.1.2.0，2026-12-30）
+
+### 安全（严重）
+
+- **CWE-287 认证绕过 / CWE-639 越权**：演示模式的模拟手机页 `/cn_wechat/mobile/<token>`（`auth='public'`，链接在登录页公开）把内部用户整批渲染成单选列表，`/confirm` 又直接 `browse(int(user_id))` 后确认——匿名访问者可任选账号（含 Administrator）登录。
+- **修复：服务端裁决 + 最小暴露**
+  - 新增配置 `cn_wechat_login.demo_user_id`（设置 → 微信登录 → 演示账号）：演示模式只允许登录这一个账号；未配置时演示登录整体不可用，`create_session` 直接报错不出码。
+  - `_demo_user()` 校验：账号须启用、允许扫码登录，且不属于 `base.group_system` / `base.group_erp_manager`，管理员账号一律拒绝并记 warning。
+  - `mobile_page` 不再 `search` 用户：模板去掉 `users` 循环与 `name="user_id"` 单选，只渲染固定演示账号卡片。
+  - `mobile_confirm` 不再读取前端 `user_id`：登录用配置的演示账号，绑定只认会话里的 `bind_user_id`；手工 POST `user_id=2` 无效。
+  - 新增 `_demo_guard()`：请求来源 IP 与会话创建 IP 不一致（且非回环）直接 403，链接被转发到别的机器无法确认。
+  - `_login_page_config()['demo']` 仅在「mode=demo 且存在可用演示账号」时为真。
+- **实库回归（2026-12-30）**：模拟页无账号列表、无 `user_id` 单选、无 Administrator；恶意 POST `user_id=2` 后会话 `user_id=29`（李强）且日志记 `demo_login 李强`；把 `demo_user_id` 改为 2 时 `_demo_user()` 返回空且出码被拒；测试后 `web.base.url` / `base_url` 未被改写。
+- **文档**：`docs/docs_cn_wechat_login_使用文档.md` 新增 9.7 第五轮记录，安全设计表与配置项表同步；清理历史内网地址。
+
 ## v1.14.0 — 生产计划与排班（mes_shift_planning 20.0.1.0.0，2026-12-30）
 
 ### 新模块 `mes_shift_planning`（depends mes_pipeline, mrp, mail）

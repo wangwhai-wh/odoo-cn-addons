@@ -16,6 +16,11 @@
                                  help="正式模式：二维码是微信开放平台 / 企业微信的授权链接，手机扫码授权后登录；演示模式：二维码指向模拟手机页，只用于内网验证流程">
                             <field name="wx_login_mode" widget="radio" options="{'horizontal': true}"/>
                         </setting>
+                        <setting id="wx_demo_user_setting" string="演示账号"
+                                 help="演示模式下模拟手机页唯一允许登录的账号：只能选普通操作工，管理员账号会被拒绝；不指定则演示登录不可用">
+                            <field name="wx_demo_user_id"
+                                   options="{'no_create': True, 'no_open': True}"/>
+                        </setting>
                         <setting id="wx_password_login_setting" string="保留账号密码登录"
                                  help="关闭后只有系统管理员还能用密码登录，其余账号必须扫码；建议先给所有人都绑定好再关">
                             <field name="wx_password_login"/>
