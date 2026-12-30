@@ -134,7 +134,7 @@ odoo20-cn-addons/
 
 `cn_purchase_flow` 20.0.1.0.0 实库验证（2026-12-27，`<your-db>` 库）：请购单 PR/2026/0005 两行 2×120 + 5×22 = 350，审批通过后转采购订单 P00002，预付 300，凭证借 1123 预付账款 / 贷 1002.01 银行存款，借贷平衡；供应商内控三路径实测——冻结供应商拦截、超额 warn 留消息预警放行、超额 block 阻止下单。询价比价、补货规则、采购协议单据、入库暂估与到票冲抵留待后续。
 
-`documents_community` / `sign_community` 由独立仓库 `odoo-documents-community`、`odoo-sign-community` 于 2026-12-30 并入本仓库，代码内容与合并前一致（仅 `website` 字段改为本仓库地址）；两者在独立仓库时期已在 Odoo 20 实库验证，口径见各模块 CHANGELOG（作废件下载 404、PDF 盖章件 2 页且签订日期两处回填、父目录文档合计计数、无扩展名扫描件类型嗅探）。并入后做全量静态校验：16 个 Python 文件编译通过、11 个 XML 解析通过、`zh_CN` 语言包与 `.pot` 在位。
+`documents_community` / `sign_community` 由独立仓库 `odoo-documents-community`、`odoo-sign-community` 于 2026-12-30 并入本仓库，代码内容与合并前一致（仅 `website` 字段改为本仓库地址）；两者在独立仓库时期已在 Odoo 20 实库验证，口径见各模块 CHANGELOG（作废件下载 404、PDF 盖章件 2 页且签订日期两处回填、父目录文档合计计数、无扩展名扫描件类型嗅探）。并入后做全量静态校验（16 个 Python 文件编译通过、11 个 XML 解析通过、`zh_CN` 语言包与 `.pot` 在位），并在同一实库 `-i sign_community,documents_community` 安装：0 ERROR / 0 CRITICAL，120 个模块装载完成、服务正常，顶级菜单「文档」「签名」对管理员可见（文档 6 个菜单 / 4 个 action / 11 个视图，签名 3 个菜单 / 2 个 action / 10 个视图），菜单名与字段标签中文译文生效（`sign.request.state` → 状态）。
 
 ## 许可
 
