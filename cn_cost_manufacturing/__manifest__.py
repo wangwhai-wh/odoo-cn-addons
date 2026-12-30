@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 {
     "name": "制造成本归集分摊 (cn_cost_manufacturing)",
-    "version": "20.0.1.0.0",
+    "version": "20.0.1.0.1",
     "author": "Custom (cn_cost_manufacturing)",
     "category": "Accounting/Localizations",
     "summary": "按工单归集直接材料/直接人工/制造费用，工时分摊间接费用，联副产品按售价比例分摊，完工入库结转实际成本",

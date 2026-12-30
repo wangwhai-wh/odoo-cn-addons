@@ -1,5 +1,13 @@
 # 变更记录
 
+## v1.19.0 — 修复请购单/成本归集单表单被 chatter 挤成窄条（2026-12-30）
+
+- **现象**：新建「采购请购单」时表体被压成左侧一条窄带，右侧顶出两张整宽的邮件/活动表格；窗口缩小和全屏都变形。`cn_cost_manufacturing` 的成本归集单同一写法，存在同样隐患。
+- **根因**：视图里用的是旧写法 `<div class="oe_chatter">` 包 `message_follower_ids` + `activity_ids`。Odoo 20 已不再把 `div.oe_chatter` 识别为 chatter 容器，这两个 x2many 被当作普通字段渲染在 `<sheet>` 之外；表单渲染器是 flex 布局，于是 sheet 与这两张整宽表格并列，sheet 被挤到极窄。
+- **修复**：两处都改成 Odoo 17+ 的官方元素 `<chatter/>`，字段由框架自行注入，不再手写 x2many。`cn_purchase_flow` 升 20.0.1.0.2，`cn_cost_manufacturing` 升 20.0.1.0.1。
+- **验证（实库）**：`get_view(view_type='form')` 后 arch 中 `oe_chatter` 计数 0、`<chatter/>` 计数 1；`message_follower_ids` / `activity_ids` 不再出现在 chatter 之外；`-u cn_purchase_flow,cn_cost_manufacturing` 日志 0 ERROR，服务 active。
+- **排查口径**：仓库里其余 13 个模块本来就用 `<chatter/>`，只有这两个是旧写法——以后新增表单视图统一用 `<chatter/>`，不要手写 `oe_chatter`。
+
 ## 文档补充 — cn_no_enterprise 演示数据与验收记录（2026-12-30）
 
 - **实库写入 6 条演示记录**（生产单 `MO2026120012`）：扫码记录 58→61（OP01 下料合格过站 60 件、OP02 冲压合格过站 60 件、OP03 折弯无上岗证 `blocked` 被拦截）、首件确认 5→6（`FP2026120018`，判定 ok，厚度 2.98 / 孔距 148.2）、排班计划 3→4（2026-12-30 常白班 张敏，published）、采购请购 7→8（`PR/2026/0013`，铝棒 6061 φ80 × 200kg @ 22.5，合计 ¥4,500，draft 待审）。
