@@ -1,0 +1,86 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* cn_warehouse
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261217\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-27 03:25+0000\n"
+"PO-Revision-Date: 2026-12-27 03:25+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: cn_warehouse
+#: model:ir.module.module,shortdesc:base.module_cn_warehouse
+msgid "仓库布局：来料 / 半成品 / 成品三仓 (cn_warehouse)"
+msgstr "仓库布局：来料 / 半成品 / 成品三仓 (cn_warehouse)"
+
+#. module: cn_warehouse
+#: model:stock.picking.type,name:cn_warehouse.pt_sfg_int
+msgid "半成品仓：内部调拨"
+msgstr "半成品仓：内部调拨"
+
+#. module: cn_warehouse
+#: model:stock.picking.type,name:cn_warehouse.pt_sfg_out
+msgid "半成品仓：发货"
+msgstr "半成品仓：发货"
+
+#. module: cn_warehouse
+#: model:stock.picking.type,name:cn_warehouse.pt_sfg_in
+msgid "半成品仓：收货"
+msgstr "半成品仓：收货"
+
+#. module: cn_warehouse
+#: model:stock.picking.type,name:cn_warehouse.pt_sfg_manuf
+msgid "半成品仓：生产入库"
+msgstr "半成品仓：生产入库"
+
+#. module: cn_warehouse
+#: model:stock.picking.type,name:cn_warehouse.pt_fg_int
+msgid "成品仓：内部调拨"
+msgstr "成品仓：内部调拨"
+
+#. module: cn_warehouse
+#: model:stock.picking.type,name:cn_warehouse.pt_fg_out
+msgid "成品仓：发货"
+msgstr "成品仓：发货"
+
+#. module: cn_warehouse
+#: model:stock.picking.type,name:cn_warehouse.pt_fg_in
+msgid "成品仓：收货"
+msgstr "成品仓：收货"
+
+#. module: cn_warehouse
+#: model:stock.picking.type,name:cn_warehouse.pt_fg_manuf
+msgid "成品仓：生产入库"
+msgstr "成品仓：生产入库"
+
+#. module: cn_warehouse
+#: model:ir.module.module,summary:base.module_cn_warehouse
+msgid "来料仓、半成品仓、成品仓分立，来料两步收货（收货待检 → 来料入库），各仓独立存放库位"
+msgstr "来料仓、半成品仓、成品仓分立，来料两步收货（收货待检 → 来料入库），各仓独立存放库位"
+
+#. module: cn_warehouse
+#: model:stock.picking.type,name:cn_warehouse.pt_rm_int
+msgid "来料仓：内部调拨"
+msgstr "来料仓：内部调拨"
+
+#. module: cn_warehouse
+#: model:stock.picking.type,name:cn_warehouse.pt_rm_out
+msgid "来料仓：发货"
+msgstr "来料仓：发货"
+
+#. module: cn_warehouse
+#: model:stock.picking.type,name:cn_warehouse.pt_rm_in
+msgid "来料仓：收货"
+msgstr "来料仓：收货"
+
+#. module: cn_warehouse
+#: model:stock.picking.type,name:cn_warehouse.pt_rm_manuf
+msgid "来料仓：生产入库"
+msgstr "来料仓：生产入库"

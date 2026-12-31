@@ -1,0 +1,707 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* account_asset
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261217\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-27 03:25+0000\n"
+"PO-Revision-Date: 2026-12-27 03:25+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: account_asset
+#: model:ir.model.fields,field_description:account_asset.field_account_asset__message_needaction
+msgid "Action Needed"
+msgstr "需要处理"
+
+#. module: account_asset
+#: model:ir.model.fields,field_description:account_asset.field_account_asset__activity_ids
+msgid "Activities"
+msgstr "活动"
+
+#. module: account_asset
+#: model:ir.model.fields,field_description:account_asset.field_account_asset__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "活动异常图标"
+
+#. module: account_asset
+#: model:ir.model.fields,field_description:account_asset.field_account_asset__activity_plans_ids
+msgid "Activity Plans"
+msgstr "活动计划"
+
+#. module: account_asset
+#: model:ir.model.fields,field_description:account_asset.field_account_asset__activity_state
+msgid "Activity State"
+msgstr "活动状态"
+
+#. module: account_asset
+#: model:ir.model.fields,field_description:account_asset.field_account_asset__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "活动类型图标"
+
+#. module: account_asset
+#: model:ir.model.fields,field_description:account_asset.field_account_asset__message_attachment_count
+msgid "Attachment Count"
+msgstr "附件数量"
+
+#. module: account_asset
+#: model:ir.model.fields,field_description:account_asset.field_account_asset__create_uid
+#: model:ir.model.fields,field_description:account_asset.field_account_asset_category__create_uid
+#: model:ir.model.fields,field_description:account_asset.field_account_asset_line__create_uid
+msgid "Created by"
+msgstr "创建人"
+
+#. module: account_asset
+#: model:ir.model.fields,field_description:account_asset.field_account_asset__create_date
+#: model:ir.model.fields,field_description:account_asset.field_account_asset_category__create_date
+#: model:ir.model.fields,field_description:account_asset.field_account_asset_line__create_date
+msgid "Created on"
+msgstr "创建时间"
+
+#. module: account_asset
+#: model:ir.model.fields,field_description:account_asset.field_account_asset__display_name
+#: model:ir.model.fields,field_description:account_asset.field_account_asset_category__display_name
+#: model:ir.model.fields,field_description:account_asset.field_account_asset_line__display_name
+#: model:ir.model.fields,field_description:account_asset.field_account_move__display_name
+msgid "Display Name"
+msgstr "显示名称"
+
+#. module: account_asset
+#: model:ir.model.fields,field_description:account_asset.field_account_asset__message_follower_ids
+msgid "Followers"
+msgstr "关注者"
+
+#. module: account_asset
+#: model:ir.model.fields,field_description:account_asset.field_account_asset__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "关注者（联系人）"
+
+#. module: account_asset
+#: model:ir.model.fields,field_description:account_asset.field_account_asset__has_message
+msgid "Has Message"
+msgstr "有消息"
+
+#. module: account_asset
+#: model:ir.model.fields,field_description:account_asset.field_account_asset__id
+#: model:ir.model.fields,field_description:account_asset.field_account_asset_category__id
+#: model:ir.model.fields,field_description:account_asset.field_account_asset_line__id
+#: model:ir.model.fields,field_description:account_asset.field_account_move__id
+msgid "ID"
+msgstr "ID"
+
+#. module: account_asset
+#: model:ir.model.fields,field_description:account_asset.field_account_asset__activity_exception_icon
+msgid "Icon"
+msgstr "图标"
+
+#. module: account_asset
+#: model:ir.model.fields,help:account_asset.field_account_asset__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr ""
+
+#. module: account_asset
+#: model:ir.model.fields,help:account_asset.field_account_asset__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr ""
+
+#. module: account_asset
+#: model:ir.model.fields,help:account_asset.field_account_asset__message_has_error
+#: model:ir.model.fields,help:account_asset.field_account_asset__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr ""
+
+#. module: account_asset
+#: model:ir.model.fields,field_description:account_asset.field_account_asset__message_is_follower
+msgid "Is Follower"
+msgstr "是关注者"
+
+#. module: account_asset
+#: model:ir.model,name:account_asset.model_account_move
+msgid "Journal Entry"
+msgstr "日记账分录"
+
+#. module: account_asset
+#: model:ir.model.fields,field_description:account_asset.field_account_asset__write_uid
+#: model:ir.model.fields,field_description:account_asset.field_account_asset_category__write_uid
+#: model:ir.model.fields,field_description:account_asset.field_account_asset_line__write_uid
+msgid "Last Updated by"
+msgstr "最后更新人"
+
+#. module: account_asset
+#: model:ir.model.fields,field_description:account_asset.field_account_asset__write_date
+#: model:ir.model.fields,field_description:account_asset.field_account_asset_category__write_date
+#: model:ir.model.fields,field_description:account_asset.field_account_asset_line__write_date
+msgid "Last Updated on"
+msgstr "最后更新时间"
+
+#. module: account_asset
+#: model:ir.model.fields,help:account_asset.field_account_asset__activity_type_icon
+msgid "Material Symbols icon e.g. checklist"
+msgstr ""
+
+#. module: account_asset
+#: model:ir.model.fields,field_description:account_asset.field_account_asset__message_has_error
+msgid "Message Delivery error"
+msgstr "消息发送失败"
+
+#. module: account_asset
+#: model:ir.model.fields,field_description:account_asset.field_account_asset__message_ids
+msgid "Messages"
+msgstr "消息"
+
+#. module: account_asset
+#: model:ir.model.fields,field_description:account_asset.field_account_asset__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "我的活动截止时间"
+
+#. module: account_asset
+#: model:ir.model.fields,field_description:account_asset.field_account_asset__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "下一活动截止时间"
+
+#. module: account_asset
+#: model:ir.model.fields,field_description:account_asset.field_account_asset__activity_summary
+msgid "Next Activity Summary"
+msgstr "下一活动摘要"
+
+#. module: account_asset
+#: model:ir.model.fields,field_description:account_asset.field_account_asset__activity_type_id
+msgid "Next Activity Type"
+msgstr "下一活动类型"
+
+#. module: account_asset
+#: model:ir.model.fields,field_description:account_asset.field_account_asset__message_needaction_counter
+msgid "Number of Actions"
+msgstr "操作数量"
+
+#. module: account_asset
+#: model:ir.model.fields,field_description:account_asset.field_account_asset__message_has_error_counter
+msgid "Number of errors"
+msgstr "错误数量"
+
+#. module: account_asset
+#: model:ir.model.fields,help:account_asset.field_account_asset__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "需要处理的消息数量"
+
+#. module: account_asset
+#: model:ir.model.fields,help:account_asset.field_account_asset__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "发送失败的消息数量"
+
+#. module: account_asset
+#: model:ir.model.fields,field_description:account_asset.field_account_asset__rating_ids
+msgid "Ratings"
+msgstr "评分"
+
+#. module: account_asset
+#: model:ir.model.fields,field_description:account_asset.field_account_asset__activity_user_id
+msgid "Responsible User"
+msgstr "负责人"
+
+#. module: account_asset
+#: model:ir.model.fields,field_description:account_asset.field_account_asset__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "短信发送失败"
+
+#. module: account_asset
+#: model:ir.model.fields,help:account_asset.field_account_asset__activity_state
+msgid ""
+"Status based on activities"
+"Overdue: Due date is already passed"
+"Today: Activity date is today"
+"Planned: Future activities."
+msgstr ""
+
+#. module: account_asset
+#: model:ir.model.fields,help:account_asset.field_account_asset__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr ""
+
+#. module: account_asset
+#: model_terms:ir.ui.view,arch_db:account_asset.view_account_asset_form
+msgid "价值与折旧"
+msgstr "价值与折旧"
+
+#. module: account_asset
+#: model_terms:ir.ui.view,arch_db:account_asset.view_account_asset_form
+msgid "会计科目"
+msgstr "会计科目"
+
+#. module: account_asset
+#: model_terms:ir.ui.view,arch_db:account_asset.view_account_asset_form
+msgid "例如：315T 冲压机"
+msgstr "例如：315T 冲压机"
+
+#. module: account_asset
+#: model_terms:ir.ui.view,arch_db:account_asset.view_account_asset_category_form
+msgid "例如：机器设备"
+msgstr "例如：机器设备"
+
+#. module: account_asset
+#: model:ir.model.fields,field_description:account_asset.field_account_asset__partner_id
+msgid "供应商"
+msgstr "供应商"
+
+#. module: account_asset
+#: model:ir.model.fields,field_description:account_asset.field_account_asset__custodian_id
+#: model_terms:ir.ui.view,arch_db:account_asset.view_account_asset_search
+msgid "保管人"
+msgstr "保管人"
+
+#. module: account_asset
+#: model:ir.model.fields,field_description:account_asset.field_account_asset__date
+msgid "入账日期"
+msgstr "入账日期"
+
+#. module: account_asset
+#: model:ir.model.fields,field_description:account_asset.field_account_asset__company_id
+#: model:ir.model.fields,field_description:account_asset.field_account_asset_category__company_id
+#: model:ir.model.fields,field_description:account_asset.field_account_asset_line__company_id
+msgid "公司"
+msgstr "公司"
+
+#. module: account_asset
+#: model:ir.model.fields.selection,name:account_asset.selection__account_asset_line__state__review
+msgid "凭证待审核"
+msgstr "凭证待审核"
+
+#. module: account_asset
+#: model:ir.model.fields,field_description:account_asset.field_account_asset__move_count
+msgid "凭证数"
+msgstr "凭证数"
+
+#. module: account_asset
+#: model:ir.model.fields,field_description:account_asset.field_account_asset__serial_number
+msgid "出厂编号 / 序列号"
+msgstr "出厂编号 / 序列号"
+
+#. module: account_asset
+#: model:ir.model.fields,field_description:account_asset.field_account_asset__original_value
+msgid "原值"
+msgstr "原值"
+
+#. module: account_asset
+#: model_terms:ir.ui.view,arch_db:account_asset.view_account_asset_list
+msgid "原值合计"
+msgstr "原值合计"
+
+#. module: account_asset
+#: model:ir.model.fields.selection,name:account_asset.selection__account_asset__method__declining
+#: model:ir.model.fields.selection,name:account_asset.selection__account_asset_category__method__declining
+msgid "双倍余额递减法"
+msgstr "双倍余额递减法"
+
+#. module: account_asset
+#: model:ir.model.constraint,message:account_asset.constraint_account_asset_code_company_uniq
+msgid "同一公司内资产编号不能重复！"
+msgstr "同一公司内资产编号不能重复！"
+
+#. module: account_asset
+#: model_terms:ir.ui.view,arch_db:account_asset.view_account_asset_form
+msgid "同步凭证状态"
+msgstr "同步凭证状态"
+
+#. module: account_asset
+#: model:ir.model.fields,field_description:account_asset.field_account_asset__active
+#: model:ir.model.fields,field_description:account_asset.field_account_asset_category__active
+msgid "启用"
+msgstr "启用"
+
+#. module: account_asset
+#: model:ir.actions.act_window,name:account_asset.action_account_asset
+#: model:ir.model,name:account_asset.model_account_asset
+#: model:ir.model.fields,field_description:account_asset.field_account_asset_line__asset_id
+#: model:ir.model.fields,field_description:account_asset.field_account_bank_statement_line__asset_id
+#: model:ir.model.fields,field_description:account_asset.field_account_move__asset_id
+#: model:ir.ui.menu,name:account_asset.menu_account_asset_root
+#: model_terms:ir.ui.view,arch_db:account_asset.view_account_asset_form
+#: model_terms:ir.ui.view,arch_db:account_asset.view_account_asset_line_search
+#: model_terms:ir.ui.view,arch_db:account_asset.view_account_asset_list
+#: model_terms:ir.ui.view,arch_db:account_asset.view_account_asset_search
+msgid "固定资产"
+msgstr "固定资产"
+
+#. module: account_asset
+#: model:ir.module.module,summary:base.module_account_asset
+msgid "固定资产卡片、折旧计划、月度折旧凭证；开源平替 Odoo 企业版 account_asset"
+msgstr "固定资产卡片、折旧计划、月度折旧凭证；开源平替 Odoo 企业版 account_asset"
+
+#. module: account_asset
+#: model:ir.model.fields,field_description:account_asset.field_account_asset__account_asset_id
+#: model:ir.model.fields,field_description:account_asset.field_account_asset_category__account_asset_id
+msgid "固定资产科目"
+msgstr "固定资产科目"
+
+#. module: account_asset
+#: model:ir.module.module,shortdesc:base.module_account_asset
+msgid "固定资产管理（account_asset 社区平替）"
+msgstr "固定资产管理（account_asset 社区平替）"
+
+#. module: account_asset
+#: model:ir.model,name:account_asset.model_account_asset_category
+msgid "固定资产类别"
+msgstr "固定资产类别"
+
+#. module: account_asset
+#: model:ir.actions.server,name:account_asset.ir_cron_account_asset_post_depreciation_ir_actions_server
+msgid "固定资产：自动计提到期折旧"
+msgstr "固定资产：自动计提到期折旧"
+
+#. module: account_asset
+#: model_terms:ir.ui.view,arch_db:account_asset.view_account_asset_form
+msgid "基本信息"
+msgstr "基本信息"
+
+#. module: account_asset
+#: model:ir.model.fields,field_description:account_asset.field_account_asset__note
+#: model_terms:ir.ui.view,arch_db:account_asset.view_account_asset_form
+msgid "备注"
+msgstr "备注"
+
+#. module: account_asset
+#: model:ir.model.fields,field_description:account_asset.field_account_asset__location
+msgid "存放地点"
+msgstr "存放地点"
+
+#. module: account_asset
+#: model:ir.model.fields.selection,name:account_asset.selection__account_asset__state__close
+#: model_terms:ir.ui.view,arch_db:account_asset.view_account_asset_search
+msgid "已折旧完"
+msgstr "已折旧完"
+
+#. module: account_asset
+#: model:ir.model.fields.selection,name:account_asset.selection__account_asset_line__state__posted
+#: model_terms:ir.ui.view,arch_db:account_asset.view_account_asset_line_search
+msgid "已计提"
+msgstr "已计提"
+
+#. module: account_asset
+#. odoo-python
+#: code:addons/account_asset/models/account_asset_line.py:0
+msgid "已计提 %(date)s 折旧 %(amount)s。"
+msgstr "已计提 %(date)s 折旧 %(amount)s。"
+
+#. module: account_asset
+#: model:ir.model.fields,field_description:account_asset.field_account_asset__posted_lines_count
+msgid "已计提期数"
+msgstr "已计提期数"
+
+#. module: account_asset
+#: model:ir.model.fields,field_description:account_asset.field_account_asset__currency_id
+#: model:ir.model.fields,field_description:account_asset.field_account_asset_line__currency_id
+msgid "币种"
+msgstr "币种"
+
+#. module: account_asset
+#: model:ir.model.fields,field_description:account_asset.field_account_asset_line__sequence
+msgid "序号"
+msgstr "序号"
+
+#. module: account_asset
+#: model:ir.model.fields.selection,name:account_asset.selection__account_asset_line__state__draft
+#: model_terms:ir.ui.view,arch_db:account_asset.view_account_asset_line_search
+msgid "待计提"
+msgstr "待计提"
+
+#. module: account_asset
+#: model:ir.model.fields,help:account_asset.field_account_asset_category__method_number
+msgid "总折旧期数。按月计提时 60 期 = 5 年。"
+msgstr "总折旧期数。按月计提时 60 期 = 5 年。"
+
+#. module: account_asset
+#: model_terms:ir.ui.view,arch_db:account_asset.view_account_asset_form
+msgid "恢复折旧"
+msgstr "恢复折旧"
+
+#. module: account_asset
+#: model_terms:ir.ui.view,arch_db:account_asset.view_account_asset_search
+msgid "我保管的"
+msgstr "我保管的"
+
+#. module: account_asset
+#: model:ir.model.fields,field_description:account_asset.field_account_asset__value_residual
+#: model:ir.model.fields,field_description:account_asset.field_account_asset_line__residual_amount
+msgid "折余价值"
+msgstr "折余价值"
+
+#. module: account_asset
+#: model_terms:ir.ui.view,arch_db:account_asset.view_account_asset_list
+msgid "折余价值合计"
+msgstr "折余价值合计"
+
+#. module: account_asset
+#: model:ir.model.fields.selection,name:account_asset.selection__account_asset__state__open
+#: model_terms:ir.ui.view,arch_db:account_asset.view_account_asset_search
+msgid "折旧中"
+msgstr "折旧中"
+
+#. module: account_asset
+#: model:ir.model.fields,field_description:account_asset.field_account_asset__move_ids
+#: model:ir.model.fields,field_description:account_asset.field_account_asset_line__move_id
+#: model_terms:ir.ui.view,arch_db:account_asset.view_account_asset_form
+msgid "折旧凭证"
+msgstr "折旧凭证"
+
+#. module: account_asset
+#: model:ir.model.fields,field_description:account_asset.field_account_asset__method
+#: model:ir.model.fields,field_description:account_asset.field_account_asset_category__method
+msgid "折旧方法"
+msgstr "折旧方法"
+
+#. module: account_asset
+#: model:ir.model.fields,field_description:account_asset.field_account_asset__journal_id
+#: model:ir.model.fields,field_description:account_asset.field_account_asset_category__journal_id
+msgid "折旧日记账"
+msgstr "折旧日记账"
+
+#. module: account_asset
+#: model:ir.actions.act_window,name:account_asset.action_account_asset_line
+#: model:ir.model.fields,field_description:account_asset.field_account_asset__depreciation_line_ids
+#: model:ir.ui.menu,name:account_asset.menu_account_asset_line
+#: model_terms:ir.ui.view,arch_db:account_asset.view_account_asset_form
+#: model_terms:ir.ui.view,arch_db:account_asset.view_account_asset_line_list
+#: model_terms:ir.ui.view,arch_db:account_asset.view_account_asset_line_search
+msgid "折旧明细"
+msgstr "折旧明细"
+
+#. module: account_asset
+#: model:ir.model.fields,field_description:account_asset.field_account_asset__method_number
+#: model:ir.model.fields,field_description:account_asset.field_account_asset_category__method_number
+msgid "折旧期数"
+msgstr "折旧期数"
+
+#. module: account_asset
+#: model:ir.model.fields,field_description:account_asset.field_account_bank_statement_line__asset_line_id
+#: model:ir.model.fields,field_description:account_asset.field_account_move__asset_line_id
+msgid "折旧行"
+msgstr "折旧行"
+
+#. module: account_asset
+#: model_terms:ir.ui.view,arch_db:account_asset.view_account_asset_category_form
+msgid "折旧规则"
+msgstr "折旧规则"
+
+#. module: account_asset
+#: model:ir.model.fields,field_description:account_asset.field_account_asset__account_depreciation_expense_id
+#: model:ir.model.fields,field_description:account_asset.field_account_asset_category__account_depreciation_expense_id
+msgid "折旧费用科目"
+msgstr "折旧费用科目"
+
+#. module: account_asset
+#: model:ir.model.fields.selection,name:account_asset.selection__account_asset__method_period__3
+#: model:ir.model.fields.selection,name:account_asset.selection__account_asset_category__method_period__3
+msgid "按季"
+msgstr "按季"
+
+#. module: account_asset
+#: model:ir.model.fields.selection,name:account_asset.selection__account_asset__method_period__12
+#: model:ir.model.fields.selection,name:account_asset.selection__account_asset_category__method_period__12
+msgid "按年"
+msgstr "按年"
+
+#. module: account_asset
+#: model:ir.model.fields.selection,name:account_asset.selection__account_asset__method_period__1
+#: model:ir.model.fields.selection,name:account_asset.selection__account_asset_category__method_period__1
+msgid "按月"
+msgstr "按月"
+
+#. module: account_asset
+#: model:ir.model.fields.selection,name:account_asset.selection__account_asset__state__paused
+msgid "暂停"
+msgstr "暂停"
+
+#. module: account_asset
+#: model_terms:ir.ui.view,arch_db:account_asset.view_account_asset_form
+msgid "暂停折旧"
+msgstr "暂停折旧"
+
+#. module: account_asset
+#: model_terms:ir.ui.view,arch_db:account_asset.view_account_asset_form
+msgid "本期合计"
+msgstr "本期合计"
+
+#. module: account_asset
+#: model:ir.model.fields,field_description:account_asset.field_account_asset_line__amount
+msgid "本期折旧"
+msgstr "本期折旧"
+
+#. module: account_asset
+#: model_terms:ir.ui.view,arch_db:account_asset.view_account_asset_line_list
+msgid "本期折旧合计"
+msgstr "本期折旧合计"
+
+#. module: account_asset
+#: model_terms:ir.ui.view,arch_db:account_asset.view_account_asset_form
+#: model_terms:ir.ui.view,arch_db:account_asset.view_account_asset_line_list
+msgid "查看凭证"
+msgstr "查看凭证"
+
+#. module: account_asset
+#: model_terms:ir.ui.view,arch_db:account_asset.view_account_asset_form
+msgid "标记已折旧完"
+msgstr "标记已折旧完"
+
+#. module: account_asset
+#: model:ir.model.fields,field_description:account_asset.field_account_asset__salvage_value
+msgid "残值"
+msgstr "残值"
+
+#. module: account_asset
+#: model:ir.model.fields,field_description:account_asset.field_account_asset__depreciation_rate
+msgid "每期折旧率(%)"
+msgstr "每期折旧率(%)"
+
+#. module: account_asset
+#: model:ir.model.fields,field_description:account_asset.field_account_asset__state
+#: model:ir.model.fields,field_description:account_asset.field_account_asset_line__state
+#: model_terms:ir.ui.view,arch_db:account_asset.view_account_asset_line_search
+#: model_terms:ir.ui.view,arch_db:account_asset.view_account_asset_search
+msgid "状态"
+msgstr "状态"
+
+#. module: account_asset
+#: model:ir.model.fields.selection,name:account_asset.selection__account_asset__method__linear
+#: model:ir.model.fields.selection,name:account_asset.selection__account_asset_category__method__linear
+msgid "直线法"
+msgstr "直线法"
+
+#. module: account_asset
+#: model_terms:ir.ui.view,arch_db:account_asset.view_account_asset_form
+msgid "确认并生成折旧计划"
+msgstr "确认并生成折旧计划"
+
+#. module: account_asset
+#: model:ir.model.fields,field_description:account_asset.field_account_asset_category__name
+#: model_terms:ir.ui.view,arch_db:account_asset.view_account_asset_category_form
+msgid "类别名称"
+msgstr "类别名称"
+
+#. module: account_asset
+#: model:ir.model.fields,field_description:account_asset.field_account_asset_category__code
+msgid "类别编码"
+msgstr "类别编码"
+
+#. module: account_asset
+#: model:ir.model.fields,field_description:account_asset.field_account_asset__value_depreciated
+#: model:ir.model.fields,field_description:account_asset.field_account_asset_line__accumulated_amount
+msgid "累计折旧"
+msgstr "累计折旧"
+
+#. module: account_asset
+#: model_terms:ir.ui.view,arch_db:account_asset.view_account_asset_list
+msgid "累计折旧合计"
+msgstr "累计折旧合计"
+
+#. module: account_asset
+#: model:ir.model.fields,field_description:account_asset.field_account_asset__account_depreciation_id
+#: model:ir.model.fields,field_description:account_asset.field_account_asset_category__account_depreciation_id
+msgid "累计折旧科目"
+msgstr "累计折旧科目"
+
+#. module: account_asset
+#: model:ir.model.fields.selection,name:account_asset.selection__account_asset__state__draft
+msgid "草稿"
+msgstr "草稿"
+
+#. module: account_asset
+#: model_terms:ir.ui.view,arch_db:account_asset.view_account_asset_form
+#: model_terms:ir.ui.view,arch_db:account_asset.view_account_asset_line_list
+msgid "计提"
+msgstr "计提"
+
+#. module: account_asset
+#: model_terms:ir.ui.view,arch_db:account_asset.view_account_asset_form
+msgid "计提到期折旧"
+msgstr "计提到期折旧"
+
+#. module: account_asset
+#: model:ir.model.fields,field_description:account_asset.field_account_asset_line__date
+msgid "计提日期"
+msgstr "计提日期"
+
+#. module: account_asset
+#: model:ir.model.fields,field_description:account_asset.field_account_asset__method_period
+#: model:ir.model.fields,field_description:account_asset.field_account_asset_category__method_period
+msgid "计提频率"
+msgstr "计提频率"
+
+#. module: account_asset
+#: model_terms:ir.ui.view,arch_db:account_asset.view_account_asset_category_form
+msgid "该类别资产的折旧政策说明…"
+msgstr "该类别资产的折旧政策说明…"
+
+#. module: account_asset
+#: model:ir.model.fields,field_description:account_asset.field_account_asset_category__note
+#: model:ir.model.fields,field_description:account_asset.field_account_asset_line__note
+#: model_terms:ir.ui.view,arch_db:account_asset.view_account_asset_category_form
+msgid "说明"
+msgstr "说明"
+
+#. module: account_asset
+#: model:ir.model.fields,field_description:account_asset.field_account_asset_category__asset_ids
+msgid "资产"
+msgstr "资产"
+
+#. module: account_asset
+#: model:ir.ui.menu,name:account_asset.menu_account_asset
+msgid "资产台账"
+msgstr "资产台账"
+
+#. module: account_asset
+#: model:ir.model.fields,field_description:account_asset.field_account_asset__name
+#: model_terms:ir.ui.view,arch_db:account_asset.view_account_asset_form
+msgid "资产名称"
+msgstr "资产名称"
+
+#. module: account_asset
+#: model:ir.model,name:account_asset.model_account_asset_line
+msgid "资产折旧明细"
+msgstr "资产折旧明细"
+
+#. module: account_asset
+#: model:ir.model.fields,field_description:account_asset.field_account_asset_category__asset_count
+msgid "资产数量"
+msgstr "资产数量"
+
+#. module: account_asset
+#: model_terms:ir.ui.view,arch_db:account_asset.view_account_asset_form
+msgid "资产来源、盘点情况、处置说明…"
+msgstr "资产来源、盘点情况、处置说明…"
+
+#. module: account_asset
+#: model:ir.actions.act_window,name:account_asset.action_account_asset_category
+#: model:ir.model.fields,field_description:account_asset.field_account_asset__category_id
+#: model:ir.ui.menu,name:account_asset.menu_account_asset_category
+#: model_terms:ir.ui.view,arch_db:account_asset.view_account_asset_category_form
+#: model_terms:ir.ui.view,arch_db:account_asset.view_account_asset_category_list
+#: model_terms:ir.ui.view,arch_db:account_asset.view_account_asset_search
+msgid "资产类别"
+msgstr "资产类别"
+
+#. module: account_asset
+#: model:ir.model.fields,field_description:account_asset.field_account_asset__code
+#: model_terms:ir.ui.view,arch_db:account_asset.view_account_asset_form
+msgid "资产编号"
+msgstr "资产编号"
+
+#. module: account_asset
+#: model_terms:ir.ui.view,arch_db:account_asset.view_account_asset_form
+msgid "重算折旧计划"
+msgstr "重算折旧计划"
+
+#. module: account_asset
+#: model_terms:ir.ui.view,arch_db:account_asset.view_account_asset_form
+msgid "重置为草稿"
+msgstr "重置为草稿"
+
+#. module: account_asset
+#: model_terms:ir.ui.view,arch_db:account_asset.view_account_asset_category_form
+msgid "默认科目"
+msgstr "默认科目"

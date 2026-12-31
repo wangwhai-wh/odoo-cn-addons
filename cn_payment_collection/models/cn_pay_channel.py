@@ -174,3 +174,4 @@ class CnPayChannel(models.Model):
         if not account:
             raise ValidationError('渠道「%s」未配置应收科目，客户也没有往来科目。' % self.name)
         return account
+

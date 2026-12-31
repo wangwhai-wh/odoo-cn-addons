@@ -1,0 +1,825 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* cn_logistics
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261217\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-27 03:25+0000\n"
+"PO-Revision-Date: 2026-12-27 03:25+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: cn_logistics
+#: model:ir.model.fields,field_description:cn_logistics.field_cn_line_supply__message_needaction
+#: model:ir.model.fields,field_description:cn_logistics.field_cn_shipment__message_needaction
+msgid "Action Needed"
+msgstr "需要处理"
+
+#. module: cn_logistics
+#: model:ir.model.fields,field_description:cn_logistics.field_cn_line_supply__activity_ids
+#: model:ir.model.fields,field_description:cn_logistics.field_cn_shipment__activity_ids
+msgid "Activities"
+msgstr "活动"
+
+#. module: cn_logistics
+#: model:ir.model.fields,field_description:cn_logistics.field_cn_line_supply__activity_exception_decoration
+#: model:ir.model.fields,field_description:cn_logistics.field_cn_shipment__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "活动异常图标"
+
+#. module: cn_logistics
+#: model:ir.model.fields,field_description:cn_logistics.field_cn_line_supply__activity_plans_ids
+#: model:ir.model.fields,field_description:cn_logistics.field_cn_shipment__activity_plans_ids
+msgid "Activity Plans"
+msgstr "活动计划"
+
+#. module: cn_logistics
+#: model:ir.model.fields,field_description:cn_logistics.field_cn_line_supply__activity_state
+#: model:ir.model.fields,field_description:cn_logistics.field_cn_shipment__activity_state
+msgid "Activity State"
+msgstr "活动状态"
+
+#. module: cn_logistics
+#: model:ir.model.fields,field_description:cn_logistics.field_cn_line_supply__activity_type_icon
+#: model:ir.model.fields,field_description:cn_logistics.field_cn_shipment__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "活动类型图标"
+
+#. module: cn_logistics
+#: model:ir.model.fields,field_description:cn_logistics.field_cn_line_supply__message_attachment_count
+#: model:ir.model.fields,field_description:cn_logistics.field_cn_shipment__message_attachment_count
+msgid "Attachment Count"
+msgstr "附件数量"
+
+#. module: cn_logistics
+#: model:ir.model.fields,field_description:cn_logistics.field_cn_line_supply__create_uid
+#: model:ir.model.fields,field_description:cn_logistics.field_cn_line_supply_line__create_uid
+#: model:ir.model.fields,field_description:cn_logistics.field_cn_shipment__create_uid
+msgid "Created by"
+msgstr "创建人"
+
+#. module: cn_logistics
+#: model:ir.model.fields,field_description:cn_logistics.field_cn_line_supply__create_date
+#: model:ir.model.fields,field_description:cn_logistics.field_cn_line_supply_line__create_date
+#: model:ir.model.fields,field_description:cn_logistics.field_cn_shipment__create_date
+msgid "Created on"
+msgstr "创建时间"
+
+#. module: cn_logistics
+#: model:ir.model.fields,help:cn_logistics.field_cn_line_supply_line__uom_id
+msgid "Default unit of measure used for all stock operations."
+msgstr ""
+
+#. module: cn_logistics
+#: model:ir.model.fields,field_description:cn_logistics.field_cn_line_supply__display_name
+#: model:ir.model.fields,field_description:cn_logistics.field_cn_line_supply_line__display_name
+#: model:ir.model.fields,field_description:cn_logistics.field_cn_shipment__display_name
+#: model:ir.model.fields,field_description:cn_logistics.field_mes_workstation__display_name
+msgid "Display Name"
+msgstr "显示名称"
+
+#. module: cn_logistics
+#: model:ir.model.fields,field_description:cn_logistics.field_cn_line_supply__message_follower_ids
+#: model:ir.model.fields,field_description:cn_logistics.field_cn_shipment__message_follower_ids
+msgid "Followers"
+msgstr "关注者"
+
+#. module: cn_logistics
+#: model:ir.model.fields,field_description:cn_logistics.field_cn_line_supply__message_partner_ids
+#: model:ir.model.fields,field_description:cn_logistics.field_cn_shipment__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "关注者（联系人）"
+
+#. module: cn_logistics
+#: model:ir.model.fields,field_description:cn_logistics.field_cn_line_supply__has_message
+#: model:ir.model.fields,field_description:cn_logistics.field_cn_shipment__has_message
+msgid "Has Message"
+msgstr "有消息"
+
+#. module: cn_logistics
+#: model:ir.model.fields,field_description:cn_logistics.field_cn_line_supply__id
+#: model:ir.model.fields,field_description:cn_logistics.field_cn_line_supply_line__id
+#: model:ir.model.fields,field_description:cn_logistics.field_cn_shipment__id
+#: model:ir.model.fields,field_description:cn_logistics.field_mes_workstation__id
+msgid "ID"
+msgstr "ID"
+
+#. module: cn_logistics
+#: model:ir.model.fields,field_description:cn_logistics.field_cn_line_supply__activity_exception_icon
+#: model:ir.model.fields,field_description:cn_logistics.field_cn_shipment__activity_exception_icon
+msgid "Icon"
+msgstr "图标"
+
+#. module: cn_logistics
+#: model:ir.model.fields,help:cn_logistics.field_cn_line_supply__activity_exception_icon
+#: model:ir.model.fields,help:cn_logistics.field_cn_shipment__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr ""
+
+#. module: cn_logistics
+#: model:ir.model.fields,help:cn_logistics.field_cn_line_supply__message_needaction
+#: model:ir.model.fields,help:cn_logistics.field_cn_shipment__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr ""
+
+#. module: cn_logistics
+#: model:ir.model.fields,help:cn_logistics.field_cn_line_supply__message_has_error
+#: model:ir.model.fields,help:cn_logistics.field_cn_line_supply__message_has_sms_error
+#: model:ir.model.fields,help:cn_logistics.field_cn_shipment__message_has_error
+#: model:ir.model.fields,help:cn_logistics.field_cn_shipment__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr ""
+
+#. module: cn_logistics
+#: model:ir.model.fields,field_description:cn_logistics.field_cn_line_supply__message_is_follower
+#: model:ir.model.fields,field_description:cn_logistics.field_cn_shipment__message_is_follower
+msgid "Is Follower"
+msgstr "是关注者"
+
+#. module: cn_logistics
+#: model:ir.model.fields,field_description:cn_logistics.field_cn_line_supply__write_uid
+#: model:ir.model.fields,field_description:cn_logistics.field_cn_line_supply_line__write_uid
+#: model:ir.model.fields,field_description:cn_logistics.field_cn_shipment__write_uid
+msgid "Last Updated by"
+msgstr "最后更新人"
+
+#. module: cn_logistics
+#: model:ir.model.fields,field_description:cn_logistics.field_cn_line_supply__write_date
+#: model:ir.model.fields,field_description:cn_logistics.field_cn_line_supply_line__write_date
+#: model:ir.model.fields,field_description:cn_logistics.field_cn_shipment__write_date
+msgid "Last Updated on"
+msgstr "最后更新时间"
+
+#. module: cn_logistics
+#: model:ir.model.fields,help:cn_logistics.field_cn_line_supply__activity_type_icon
+#: model:ir.model.fields,help:cn_logistics.field_cn_shipment__activity_type_icon
+msgid "Material Symbols icon e.g. checklist"
+msgstr ""
+
+#. module: cn_logistics
+#: model:ir.model.fields,field_description:cn_logistics.field_cn_line_supply__message_has_error
+#: model:ir.model.fields,field_description:cn_logistics.field_cn_shipment__message_has_error
+msgid "Message Delivery error"
+msgstr "消息发送失败"
+
+#. module: cn_logistics
+#: model:ir.model.fields,field_description:cn_logistics.field_cn_line_supply__message_ids
+#: model:ir.model.fields,field_description:cn_logistics.field_cn_shipment__message_ids
+msgid "Messages"
+msgstr "消息"
+
+#. module: cn_logistics
+#: model:ir.model.fields,field_description:cn_logistics.field_cn_line_supply__my_activity_date_deadline
+#: model:ir.model.fields,field_description:cn_logistics.field_cn_shipment__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "我的活动截止时间"
+
+#. module: cn_logistics
+#: model:ir.model.fields,field_description:cn_logistics.field_cn_line_supply__activity_date_deadline
+#: model:ir.model.fields,field_description:cn_logistics.field_cn_shipment__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "下一活动截止时间"
+
+#. module: cn_logistics
+#: model:ir.model.fields,field_description:cn_logistics.field_cn_line_supply__activity_summary
+#: model:ir.model.fields,field_description:cn_logistics.field_cn_shipment__activity_summary
+msgid "Next Activity Summary"
+msgstr "下一活动摘要"
+
+#. module: cn_logistics
+#: model:ir.model.fields,field_description:cn_logistics.field_cn_line_supply__activity_type_id
+#: model:ir.model.fields,field_description:cn_logistics.field_cn_shipment__activity_type_id
+msgid "Next Activity Type"
+msgstr "下一活动类型"
+
+#. module: cn_logistics
+#: model:ir.model.fields,field_description:cn_logistics.field_cn_line_supply__message_needaction_counter
+#: model:ir.model.fields,field_description:cn_logistics.field_cn_shipment__message_needaction_counter
+msgid "Number of Actions"
+msgstr "操作数量"
+
+#. module: cn_logistics
+#: model:ir.model.fields,field_description:cn_logistics.field_cn_line_supply__message_has_error_counter
+#: model:ir.model.fields,field_description:cn_logistics.field_cn_shipment__message_has_error_counter
+msgid "Number of errors"
+msgstr "错误数量"
+
+#. module: cn_logistics
+#: model:ir.model.fields,help:cn_logistics.field_cn_line_supply__message_needaction_counter
+#: model:ir.model.fields,help:cn_logistics.field_cn_shipment__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "需要处理的消息数量"
+
+#. module: cn_logistics
+#: model:ir.model.fields,help:cn_logistics.field_cn_line_supply__message_has_error_counter
+#: model:ir.model.fields,help:cn_logistics.field_cn_shipment__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "发送失败的消息数量"
+
+#. module: cn_logistics
+#: model:ir.model.fields,field_description:cn_logistics.field_cn_line_supply__rating_ids
+#: model:ir.model.fields,field_description:cn_logistics.field_cn_shipment__rating_ids
+msgid "Ratings"
+msgstr "评分"
+
+#. module: cn_logistics
+#: model:ir.model.fields,field_description:cn_logistics.field_cn_line_supply__activity_user_id
+#: model:ir.model.fields,field_description:cn_logistics.field_cn_shipment__activity_user_id
+msgid "Responsible User"
+msgstr "负责人"
+
+#. module: cn_logistics
+#: model:ir.model.fields,field_description:cn_logistics.field_cn_line_supply__message_has_sms_error
+#: model:ir.model.fields,field_description:cn_logistics.field_cn_shipment__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "短信发送失败"
+
+#. module: cn_logistics
+#: model:ir.model.fields,help:cn_logistics.field_cn_line_supply__activity_state
+#: model:ir.model.fields,help:cn_logistics.field_cn_shipment__activity_state
+msgid ""
+"Status based on activities"
+"Overdue: Due date is already passed"
+"Today: Activity date is today"
+"Planned: Future activities."
+msgstr ""
+
+#. module: cn_logistics
+#: model:ir.model.fields,help:cn_logistics.field_cn_line_supply__activity_exception_decoration
+#: model:ir.model.fields,help:cn_logistics.field_cn_shipment__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr ""
+
+#. module: cn_logistics
+#: model_terms:ir.ui.view,arch_db:cn_logistics.view_cn_line_supply_search
+msgid "今日计划"
+msgstr "今日计划"
+
+#. module: cn_logistics
+#: model:ir.model.fields,field_description:cn_logistics.field_cn_shipment__package_count
+#: model_terms:ir.ui.view,arch_db:cn_logistics.view_cn_shipment_list
+msgid "件数"
+msgstr "件数"
+
+#. module: cn_logistics
+#: model:ir.model.fields,field_description:cn_logistics.field_cn_line_supply__company_id
+#: model:ir.model.fields,field_description:cn_logistics.field_cn_shipment__company_id
+msgid "公司"
+msgstr "公司"
+
+#. module: cn_logistics
+#: model:ir.model.fields,field_description:cn_logistics.field_cn_line_supply_line__uom_id
+msgid "单位"
+msgstr "单位"
+
+#. module: cn_logistics
+#: model:ir.model.fields,field_description:cn_logistics.field_cn_line_supply__source_location_id
+msgid "发料库位"
+msgstr "发料库位"
+
+#. module: cn_logistics
+#: model:ir.model.fields,field_description:cn_logistics.field_cn_line_supply_line__available_qty
+msgid "发料库位现有"
+msgstr "发料库位现有"
+
+#. module: cn_logistics
+#: model:ir.model.fields,field_description:cn_logistics.field_cn_shipment__warehouse_id
+msgid "发货仓库"
+msgstr "发货仓库"
+
+#. module: cn_logistics
+#: model:ir.model.fields,field_description:cn_logistics.field_cn_shipment__picking_id
+msgid "发货出库单"
+msgstr "发货出库单"
+
+#. module: cn_logistics
+#: model:ir.model.fields,field_description:cn_logistics.field_cn_shipment__name
+msgid "发货单号"
+msgstr "发货单号"
+
+#. module: cn_logistics
+#: model:ir.model.fields,field_description:cn_logistics.field_cn_shipment__ship_date
+msgid "发货时间"
+msgstr "发货时间"
+
+#. module: cn_logistics
+#: model_terms:ir.ui.view,arch_db:cn_logistics.view_cn_shipment_pivot
+msgid "发货留痕分析"
+msgstr "发货留痕分析"
+
+#. module: cn_logistics
+#: model_terms:ir.ui.view,arch_db:cn_logistics.view_cn_line_supply_form
+#: model_terms:ir.ui.view,arch_db:cn_logistics.view_cn_shipment_form
+msgid "取消"
+msgstr "取消"
+
+#. module: cn_logistics
+#: model:ir.model.fields,field_description:cn_logistics.field_cn_shipment__driver_name
+msgid "司机"
+msgstr "司机"
+
+#. module: cn_logistics
+#: model:ir.model.fields,field_description:cn_logistics.field_cn_shipment__driver_phone
+msgid "司机电话"
+msgstr "司机电话"
+
+#. module: cn_logistics
+#: model_terms:ir.ui.view,arch_db:cn_logistics.view_cn_shipment_search
+msgid "在途（已发货未签收）"
+msgstr "在途（已发货未签收）"
+
+#. module: cn_logistics
+#: model:ir.model.fields,field_description:cn_logistics.field_cn_line_supply_line__note
+#: model:ir.model.fields,field_description:cn_logistics.field_cn_shipment__note
+#: model_terms:ir.ui.view,arch_db:cn_logistics.view_cn_shipment_form
+msgid "备注"
+msgstr "备注"
+
+#. module: cn_logistics
+#: model:ir.model.fields,field_description:cn_logistics.field_cn_line_supply__issued_total
+#: model_terms:ir.ui.view,arch_db:cn_logistics.view_cn_line_supply_list
+msgid "实发合计"
+msgstr "实发合计"
+
+#. module: cn_logistics
+#: model:ir.model.fields,field_description:cn_logistics.field_cn_line_supply_line__issued_qty
+msgid "实发数量"
+msgstr "实发数量"
+
+#. module: cn_logistics
+#: model:ir.model.fields,field_description:cn_logistics.field_cn_line_supply__delivery_date
+msgid "实际送达时间"
+msgstr "实际送达时间"
+
+#. module: cn_logistics
+#: model_terms:ir.ui.view,arch_db:cn_logistics.view_cn_shipment_form
+msgid "客户签收留痕"
+msgstr "客户签收留痕"
+
+#. module: cn_logistics
+#: model:ir.model.fields,field_description:cn_logistics.field_cn_line_supply__process_id
+msgid "对应工序"
+msgstr "对应工序"
+
+#. module: cn_logistics
+#: model_terms:ir.ui.view,arch_db:cn_logistics.view_cn_line_supply_form
+msgid "岗位未收，确认按原路退回发料库位？线边库存将回冲。"
+msgstr "岗位未收，确认按原路退回发料库位？线边库存将回冲。"
+
+#. module: cn_logistics
+#: model_terms:ir.ui.view,arch_db:cn_logistics.view_cn_line_supply_form
+msgid "岗位签收"
+msgstr "岗位签收"
+
+#. module: cn_logistics
+#: model:ir.model.fields,field_description:cn_logistics.field_cn_line_supply__receiver_id
+#: model:ir.model.fields,field_description:cn_logistics.field_mes_workstation__receiver_id
+msgid "岗位签收人"
+msgstr "岗位签收人"
+
+#. module: cn_logistics
+#: model:ir.model.fields,field_description:cn_logistics.field_cn_line_supply__receive_date
+msgid "岗位签收时间"
+msgstr "岗位签收时间"
+
+#. module: cn_logistics
+#: model:ir.model,name:cn_logistics.model_mes_workstation
+msgid "岗位（工位）"
+msgstr "岗位（工位）"
+
+#. module: cn_logistics
+#: model:ir.ui.menu,name:cn_logistics.menu_cn_workstation_location
+msgid "工位线边库位"
+msgstr "工位线边库位"
+
+#. module: cn_logistics
+#: model:ir.model.fields.selection,name:cn_logistics.selection__cn_shipment__state__shipped
+msgid "已发货"
+msgstr "已发货"
+
+#. module: cn_logistics
+#: model:ir.model.fields.selection,name:cn_logistics.selection__cn_line_supply__state__cancel
+#: model:ir.model.fields.selection,name:cn_logistics.selection__cn_shipment__state__cancel
+msgid "已取消"
+msgstr "已取消"
+
+#. module: cn_logistics
+#: model:ir.model.fields.selection,name:cn_logistics.selection__cn_line_supply__state__received
+#: model:ir.model.fields.selection,name:cn_logistics.selection__cn_shipment__state__received
+#: model_terms:ir.ui.view,arch_db:cn_logistics.view_cn_line_supply_search
+#: model_terms:ir.ui.view,arch_db:cn_logistics.view_cn_shipment_search
+msgid "已签收"
+msgstr "已签收"
+
+#. module: cn_logistics
+#: model:ir.model.fields.selection,name:cn_logistics.selection__cn_line_supply__state__returned
+msgid "已退回线边"
+msgstr "已退回线边"
+
+#. module: cn_logistics
+#: model:ir.model.fields.selection,name:cn_logistics.selection__cn_line_supply__state__delivered
+msgid "已送达"
+msgstr "已送达"
+
+#. module: cn_logistics
+#: model_terms:ir.ui.view,arch_db:cn_logistics.view_cn_line_supply_search
+msgid "已送达待签收"
+msgstr "已送达待签收"
+
+#. module: cn_logistics
+#: model:ir.model.fields.selection,name:cn_logistics.selection__cn_shipment__sign_result__pending
+msgid "待签收"
+msgstr "待签收"
+
+#. module: cn_logistics
+#: model:ir.actions.act_window,name:cn_logistics.action_cn_shipment
+#: model:ir.ui.menu,name:cn_logistics.menu_cn_shipment
+#: model_terms:ir.ui.view,arch_db:cn_logistics.view_cn_shipment_form
+#: model_terms:ir.ui.view,arch_db:cn_logistics.view_cn_shipment_list
+#: model_terms:ir.ui.view,arch_db:cn_logistics.view_cn_shipment_search
+msgid "成品发货登记"
+msgstr "成品发货登记"
+
+#. module: cn_logistics
+#: model:ir.model,name:cn_logistics.model_cn_shipment
+msgid "成品发货登记（发货留痕）"
+msgstr "成品发货登记（发货留痕）"
+
+#. module: cn_logistics
+#: model_terms:ir.ui.view,arch_db:cn_logistics.view_cn_line_supply_form
+msgid "执行配送"
+msgstr "执行配送"
+
+#. module: cn_logistics
+#: model:ir.model.fields.selection,name:cn_logistics.selection__cn_shipment__sign_result__rejected
+msgid "拒收/异常"
+msgstr "拒收/异常"
+
+#. module: cn_logistics
+#: model_terms:ir.ui.view,arch_db:cn_logistics.view_cn_line_supply_form
+msgid "按BOM生成需求"
+msgstr "按BOM生成需求"
+
+#. module: cn_logistics
+#: model_terms:ir.ui.view,arch_db:cn_logistics.view_cn_shipment_search
+msgid "按发货月"
+msgstr "按发货月"
+
+#. module: cn_logistics
+#: model_terms:ir.ui.view,arch_db:cn_logistics.view_cn_shipment_search
+msgid "按客户"
+msgstr "按客户"
+
+#. module: cn_logistics
+#: model_terms:ir.ui.view,arch_db:cn_logistics.view_cn_line_supply_search
+msgid "按工位"
+msgstr "按工位"
+
+#. module: cn_logistics
+#: model_terms:ir.ui.view,arch_db:cn_logistics.view_cn_shipment_search
+msgid "按承运商"
+msgstr "按承运商"
+
+#. module: cn_logistics
+#: model_terms:ir.ui.view,arch_db:cn_logistics.view_cn_line_supply_search
+#: model_terms:ir.ui.view,arch_db:cn_logistics.view_cn_shipment_search
+msgid "按状态"
+msgstr "按状态"
+
+#. module: cn_logistics
+#: model_terms:ir.ui.view,arch_db:cn_logistics.view_cn_line_supply_search
+msgid "按生产计划"
+msgstr "按生产计划"
+
+#. module: cn_logistics
+#: model:ir.module.module,summary:base.module_cn_logistics
+msgid "按生产计划把物料配送到工位线边库位，成品发货关联销售单据并全程留痕"
+msgstr "按生产计划把物料配送到工位线边库位，成品发货关联销售单据并全程留痕"
+
+#. module: cn_logistics
+#: model_terms:ir.ui.view,arch_db:cn_logistics.view_cn_line_supply_search
+msgid "按计划日"
+msgstr "按计划日"
+
+#. module: cn_logistics
+#: model:ir.model.fields,field_description:cn_logistics.field_cn_shipment__partner_id
+msgid "收货客户"
+msgstr "收货客户"
+
+#. module: cn_logistics
+#: model:ir.model.fields,field_description:cn_logistics.field_cn_line_supply__line_count
+msgid "明细行数"
+msgstr "明细行数"
+
+#. module: cn_logistics
+#: model_terms:ir.ui.view,arch_db:cn_logistics.view_mes_workstation_form_logistics
+msgid "查看库位"
+msgstr "查看库位"
+
+#. module: cn_logistics
+#: model:ir.model.fields.selection,name:cn_logistics.selection__cn_shipment__sign_result__ok
+msgid "正常签收"
+msgstr "正常签收"
+
+#. module: cn_logistics
+#: model_terms:ir.ui.view,arch_db:cn_logistics.view_cn_shipment_list
+msgid "毛重"
+msgstr "毛重"
+
+#. module: cn_logistics
+#: model:ir.model.fields,field_description:cn_logistics.field_cn_shipment__gross_weight
+msgid "毛重(kg)"
+msgstr "毛重(kg)"
+
+#. module: cn_logistics
+#: model_terms:ir.ui.view,arch_db:cn_logistics.view_cn_line_supply_form
+msgid "流转与留痕"
+msgstr "流转与留痕"
+
+#. module: cn_logistics
+#: model:ir.model.fields,field_description:cn_logistics.field_cn_line_supply_line__product_id
+msgid "物料"
+msgstr "物料"
+
+#. module: cn_logistics
+#: model_terms:ir.ui.view,arch_db:cn_logistics.view_mes_workstation_form_logistics
+msgid "物流与线边库位"
+msgstr "物流与线边库位"
+
+#. module: cn_logistics
+#: model_terms:ir.ui.view,arch_db:cn_logistics.view_cn_shipment_form
+msgid "物流信息"
+msgstr "物流信息"
+
+#. module: cn_logistics
+#: model:ir.model.fields,field_description:cn_logistics.field_cn_shipment__carrier_name
+msgid "物流公司/承运商"
+msgstr "物流公司/承运商"
+
+#. module: cn_logistics
+#: model:ir.ui.menu,name:cn_logistics.menu_cn_logistics_root
+msgid "物流管理"
+msgstr "物流管理"
+
+#. module: cn_logistics
+#: model:ir.module.module,shortdesc:base.module_cn_logistics
+msgid "物流管理：线边配送与发货留痕 (cn_logistics)"
+msgstr "物流管理：线边配送与发货留痕 (cn_logistics)"
+
+#. module: cn_logistics
+#: model:ir.model.fields,field_description:cn_logistics.field_cn_line_supply__state
+#: model:ir.model.fields,field_description:cn_logistics.field_cn_shipment__state
+msgid "状态"
+msgstr "状态"
+
+#. module: cn_logistics
+#: model:ir.model.fields,field_description:cn_logistics.field_cn_line_supply__plan_id
+msgid "生产计划"
+msgstr "生产计划"
+
+#. module: cn_logistics
+#: model_terms:ir.ui.view,arch_db:cn_logistics.view_cn_shipment_form
+msgid "生成/关联出库单"
+msgstr "生成/关联出库单"
+
+#. module: cn_logistics
+#: model:ir.model.fields,help:cn_logistics.field_mes_workstation__default_source_location_id
+msgid "生成配送单时默认的发料库位（如 来料仓/来料入库、半成品仓/半成品存放）"
+msgstr "生成配送单时默认的发料库位（如 来料仓/来料入库、半成品仓/半成品存放）"
+
+#. module: cn_logistics
+#: model_terms:ir.ui.view,arch_db:cn_logistics.view_cn_shipment_form
+msgid "登记签收"
+msgstr "登记签收"
+
+#. module: cn_logistics
+#: model_terms:ir.ui.view,arch_db:cn_logistics.view_cn_shipment_form
+msgid "确认发货"
+msgstr "确认发货"
+
+#. module: cn_logistics
+#: model_terms:ir.ui.view,arch_db:cn_logistics.view_cn_shipment_form
+msgid "确认发货？将完成成品出库并登记物流留痕。"
+msgstr "确认发货？将完成成品出库并登记物流留痕。"
+
+#. module: cn_logistics
+#: model_terms:ir.ui.view,arch_db:cn_logistics.view_cn_line_supply_form
+msgid "确认按明细数量从发料库位配送到工位线边？库存将即时扣减。"
+msgstr "确认按明细数量从发料库位配送到工位线边？库存将即时扣减。"
+
+#. module: cn_logistics
+#: model:ir.model.fields,field_description:cn_logistics.field_cn_shipment__receiver_name
+msgid "签收人"
+msgstr "签收人"
+
+#. module: cn_logistics
+#: model:ir.model.fields,field_description:cn_logistics.field_cn_shipment__receiver_phone
+msgid "签收人电话"
+msgstr "签收人电话"
+
+#. module: cn_logistics
+#: model_terms:ir.ui.view,arch_db:cn_logistics.view_cn_shipment_search
+msgid "签收异常"
+msgstr "签收异常"
+
+#. module: cn_logistics
+#: model:ir.model.fields,field_description:cn_logistics.field_cn_shipment__receive_date
+msgid "签收时间"
+msgstr "签收时间"
+
+#. module: cn_logistics
+#: model:ir.model.fields,field_description:cn_logistics.field_cn_shipment__sign_result
+msgid "签收结果"
+msgstr "签收结果"
+
+#. module: cn_logistics
+#: model:ir.model.fields,field_description:cn_logistics.field_cn_shipment__sign_note
+msgid "签收说明"
+msgstr "签收说明"
+
+#. module: cn_logistics
+#: model:ir.model.fields,field_description:cn_logistics.field_cn_line_supply__dest_location_id
+#: model:ir.model.fields,field_description:cn_logistics.field_mes_workstation__location_id
+msgid "线边库位"
+msgstr "线边库位"
+
+#. module: cn_logistics
+#: model:ir.actions.act_window,name:cn_logistics.action_cn_line_supply
+#: model:ir.ui.menu,name:cn_logistics.menu_cn_line_supply
+#: model_terms:ir.ui.view,arch_db:cn_logistics.view_cn_line_supply_form
+#: model_terms:ir.ui.view,arch_db:cn_logistics.view_cn_line_supply_list
+#: model_terms:ir.ui.view,arch_db:cn_logistics.view_cn_line_supply_search
+msgid "线边物料配送"
+msgstr "线边物料配送"
+
+#. module: cn_logistics
+#: model:ir.model,name:cn_logistics.model_cn_line_supply
+msgid "线边物料配送单"
+msgstr "线边物料配送单"
+
+#. module: cn_logistics
+#: model:stock.picking.type,name:cn_logistics.pt_line_issue
+msgid "线边配送"
+msgstr "线边配送"
+
+#. module: cn_logistics
+#: model:ir.model,name:cn_logistics.model_cn_line_supply_line
+msgid "线边配送明细"
+msgstr "线边配送明细"
+
+#. module: cn_logistics
+#: model:ir.model.fields.selection,name:cn_logistics.selection__cn_line_supply__state__draft
+#: model:ir.model.fields.selection,name:cn_logistics.selection__cn_shipment__state__draft
+#: model_terms:ir.ui.view,arch_db:cn_logistics.view_cn_line_supply_search
+#: model_terms:ir.ui.view,arch_db:cn_logistics.view_cn_shipment_search
+msgid "草稿"
+msgstr "草稿"
+
+#. module: cn_logistics
+#: model_terms:ir.ui.view,arch_db:cn_logistics.view_cn_shipment_form
+msgid "装车要求、随货单据、异常说明等"
+msgstr "装车要求、随货单据、异常说明等"
+
+#. module: cn_logistics
+#: model:ir.model.fields,field_description:cn_logistics.field_cn_line_supply__scheduled_date
+msgid "计划配送日"
+msgstr "计划配送日"
+
+#. module: cn_logistics
+#: model:ir.model.fields,help:cn_logistics.field_mes_workstation__location_id
+msgid "该工位的物料配送落点，配送单完成后物料即在此库位"
+msgstr "该工位的物料配送落点，配送单完成后物料即在此库位"
+
+#. module: cn_logistics
+#: model:ir.model.fields,field_description:cn_logistics.field_cn_line_supply__note
+#: model_terms:ir.ui.view,arch_db:cn_logistics.view_cn_line_supply_form
+msgid "说明"
+msgstr "说明"
+
+#. module: cn_logistics
+#: model:ir.model.fields,field_description:cn_logistics.field_cn_shipment__vehicle_no
+msgid "车牌号"
+msgstr "车牌号"
+
+#. module: cn_logistics
+#: model:ir.model.fields,field_description:cn_logistics.field_cn_shipment__tracking_no
+msgid "运单号"
+msgstr "运单号"
+
+#. module: cn_logistics
+#: model_terms:ir.actions.act_window,help:cn_logistics.action_cn_shipment
+msgid "还没有发货登记"
+msgstr "还没有发货登记"
+
+#. module: cn_logistics
+#: model_terms:ir.actions.act_window,help:cn_logistics.action_cn_line_supply
+msgid "还没有配送单"
+msgstr "还没有配送单"
+
+#. module: cn_logistics
+#: model_terms:ir.ui.view,arch_db:cn_logistics.view_cn_line_supply_form
+msgid "退回线边"
+msgstr "退回线边"
+
+#. module: cn_logistics
+#: model_terms:ir.actions.act_window,help:cn_logistics.action_cn_line_supply
+msgid "选择生产计划，按 BOM 一键展开物料需求，从发料库位配送到工位线边库位。"
+msgstr "选择生产计划，按 BOM 一键展开物料需求，从发料库位配送到工位线边库位。"
+
+#. module: cn_logistics
+#: model_terms:ir.actions.act_window,help:cn_logistics.action_cn_shipment
+msgid "选择销售订单，生成成品出库单，确认发货并登记承运商、运单号、车牌与签收留痕。"
+msgstr "选择销售订单，生成成品出库单，确认发货并登记承运商、运单号、车牌与签收留痕。"
+
+#. module: cn_logistics
+#: model:ir.model.fields.selection,name:cn_logistics.selection__cn_shipment__sign_result__partial
+msgid "部分签收"
+msgstr "部分签收"
+
+#. module: cn_logistics
+#: model:ir.model.fields.selection,name:cn_logistics.selection__cn_line_supply__state__delivering
+msgid "配送中"
+msgstr "配送中"
+
+#. module: cn_logistics
+#: model:ir.model.fields,field_description:cn_logistics.field_cn_line_supply__delivery_user_id
+msgid "配送人"
+msgstr "配送人"
+
+#. module: cn_logistics
+#: model:ir.model.fields,field_description:cn_logistics.field_cn_line_supply__picking_id
+msgid "配送出库单"
+msgstr "配送出库单"
+
+#. module: cn_logistics
+#: model:ir.model.fields,field_description:cn_logistics.field_cn_line_supply_line__supply_id
+msgid "配送单"
+msgstr "配送单"
+
+#. module: cn_logistics
+#: model:ir.model.fields,field_description:cn_logistics.field_cn_line_supply__name
+msgid "配送单号"
+msgstr "配送单号"
+
+#. module: cn_logistics
+#: model_terms:ir.ui.view,arch_db:cn_logistics.view_cn_line_supply_form
+msgid "配送对象"
+msgstr "配送对象"
+
+#. module: cn_logistics
+#: model:ir.model.fields,field_description:cn_logistics.field_cn_line_supply__workstation_id
+msgid "配送工位"
+msgstr "配送工位"
+
+#. module: cn_logistics
+#: model:ir.model.fields,field_description:cn_logistics.field_cn_line_supply__line_ids
+#: model_terms:ir.ui.view,arch_db:cn_logistics.view_cn_line_supply_form
+msgid "配送明细"
+msgstr "配送明细"
+
+#. module: cn_logistics
+#: model_terms:ir.ui.view,arch_db:cn_logistics.view_cn_line_supply_form
+msgid "配送要求、缺料说明、交接备注等"
+msgstr "配送要求、缺料说明、交接备注等"
+
+#. module: cn_logistics
+#: model_terms:ir.ui.view,arch_db:cn_logistics.view_cn_line_supply_form
+msgid "重置草稿"
+msgstr "重置草稿"
+
+#. module: cn_logistics
+#: model_terms:ir.ui.view,arch_db:cn_logistics.view_cn_shipment_form
+msgid "销售与出库"
+msgstr "销售与出库"
+
+#. module: cn_logistics
+#: model:ir.model.fields,field_description:cn_logistics.field_cn_shipment__sale_id
+msgid "销售订单"
+msgstr "销售订单"
+
+#. module: cn_logistics
+#: model:ir.model.fields,field_description:cn_logistics.field_cn_line_supply__demand_total
+#: model_terms:ir.ui.view,arch_db:cn_logistics.view_cn_line_supply_list
+msgid "需求合计"
+msgstr "需求合计"
+
+#. module: cn_logistics
+#: model:ir.model.fields,field_description:cn_logistics.field_cn_line_supply_line__demand_qty
+msgid "需求数量"
+msgstr "需求数量"
+
+#. module: cn_logistics
+#: model_terms:ir.ui.view,arch_db:cn_logistics.view_cn_shipment_form
+msgid "顺丰/德邦/自送…"
+msgstr "顺丰/德邦/自送…"
+
+#. module: cn_logistics
+#: model:ir.model.fields,field_description:cn_logistics.field_mes_workstation__default_source_location_id
+msgid "默认领料库位"
+msgstr "默认领料库位"

@@ -1,0 +1,475 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* cn_vat_report
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261217\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-27 03:25+0000\n"
+"PO-Revision-Date: 2026-12-27 03:25+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: cn_vat_report
+#: model:ir.model.fields,field_description:cn_vat_report.field_cn_vat_line__create_uid
+#: model:ir.model.fields,field_description:cn_vat_report.field_cn_vat_report_wizard__create_uid
+#: model:ir.model.fields,field_description:cn_vat_report.field_cn_vat_tax_map__create_uid
+msgid "Created by"
+msgstr "创建人"
+
+#. module: cn_vat_report
+#: model:ir.model.fields,field_description:cn_vat_report.field_cn_vat_line__create_date
+#: model:ir.model.fields,field_description:cn_vat_report.field_cn_vat_report_wizard__create_date
+#: model:ir.model.fields,field_description:cn_vat_report.field_cn_vat_tax_map__create_date
+msgid "Created on"
+msgstr "创建时间"
+
+#. module: cn_vat_report
+#: model:ir.model.fields,field_description:cn_vat_report.field_cn_vat_report_wizard__currency_id
+msgid "Currency"
+msgstr "币种"
+
+#. module: cn_vat_report
+#: model:ir.model.fields,field_description:cn_vat_report.field_cn_vat_line__display_name
+#: model:ir.model.fields,field_description:cn_vat_report.field_cn_vat_report_wizard__display_name
+#: model:ir.model.fields,field_description:cn_vat_report.field_cn_vat_tax_map__display_name
+msgid "Display Name"
+msgstr "显示名称"
+
+#. module: cn_vat_report
+#: model:ir.model.fields,field_description:cn_vat_report.field_cn_vat_line__id
+#: model:ir.model.fields,field_description:cn_vat_report.field_cn_vat_report_wizard__id
+#: model:ir.model.fields,field_description:cn_vat_report.field_cn_vat_tax_map__id
+msgid "ID"
+msgstr "ID"
+
+#. module: cn_vat_report
+#: model:ir.model.fields,field_description:cn_vat_report.field_cn_vat_line__write_uid
+#: model:ir.model.fields,field_description:cn_vat_report.field_cn_vat_report_wizard__write_uid
+#: model:ir.model.fields,field_description:cn_vat_report.field_cn_vat_tax_map__write_uid
+msgid "Last Updated by"
+msgstr "最后更新人"
+
+#. module: cn_vat_report
+#: model:ir.model.fields,field_description:cn_vat_report.field_cn_vat_line__write_date
+#: model:ir.model.fields,field_description:cn_vat_report.field_cn_vat_report_wizard__write_date
+#: model:ir.model.fields,field_description:cn_vat_report.field_cn_vat_tax_map__write_date
+msgid "Last Updated on"
+msgstr "最后更新时间"
+
+#. module: cn_vat_report
+#: model_terms:ir.ui.view,arch_db:cn_vat_report.report_cn_vat
+msgid "一、主表"
+msgstr "一、主表"
+
+#. module: cn_vat_report
+#: model:ir.model.fields.selection,name:cn_vat_report.selection__cn_vat_report_wizard__taxpayer__general
+msgid "一般纳税人"
+msgstr "一般纳税人"
+
+#. module: cn_vat_report
+#: model:ir.module.module,summary:base.module_cn_vat_report
+msgid "一般纳税人/小规模增值税申报表：主表 + 附表一（销售）+ 附表二（进项），纯 account 依赖，不需要企业版 account_reports"
+msgstr "一般纳税人/小规模增值税申报表：主表 + 附表一（销售）+ 附表二（进项），纯 account 依赖，不需要企业版 account_reports"
+
+#. module: cn_vat_report
+#: model_terms:ir.ui.view,arch_db:cn_vat_report.report_cn_vat
+msgid "三、附表二：本期进项税额明细"
+msgstr "三、附表二：本期进项税额明细"
+
+#. module: cn_vat_report
+#: model:ir.model.fields,help:cn_vat_report.field_cn_vat_report_wizard__prior_credit
+msgid "上期主表第 20 行期末留抵税额，手工带入"
+msgstr "上期主表第 20 行期末留抵税额，手工带入"
+
+#. module: cn_vat_report
+#: model:ir.model.fields,field_description:cn_vat_report.field_cn_vat_report_wizard__prior_credit
+msgid "上期留抵税额"
+msgstr "上期留抵税额"
+
+#. module: cn_vat_report
+#: model:ir.module.module,shortdesc:base.module_cn_vat_report
+msgid "中国增值税申报（社区版）"
+msgstr "中国增值税申报（社区版）"
+
+#. module: cn_vat_report
+#: model:ir.model.fields.selection,name:cn_vat_report.selection__cn_vat_line__section__main
+msgid "主表"
+msgstr "主表"
+
+#. module: cn_vat_report
+#: model_terms:ir.ui.view,arch_db:cn_vat_report.report_cn_vat
+msgid "主表值"
+msgstr "主表值"
+
+#. module: cn_vat_report
+#: model:ir.model.fields,help:cn_vat_report.field_cn_vat_report_wizard__open_unpaid
+msgid "主表第 25 行，上期第 32 行「期末未缴税额」结转到本期"
+msgstr "主表第 25 行，上期第 32 行「期末未缴税额」结转到本期"
+
+#. module: cn_vat_report
+#: model:ir.model.fields,help:cn_vat_report.field_cn_vat_report_wizard__paid
+msgid "主表第 27 行，本期实际入库的税款"
+msgstr "主表第 27 行，本期实际入库的税款"
+
+#. module: cn_vat_report
+#: model_terms:ir.ui.view,arch_db:cn_vat_report.report_cn_vat
+msgid "二、附表一：本期销售情况明细"
+msgstr "二、附表一：本期销售情况明细"
+
+#. module: cn_vat_report
+#: model:ir.model.fields,field_description:cn_vat_report.field_cn_vat_line__code
+msgid "代码"
+msgstr "代码"
+
+#. module: cn_vat_report
+#: model:ir.model.fields.selection,name:cn_vat_report.selection__cn_vat_tax_map__scope__exempt
+msgid "免税"
+msgstr "免税"
+
+#. module: cn_vat_report
+#: model:ir.model.fields,field_description:cn_vat_report.field_cn_vat_report_wizard__company_id
+msgid "公司"
+msgstr "公司"
+
+#. module: cn_vat_report
+#: model:ir.model.fields,help:cn_vat_report.field_cn_vat_line__code
+msgid "公式里引用的代号，如 INPUT_TAX"
+msgstr "公式里引用的代号，如 INPUT_TAX"
+
+#. module: cn_vat_report
+#: model:ir.model.fields.selection,name:cn_vat_report.selection__cn_vat_line__line_type__memo
+msgid "其中项"
+msgstr "其中项"
+
+#. module: cn_vat_report
+#: model:ir.model.fields,field_description:cn_vat_report.field_cn_vat_line__bold
+msgid "加粗"
+msgstr "加粗"
+
+#. module: cn_vat_report
+#: model:ir.model.fields,field_description:cn_vat_report.field_cn_vat_report_wizard__include_unposted
+msgid "包含未记账凭证"
+msgstr "包含未记账凭证"
+
+#. module: cn_vat_report
+#: model_terms:ir.ui.view,arch_db:cn_vat_report.report_cn_vat
+msgid ""
+"取数口径：已记账凭证的税额行按 account.tax 税率与销项/进项方向自动分档；"
+"                                简易计税（5% / 3% 征收率）的税额进「简易计税办法计算的应纳税额」，"
+"                                不进销项税额；进项税额转出由「税种归类」标为转出，或在上表手工补录。"
+"                                本表不含附加税费与出口退（免）税明细。"
+msgstr ""
+"取数口径：已记账凭证的税额行按 account.tax 税率与销项/进项方向自动分档；"
+"                                简易计税（5% / 3% 征收率）的税额进「简易计税办法计算的应纳税额」，"
+"                                不进销项税额；进项税额转出由「税种归类」标为转出，或在上表手工补录。"
+"                                本表不含附加税费与出口退（免）税明细。"
+
+#. module: cn_vat_report
+#: model:ir.model.fields,field_description:cn_vat_report.field_cn_vat_line__bucket
+msgid "取数档位"
+msgstr "取数档位"
+
+#. module: cn_vat_report
+#: model:ir.model.fields,field_description:cn_vat_report.field_cn_vat_report_wizard__info
+msgid "取数说明"
+msgstr "取数说明"
+
+#. module: cn_vat_report
+#: model_terms:ir.ui.view,arch_db:cn_vat_report.view_cn_vat_report_wizard_form
+msgid "取消"
+msgstr "取消"
+
+#. module: cn_vat_report
+#: model:ir.model.fields,help:cn_vat_report.field_cn_vat_tax_map__line_code
+msgid "可选，直接指定附表行代码，如 A1_13"
+msgstr "可选，直接指定附表行代码，如 A1_13"
+
+#. module: cn_vat_report
+#: model:ir.model.fields.selection,name:cn_vat_report.selection__cn_vat_line__line_type__total
+msgid "合计项"
+msgstr "合计项"
+
+#. module: cn_vat_report
+#: model:ir.model.constraint,message:cn_vat_report.constraint_cn_vat_tax_map_tax_uniq
+msgid "同一税种只能归类一次"
+msgstr "同一税种只能归类一次"
+
+#. module: cn_vat_report
+#: model:ir.model.fields,field_description:cn_vat_report.field_cn_vat_line__active
+#: model:ir.model.fields,field_description:cn_vat_report.field_cn_vat_tax_map__active
+msgid "启用"
+msgstr "启用"
+
+#. module: cn_vat_report
+#: model_terms:ir.ui.view,arch_db:cn_vat_report.report_cn_vat
+msgid "四、校验"
+msgstr "四、校验"
+
+#. module: cn_vat_report
+#: model:ir.model.fields,help:cn_vat_report.field_cn_vat_tax_map__bucket
+msgid "填 13 / 9 / 6 / 5 / 3 / 1 / 免税，留空按税额自动分档"
+msgstr "填 13 / 9 / 6 / 5 / 3 / 1 / 免税，留空按税额自动分档"
+
+#. module: cn_vat_report
+#: model_terms:ir.ui.view,arch_db:cn_vat_report.report_cn_vat
+msgid "增值税及附加税费申报表"
+msgstr "增值税及附加税费申报表"
+
+#. module: cn_vat_report
+#: model:ir.ui.menu,name:cn_vat_report.menu_cn_vat_root
+msgid "增值税申报"
+msgstr "增值税申报"
+
+#. module: cn_vat_report
+#: model:ir.actions.act_window,name:cn_vat_report.action_cn_vat_line
+#: model:ir.model,name:cn_vat_report.model_cn_vat_line
+#: model_terms:ir.ui.view,arch_db:cn_vat_report.view_cn_vat_line_list
+msgid "增值税申报行定义"
+msgstr "增值税申报行定义"
+
+#. module: cn_vat_report
+#: model:ir.actions.act_window,name:cn_vat_report.action_cn_vat_report_wizard
+#: model:ir.actions.report,name:cn_vat_report.action_report_cn_vat
+#: model:ir.model,name:cn_vat_report.model_cn_vat_report_wizard
+#: model:ir.ui.menu,name:cn_vat_report.menu_cn_vat_report
+#: model_terms:ir.ui.view,arch_db:cn_vat_report.view_cn_vat_report_wizard_form
+msgid "增值税申报表"
+msgstr "增值税申报表"
+
+#. module: cn_vat_report
+#: model:ir.actions.act_window,name:cn_vat_report.action_cn_vat_tax_map
+#: model:ir.model,name:cn_vat_report.model_cn_vat_tax_map
+#: model_terms:ir.ui.view,arch_db:cn_vat_report.view_cn_vat_tax_map_list
+msgid "增值税税种归类"
+msgstr "增值税税种归类"
+
+#. module: cn_vat_report
+#: model:ir.model.fields.selection,name:cn_vat_report.selection__cn_vat_report_wizard__taxpayer__small
+msgid "小规模纳税人"
+msgstr "小规模纳税人"
+
+#. module: cn_vat_report
+#: model_terms:ir.ui.view,arch_db:cn_vat_report.report_cn_vat
+msgid "差异"
+msgstr "差异"
+
+#. module: cn_vat_report
+#: model:ir.model.fields,field_description:cn_vat_report.field_cn_vat_report_wizard__date_to
+msgid "所属期止"
+msgstr "所属期止"
+
+#. module: cn_vat_report
+#: model:ir.model.fields,field_description:cn_vat_report.field_cn_vat_report_wizard__date_from
+msgid "所属期起"
+msgstr "所属期起"
+
+#. module: cn_vat_report
+#. odoo-python
+#: code:addons/cn_vat_report/wizard/cn_vat_report_wizard.py:0
+msgid "所属期起不能晚于所属期止。"
+msgstr "所属期起不能晚于所属期止。"
+
+#. module: cn_vat_report
+#: model:ir.model.fields,field_description:cn_vat_report.field_cn_vat_line__section
+msgid "所属表"
+msgstr "所属表"
+
+#. module: cn_vat_report
+#: model:ir.model.fields.selection,name:cn_vat_report.selection__cn_vat_line__line_type__data
+msgid "明细项"
+msgstr "明细项"
+
+#. module: cn_vat_report
+#: model:ir.model.fields,field_description:cn_vat_report.field_cn_vat_report_wizard__open_unpaid
+msgid "期初未缴税额（多缴为负）"
+msgstr "期初未缴税额（多缴为负）"
+
+#. module: cn_vat_report
+#: model:ir.model.fields,field_description:cn_vat_report.field_cn_vat_report_wizard__paid
+msgid "本期已缴税额"
+msgstr "本期已缴税额"
+
+#. module: cn_vat_report
+#: model_terms:ir.ui.view,arch_db:cn_vat_report.report_cn_vat
+msgid "本期金额"
+msgstr "本期金额"
+
+#. module: cn_vat_report
+#: model:ir.model.fields,field_description:cn_vat_report.field_cn_vat_line__column_no
+#: model_terms:ir.ui.view,arch_db:cn_vat_report.report_cn_vat
+msgid "栏次"
+msgstr "栏次"
+
+#. module: cn_vat_report
+#: model_terms:ir.ui.view,arch_db:cn_vat_report.report_cn_vat
+msgid "校验项"
+msgstr "校验项"
+
+#. module: cn_vat_report
+#: model_terms:ir.ui.view,arch_db:cn_vat_report.report_cn_vat
+msgid "注：合计行销售额含简易计税与免税销售额，税额列含简易计税应纳税额。"
+msgstr "注：合计行销售额含简易计税与免税销售额，税额列含简易计税应纳税额。"
+
+#. module: cn_vat_report
+#: model_terms:ir.ui.view,arch_db:cn_vat_report.view_cn_vat_report_wizard_form
+msgid "生成申报表"
+msgstr "生成申报表"
+
+#. module: cn_vat_report
+#: model:ir.model.fields,field_description:cn_vat_report.field_cn_vat_tax_map__scope
+msgid "用途"
+msgstr "用途"
+
+#. module: cn_vat_report
+#: model_terms:ir.ui.view,arch_db:cn_vat_report.view_cn_vat_line_form
+msgid "申报行"
+msgstr "申报行"
+
+#. module: cn_vat_report
+#: model:ir.model.fields,field_description:cn_vat_report.field_cn_vat_tax_map__line_code
+msgid "申报行代码"
+msgstr "申报行代码"
+
+#. module: cn_vat_report
+#: model:ir.ui.menu,name:cn_vat_report.menu_cn_vat_line
+msgid "申报行定义"
+msgstr "申报行定义"
+
+#. module: cn_vat_report
+#: model:ir.model.fields,help:cn_vat_report.field_cn_vat_line__formula
+msgid "留空则取内置计算值；可引用其它行代码，如 INPUT_TAX+PRIOR_CREDIT-INPUT_TRANSFER-REFUND"
+msgstr "留空则取内置计算值；可引用其它行代码，如 INPUT_TAX+PRIOR_CREDIT-INPUT_TRANSFER-REFUND"
+
+#. module: cn_vat_report
+#: model:ir.model.fields,field_description:cn_vat_report.field_cn_vat_tax_map__bucket
+msgid "税率档位"
+msgstr "税率档位"
+
+#. module: cn_vat_report
+#: model:ir.model.fields,field_description:cn_vat_report.field_cn_vat_tax_map__tax_id
+msgid "税种"
+msgstr "税种"
+
+#. module: cn_vat_report
+#: model:ir.ui.menu,name:cn_vat_report.menu_cn_vat_tax_map
+msgid "税种归类"
+msgstr "税种归类"
+
+#. module: cn_vat_report
+#: model_terms:ir.ui.view,arch_db:cn_vat_report.report_cn_vat
+msgid "税额"
+msgstr "税额"
+
+#. module: cn_vat_report
+#: model:ir.model.fields.selection,name:cn_vat_report.selection__cn_vat_tax_map__scope__simple
+msgid "简易计税"
+msgstr "简易计税"
+
+#. module: cn_vat_report
+#: model:ir.model.fields,field_description:cn_vat_report.field_cn_vat_report_wizard__taxpayer
+msgid "纳税人类型"
+msgstr "纳税人类型"
+
+#. module: cn_vat_report
+#: model:ir.model.constraint,message:cn_vat_report.constraint_cn_vat_line_code_uniq
+msgid "行代码必须唯一"
+msgstr "行代码必须唯一"
+
+#. module: cn_vat_report
+#: model:ir.model.fields,field_description:cn_vat_report.field_cn_vat_line__line_type
+msgid "行类型"
+msgstr "行类型"
+
+#. module: cn_vat_report
+#: model:ir.model.fields,field_description:cn_vat_report.field_cn_vat_line__formula
+msgid "计算公式"
+msgstr "计算公式"
+
+#. module: cn_vat_report
+#: model:ir.model.fields,field_description:cn_vat_report.field_cn_vat_line__note
+#: model:ir.model.fields,field_description:cn_vat_report.field_cn_vat_tax_map__note
+msgid "说明"
+msgstr "说明"
+
+#. module: cn_vat_report
+#. odoo-python
+#: code:addons/cn_vat_report/wizard/cn_vat_report_wizard.py:0
+msgid "请先填写所属期起止日期。"
+msgstr "请先填写所属期起止日期。"
+
+#. module: cn_vat_report
+#: model:ir.model.fields.selection,name:cn_vat_report.selection__cn_vat_tax_map__scope__purchase
+msgid "进项"
+msgstr "进项"
+
+#. module: cn_vat_report
+#: model:ir.model.fields.selection,name:cn_vat_report.selection__cn_vat_tax_map__scope__transfer
+msgid "进项税额转出"
+msgstr "进项税额转出"
+
+#. module: cn_vat_report
+#: model:ir.model.fields,field_description:cn_vat_report.field_cn_vat_report_wizard__manual_transfer
+msgid "进项税额转出（手工）"
+msgstr "进项税额转出（手工）"
+
+#. module: cn_vat_report
+#: model_terms:ir.ui.view,arch_db:cn_vat_report.report_cn_vat
+msgid "金额"
+msgstr "金额"
+
+#. module: cn_vat_report
+#: model_terms:ir.ui.view,arch_db:cn_vat_report.report_cn_vat
+msgid "销售额"
+msgstr "销售额"
+
+#. module: cn_vat_report
+#: model:ir.model.fields.selection,name:cn_vat_report.selection__cn_vat_tax_map__scope__sale
+msgid "销项"
+msgstr "销项"
+
+#. module: cn_vat_report
+#: model_terms:ir.ui.view,arch_db:cn_vat_report.report_cn_vat
+msgid "销项税额 / 应纳税额"
+msgstr "销项税额 / 应纳税额"
+
+#. module: cn_vat_report
+#: model_terms:ir.ui.view,arch_db:cn_vat_report.report_cn_vat
+msgid "附表 / 计算值"
+msgstr "附表 / 计算值"
+
+#. module: cn_vat_report
+#: model:ir.model.fields.selection,name:cn_vat_report.selection__cn_vat_line__section__a1
+msgid "附表一 销售"
+msgstr "附表一 销售"
+
+#. module: cn_vat_report
+#: model:ir.model.fields.selection,name:cn_vat_report.selection__cn_vat_line__section__a2
+msgid "附表二 进项"
+msgstr "附表二 进项"
+
+#. module: cn_vat_report
+#: model:ir.model.fields,help:cn_vat_report.field_cn_vat_line__bucket
+msgid "附表行对应的税率档位，如 13 / 9 / 6 / 免税"
+msgstr "附表行对应的税率档位，如 13 / 9 / 6 / 免税"
+
+#. module: cn_vat_report
+#: model:ir.model.fields,help:cn_vat_report.field_cn_vat_report_wizard__manual_transfer
+msgid "除税种归类为「进项税额转出」以外的转出金额"
+msgstr "除税种归类为「进项税额转出」以外的转出金额"
+
+#. module: cn_vat_report
+#: model:ir.model.fields,field_description:cn_vat_report.field_cn_vat_line__name
+#: model_terms:ir.ui.view,arch_db:cn_vat_report.report_cn_vat
+msgid "项目"
+msgstr "项目"
+
+#. module: cn_vat_report
+#: model:ir.model.fields,field_description:cn_vat_report.field_cn_vat_line__sequence
+msgid "顺序"
+msgstr "顺序"

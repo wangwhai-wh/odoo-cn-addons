@@ -64,9 +64,9 @@
 ## 三、安装
 
 ```bash
-python -m odoo -d <your-db> -i mes_pipeline --stop-after-init
+python -m odoo -d <数据库> -i mes_pipeline --stop-after-init
 # 改了视图/代码后
-python -m odoo -d <your-db> -u mes_pipeline --stop-after-init
+python -m odoo -d <数据库> -u mes_pipeline --stop-after-init
 ```
 
 模块目录：`custom_addons/mes_pipeline`（无第三方依赖，仅 `base`、`product`、`mail`）。

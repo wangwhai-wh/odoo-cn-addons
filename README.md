@@ -1,6 +1,6 @@
 # Odoo 20 中国本地化扩展集（odoo20-cn-addons）
 
-面向中国中小制造/贸易企业的一套 Odoo 20 扩展模块，覆盖**备案合规、收款对账、中国会计（含往来账簿成套查询）、增值税申报、销售成本与毛利预警、业务单据-凭证核对、采购协同、产线 MES、仓储与物流（三仓拆分 / 盘点与不良品 / 线边配送与成品发货）、AI 运营中台、网站运营（备案页脚 + SEO/AEO/GEO）、固定资产管理、文档中心与在线签署（企业版 Documents / Sign 的社区平替）**业务，全部在 Odoo 20（`20.0+e-20261121`）实库安装、造数据、跑通业务闭环后开源。
+面向中国中小制造/贸易企业的一套 Odoo 20 扩展模块，覆盖**备案合规、收款对账、中国会计（含往来账簿成套查询）、增值税申报、销售成本与毛利预警、业务单据-凭证核对、产线 MES、仓储与物流（三仓拆分 / 盘点与不良品 / 线边配送与成品发货）、AI 运营中台、网站运营（备案页脚 + SEO/AEO/GEO）、固定资产管理**业务，全部在 Odoo 20（`20.0+e-20261121`）实库安装、造数据、跑通业务闭环后开源。
 
 - 仓库：<https://github.com/wangwhai-wh/odoo20-cn-addons>
 - 镜像：<https://gitee.com/wangwhai/odoo20-cn-addons>
@@ -12,7 +12,7 @@
 
 | 模块 | 版本 | 依赖 | 一句话说明 |
 |---|---|---|---|
-| `filing_management` | 20.0.1.0.2 | base, mail | 备案台账（Website Filing Management）+ 两级审批 + 到期预警 + 备案登记表 PDF |
+| `filing_management` | 20.0.1.0.0 | base, mail | 备案台账 + 两级审批 + 到期预警 + 备案登记表 PDF |
 | `filing_management_contract` | 20.0.1.0.0 | filing_management, sale, purchase | 销售/采购订单上关联备案 |
 | `filing_management_project` | 20.0.1.0.0 | filing_management, project | 项目卡上关联备案 |
 | `account_asset` | 20.0.1.0.0 | account, mail | 企业版 `account_asset` 的社区平替：资产卡片、折旧计划、月度折旧凭证、中国凭证审核衔接 |
@@ -21,21 +21,15 @@
 | `l10n_cn_plus` | 20.0.1.0.5 | account, l10n_cn | 中国式记账凭证（三签）、中文账簿、试算平衡表、客商往来分类账、资产负债表、利润表（现行口径 + 新列报准则五类·分析填列，行定义表 + 科目/凭证行归类可维护）、期末结转 |
 | `cn_vat_report` | 20.0.1.1.0 | account | 社区版增值税申报：主表 + 附表一（销售）+ 附表二（进项）+ 附表校验，行定义表与税种归类可维护，一般纳税人 / 小规模两套口径，不依赖企业版 `account_reports` |
 | `mes_pipeline` | 20.0.1.1.0 | base, product, mail | 27 道工序扫码防错 + 扫码枪自动适配 + 工艺指南按岗位上发与阅读确认 |
-| `mes_shift_planning` | 20.0.1.0.0 | mes_pipeline, mrp, mail | 生产计划与排班：班次 → 排班 → 工序计划，排产按上岗证与负荷自动选人，扫码回写实际并算延期 |
-| `cn_warehouse` | 20.0.1.0.2 | stock, mrp, mes_pipeline | 仓库按「来料仓 / 半成品仓 / 成品仓」拆分，存放库位中文名 + 17 个活跃作业类型，MES 完工入库自动落成品仓/成品存放 |
+| `cn_warehouse` | 20.0.1.0.0 | stock, mrp, mes_pipeline | 仓库按「来料仓 / 半成品仓 / 成品仓」拆分，存放库位中文名 + 17 个活跃作业类型，MES 完工入库自动落成品仓/成品存放 |
 | `cn_warehouse_qc` | 20.0.1.0.0 | stock, cn_warehouse | 月 / 季 / 半年盘点与人工复核校验、不良品仓与退回供应商、残次品转库、报废审批与追踪报表 |
 | `cn_logistics` | 20.0.1.0.1 | stock, mrp, sale_stock, cn_warehouse, mes_pipeline | 按生产计划 BOM 展开把物料配送到岗位线边库位（缺料拦截 + 退回线边）+ 成品发货登记与销售单据关联、发货留痕 |
 | `doubao_ai_manager` | 20.0.1.1.0 | base, mail, account, sale, purchase, stock, stock_account | 销售/采购/库存三账自动对账 + 客户来信 AI 自动客服 + 调用日志/熔断/提示词模板 |
-| `website_cn_icp` | 20.0.1.0.2 | website, filing_management | 网站页脚 ICP/公安备案号，网站配置内可维护 |
+| `website_cn_icp` | 20.0.1.0.0 | website, filing_management | 网站页脚 ICP/公安备案号，网站配置内可维护 |
 | `cn_website_seo` | 20.0.1.0.0 | website | 网站 SEO / AEO / GEO：关键词库与标题覆盖率、页面 100 分体检 + 全站批次、JSON-LD `@graph`、robots AI 爬虫策略、llms.txt、爬虫抓取日志（含 404 死链） |
-| `cn_no_enterprise` | 20.0.1.0.1 | stock, mrp, account, purchase, product, sale, mes_pipeline, cn_warehouse_qc, mes_shift_planning, cn_vat_report, l10n_cn_plus, cn_account_reconcile, cn_payment_collection, cn_purchase_flow | 社区版收敛：库存/制造/会计/采购/产品/销售设置里 16 个企业版开关 + 2 个整块 + QIF 一律用 `invisible` 隐藏（不删节点），并在原位置换成自研扫码台、首件确认、不良品与盘点、工序排产、增值税与报表、单据核对、请购审批入口 |
-| `cn_wechat_login` | 20.0.1.3.0 | base, web | 微信/企业微信扫码登录 + 账号绑定：正式模式用官方 wxLogin.js 内嵌二维码并按官方口径做配置体检（https + 备案域名 + 凭据齐全才出码）；绑定收进用户资料页签、解绑后才可重绑、令牌一次性；演示模式只允许登录配置的唯一操作工账号 |
-| `sale_order_cost` | 20.0.1.0.2 | sale_management | 报价/下单环节成本与毛利测算：行成本、订单成本、毛利与毛利率三态（正常/低毛利/亏本），亏本订单普通人员不可确认、主管可放行 |
+| `cn_wechat_login` | 20.0.1.1.0 | base, web | 微信/企业微信扫码登录 + 账号绑定：绑定收进用户资料页签、已绑定/未绑定按钮同一位置、解绑后才可重绑、令牌一次性 |
+| `sale_order_cost` | 20.0.1.0.0 | sale_management | 报价/下单环节成本与毛利测算：行成本、订单成本、毛利与毛利率三态（正常/低毛利/亏本），亏本订单普通人员不可确认、主管可放行 |
 | `cn_account_reconcile` | 20.0.1.1.0 | account, stock, stock_account | 业务单据 ↔ 会计凭证成套核对：库存出入库单、收款单、折旧凭证与凭证金额核对，状态分一致/金额不符/仅草稿凭证/未出凭证，汇总与穿透跳转 |
-| `cn_cost_manufacturing` | 20.0.1.0.1 | account, stock, stock_account, mrp, mrp_account | 制造成本归集分摊：料工费归集、制费按工时占比分摊、联副产品按售价比例分摊、归集/分摊/完工结转三段成本凭证 |
-| `cn_purchase_flow` | 20.0.1.0.2 | purchase, account, l10n_cn_plus | 采购协同：请购单审批流转、审批后转采购订单、供应商冻结/信用额度内控、预付款凭证 |
-| `documents_community` | 20.0.1.3.1 | base, web | 文档中心（企业版 Documents 的社区平替）：多级文件夹树、标签分类、任意文件上传与在线预览（图片 / PDF / 文本 / 媒体走 `/documents/content/<id>`）、目录文档合计计数、多公司隔离 |
-| `sign_community` | 20.0.1.1.1 | base, web, mail | 在线签署（企业版 Sign 的社区平替）：模板上传待签文件、一次性公开签署链接、浏览器画布手写签名、签名图与签订日期回填、PDF 盖章件生成、作废即 404 与 chatter 审计留痕 |
 
 ## 快速安装
 
@@ -48,7 +42,7 @@ git clone https://github.com/wangwhai-wh/odoo20-cn-addons.git /opt/odoo-addons-s
 
 # 3. 按依赖顺序安装（示例库 <your-db>）
 python3 -m odoo -c /etc/odoo/odoo.conf -d <your-db> \
-  -i filing_management,filing_management_contract,filing_management_project,account_asset,l10n_cn_plus,filing_management_asset,cn_payment_collection,cn_vat_report,mes_pipeline,cn_warehouse,cn_warehouse_qc,cn_logistics,doubao_ai_manager,website_cn_icp,cn_website_seo,cn_wechat_login,sale_order_cost,cn_account_reconcile,cn_cost_manufacturing,cn_purchase_flow,documents_community,sign_community \
+  -i filing_management,filing_management_contract,filing_management_project,account_asset,l10n_cn_plus,filing_management_asset,cn_payment_collection,cn_vat_report,mes_pipeline,cn_warehouse,cn_warehouse_qc,cn_logistics,doubao_ai_manager,website_cn_icp,cn_website_seo,cn_wechat_login,sale_order_cost,cn_account_reconcile \
   --stop-after-init
 
 # 4. 升级某个模块
@@ -73,8 +67,6 @@ python3 -m odoo -c /etc/odoo/odoo.conf -d <your-db> -u website_cn_icp --stop-aft
 | [docs/cn_logistics-实施说明.md](docs/cn_logistics-实施说明.md) | 实施/开发 | 线边配送与成品发货：模型与状态机、缺料/超发/退回闸门、22 项回归口径、上机步骤 |
 | [docs/cn_website_seo-实施说明.md](docs/cn_website_seo-实施说明.md) | 实施/开发 | 网站 SEO/AEO/GEO：关键词与体检口径、JSON-LD / robots / llms.txt / sitemap 四项前台实测、8 条实现坑、实库验证 |
 | [docs_cn_wechat_login_使用文档.md](docs/docs_cn_wechat_login_使用文档.md) | 实施/开发 | 扫码登录与账号绑定：配置、绑定/解绑/重绑全流程、路由与状态码、演示模式、测试项、踩坑 |
-| [sign_community/docs/技术指南.md](sign_community/docs/技术指南.md) ・ [用户指南](sign_community/docs/用户指南.md) | 实施/开发 | 在线签署：模板与签署请求、公开签署链接与路由、签名图与盖章件生成、状态守卫、长链路测试 |
-| [documents_community/docs/技术指南.md](documents_community/docs/技术指南.md) ・ [用户指南](documents_community/docs/用户指南.md) | 实施/开发 | 文档中心：文件夹树与计数、标签、上传与类型嗅探、`/documents/content` 预览路由、权限与多公司 |
 | 各模块 `README.md` | 开发 | 该模块的功能细节、字段、分录规则、实现说明 |
 
 三份主文档同时提供 A4 排版的 PDF（可直接打印或分发给客户）：
@@ -101,10 +93,6 @@ odoo20-cn-addons/
 ├── website_cn_icp/               # 网站备案页脚
 ├── sale_order_cost/              # 销售订单成本与毛利预警
 ├── cn_account_reconcile/         # 业务单据-凭证核对
-├── cn_cost_manufacturing/         # 制造成本归集分摊
-├── cn_purchase_flow/             # 采购协同：请购/审批/转单/预付/供应商内控
-├── documents_community/          # 文档中心（企业版 Documents 平替）
-├── sign_community/               # 在线签署（企业版 Sign 平替）
 └── docs/                         # 技术文档 / 使用指南 / 用户指南
 ```
 
@@ -129,12 +117,6 @@ odoo20-cn-addons/
 `sale_order_cost` 20.0.1.0.0 实库验证（2026-12-26）：行成本 = 数量 × 标准成本，订单成本含附加费用，毛利/毛利率按三态（正常/低毛利/亏本）判定；4 个单元测试 0 failed / 0 error（含无权限组亏本拦截、有权限组放行、阈值重算、除零保护）。
 
 `cn_account_reconcile` 20.0.1.1.0 实库验证（2026-12-26）：156 行核对（一致 113 / 仅草稿 12 / 未出凭证 31 / 不符 0），单据合计 1,170,946.22、凭证合计 1,049,884.72、差异 121,061.50；未出凭证行源于上游库存计价凭证链路主数据（计价方法与存货/成本/差异科目映射）尚未配齐，属上游现状，非本模块缺陷。`l10n_cn_plus` 往来账簿补验：试算平衡期初 4,121,766.77、本期 6,510,422.28、期末 10,499,289.05，差额全 0、平衡；客商往来 2 户 44 笔合计 506,825.06。
-
-`cn_cost_manufacturing` 20.0.1.0.0 实库验证（2026-12-27，`<your-db>` 库）：成本归集单归集料工费，材料 1000、人工 300、制费 200（合计 1500）；主产品售价 1200、副产品售价 300，按售价比例 80%/20% 分摊 1200/300；自动生成归集、制费分摊、完工结转三段凭证，5001/5101 期末勾稽清零；中文语言包 96 条译文成对校验通过。材料归集取自已完成领料移动估价，人工 / 折旧联动与真实工单领料报工取数待后续接入。
-
-`cn_purchase_flow` 20.0.1.0.0 实库验证（2026-12-27，`<your-db>` 库）：请购单 PR/2026/0005 两行 2×120 + 5×22 = 350，审批通过后转采购订单 P00002，预付 300，凭证借 1123 预付账款 / 贷 1002.01 银行存款，借贷平衡；供应商内控三路径实测——冻结供应商拦截、超额 warn 留消息预警放行、超额 block 阻止下单。询价比价、补货规则、采购协议单据、入库暂估与到票冲抵留待后续。
-
-`documents_community` / `sign_community` 由独立仓库 `odoo-documents-community`、`odoo-sign-community` 于 2026-12-30 并入本仓库，代码内容与合并前一致（仅 `website` 字段改为本仓库地址）；两者在独立仓库时期已在 Odoo 20 实库验证，口径见各模块 CHANGELOG（作废件下载 404、PDF 盖章件 2 页且签订日期两处回填、父目录文档合计计数、无扩展名扫描件类型嗅探）。并入后做全量静态校验（16 个 Python 文件编译通过、11 个 XML 解析通过、`zh_CN` 语言包与 `.pot` 在位），并在同一实库 `-i sign_community,documents_community` 安装：0 ERROR / 0 CRITICAL，120 个模块装载完成、服务正常，顶级菜单「文档」「签名」对管理员可见（文档 6 个菜单 / 4 个 action / 11 个视图，签名 3 个菜单 / 2 个 action / 10 个视图），菜单名与字段标签中文译文生效（`sign.request.state` → 状态）。
 
 ## 许可
 

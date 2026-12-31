@@ -25,8 +25,8 @@ addons_path = <原有路径>,<enterprise-src-path>
 2. 先装主模块，再按需装桥接模块（依赖会自动带出）：
 
 ```
-python odoo-bin -c odoo.conf -d <your-db> -i filing_management --stop-after-init
-python odoo-bin -c odoo.conf -d <your-db> -i filing_management_contract,filing_management_project,filing_management_asset --stop-after-init
+python odoo-bin -c odoo.conf -d <测试库> -i filing_management --stop-after-init
+python odoo-bin -c odoo.conf -d <测试库> -i filing_management_contract,filing_management_project,filing_management_asset --stop-after-init
 ```
 
 注意两点：
@@ -37,7 +37,7 @@ python odoo-bin -c odoo.conf -d <your-db> -i filing_management_contract,filing_m
 3. 后续改代码用升级：
 
 ```
-python odoo-bin -c odoo.conf -d <your-db> -u filing_management --stop-after-init
+python odoo-bin -c odoo.conf -d <数据库名> -u filing_management --stop-after-init
 ```
 
 4. 重启服务，左侧出现「备案管理」菜单（只有备案专员/主管可见）。

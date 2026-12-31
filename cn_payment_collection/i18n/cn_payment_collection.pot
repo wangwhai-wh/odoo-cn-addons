@@ -1,0 +1,1227 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* cn_payment_collection
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261217\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-27 03:24+0000\n"
+"PO-Revision-Date: 2026-12-27 03:24+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: cn_payment_collection
+#: model:ir.module.module,description:base.module_cn_payment_collection
+msgid ""
+"\n"
+"支付宝 / 微信收款模块\n"
+"====================\n"
+"\n"
+"两种收款方式，同一套收款单与记账逻辑：\n"
+"\n"
+"1) 静态收款码（默认）：上传门店收款码 → 扫码台展示 → 收银员确认；\n"
+"2) 在线支付：支付宝当面付（alipay.trade.precreate）、微信支付 Native 下单，\n"
+"   平台异步通知验签（支付宝 RSA2 / 微信 APIv3 SHA256-RSA2048 + AES-256-GCM 解密）\n"
+"   后按 out_trade_no 找到草稿收款单，核对金额并自动确认、自动记账，幂等可重入。\n"
+"\n"
+"* 收款渠道：支付宝、微信支付、现金、银行转账；渠道可上传收款码、绑定日记账与科目、费率、在线支付密钥；\n"
+"* 支付参数配置：管理员下载 JSON 模板填密钥/回调地址后上传导入，自动写入对应渠道并检查参数是否齐全；\n"
+"* 扫码收款台：静态码展示 +「确认收款」；在线模式输入金额即自动下单出码（零点击），\n"
+"  改金额自动作废旧草稿单重下，另有「刷新支付状态」；\n"
+"* 收款单：客户、渠道、金额、交易流水号、关联发票；确认后自动生成记账分录\n"
+"  （借 收款科目 / 借 手续费 / 贷 应收账款或预收账款），关联发票时核销应收行，发票自动变\"已付款\"；\n"
+"* 收款退款：红字反向分录，留痕原收款单；\n"
+"* 对账单：导入支付宝（GBK CSV）/ 微信支付（UTF-8 CSV）账单，按交易号、金额+日期自动匹配；\n"
+"* 收款统计：按渠道、日期、经办人汇总。\n"
+"\n"
+"回调地址（需外网可访问，配置在渠道的「回调地址前缀」）：\n"
+"* /payment/cn/alipay/notify/<渠道ID>\n"
+"* /payment/cn/wechat/notify/<渠道ID>\n"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model_terms:ir.ui.view,arch_db:cn_payment_collection.view_cn_pay_channel_form
+msgid "-----BEGIN PRIVATE KEY-----"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model_terms:ir.ui.view,arch_db:cn_payment_collection.view_cn_pay_channel_form
+msgid "-----BEGIN PUBLIC KEY-----"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_pay_channel__api_v3_key
+msgid "APIv3 密钥"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_payment_receipt__message_needaction
+msgid "Action Needed"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_payment_receipt__message_attachment_count
+msgid "Attachment Count"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_pay_channel__create_uid
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_payment_config_import__create_uid
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_payment_import_wizard__create_uid
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_payment_receipt__create_uid
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_payment_scan_wizard__create_uid
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_payment_statement__create_uid
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_payment_statement_line__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_pay_channel__create_date
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_payment_config_import__create_date
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_payment_import_wizard__create_date
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_payment_receipt__create_date
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_payment_scan_wizard__create_date
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_payment_statement__create_date
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_payment_statement_line__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_pay_channel__currency_id
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_payment_scan_wizard__currency_id
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_payment_statement__currency_id
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_payment_statement_line__currency_id
+msgid "Currency"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_pay_channel__display_name
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_payment_config_import__display_name
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_payment_import_wizard__display_name
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_payment_receipt__display_name
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_payment_scan_wizard__display_name
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_payment_statement__display_name
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_payment_statement_line__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_payment_receipt__message_follower_ids
+msgid "Followers"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_payment_receipt__message_partner_ids
+msgid "Followers (Partners)"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields.selection,name:cn_payment_collection.selection__cn_payment_import_wizard__encoding__gbk
+msgid "GBK（支付宝账单默认）"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_payment_receipt__has_message
+msgid "Has Message"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_pay_channel__id
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_payment_config_import__id
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_payment_import_wizard__id
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_payment_receipt__id
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_payment_scan_wizard__id
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_payment_statement__id
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_payment_statement_line__id
+msgid "ID"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields,help:cn_payment_collection.field_cn_payment_receipt__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields,help:cn_payment_collection.field_cn_payment_receipt__message_has_error
+#: model:ir.model.fields,help:cn_payment_collection.field_cn_payment_receipt__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_payment_receipt__message_is_follower
+msgid "Is Follower"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_pay_channel__write_uid
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_payment_config_import__write_uid
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_payment_import_wizard__write_uid
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_payment_receipt__write_uid
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_payment_scan_wizard__write_uid
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_payment_statement__write_uid
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_payment_statement_line__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_pay_channel__write_date
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_payment_config_import__write_date
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_payment_import_wizard__write_date
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_payment_receipt__write_date
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_payment_scan_wizard__write_date
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_payment_statement__write_date
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_payment_statement_line__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_payment_receipt__message_has_error
+msgid "Message Delivery error"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_payment_receipt__message_ids
+msgid "Messages"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:res.groups.privilege,placeholder:cn_payment_collection.res_groups_privilege_cn_payment
+msgid "No"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_payment_receipt__message_needaction_counter
+msgid "Number of Actions"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_payment_receipt__message_has_error_counter
+msgid "Number of errors"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields,help:cn_payment_collection.field_cn_payment_receipt__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields,help:cn_payment_collection.field_cn_payment_receipt__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_payment_receipt__rating_ids
+msgid "Ratings"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_payment_receipt__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields.selection,name:cn_payment_collection.selection__cn_payment_import_wizard__encoding__utf-8
+msgid "UTF-8 无 BOM"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields.selection,name:cn_payment_collection.selection__cn_payment_import_wizard__encoding__utf-8-sig
+msgid "UTF-8（微信账单默认）"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model_terms:ir.ui.view,arch_db:cn_payment_collection.view_cn_pay_channel_form
+msgid "http://<your-host>:8069"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields,help:cn_payment_collection.field_cn_pay_channel__qr_image
+#: model:ir.model.fields,help:cn_payment_collection.field_cn_payment_scan_wizard__qr_image
+msgid "上传个人或商户的静态收款码图片，扫码收款台会直接展示给客户扫；由「收款码内容」自动生成的图片会存在这里"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model_terms:ir.ui.view,arch_db:cn_payment_collection.view_cn_payment_config_import_form
+msgid ""
+"下载模板 → 用管理员账号填好支付宝/微信的 AppID、私钥、平台公钥、商户号、APIv3 密钥、证书序列号、回调地址 →\n"
+"                        保存为 UTF-8 JSON → 在这里上传导入。导入只会更新配置文件里出现的字段。"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model_terms:ir.ui.view,arch_db:cn_payment_collection.view_cn_payment_config_import_form
+msgid "下载配置模板"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_payment_statement_line__trade_no
+msgid "交易号"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_payment_statement_line__pay_time
+msgid "交易时间"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_payment_receipt__trade_no
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_payment_scan_wizard__trade_no
+msgid "交易流水号"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields,help:cn_payment_collection.field_cn_payment_scan_wizard__trade_no
+msgid "从支付成功的页面抄下来，用于以后对账；可留空"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_payment_statement_line__counterparty
+msgid "付款方"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_pay_channel__company_id
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_payment_receipt__company_id
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_payment_statement__company_id
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_payment_statement_line__company_id
+msgid "公司"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_payment_receipt__order_ref
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_payment_scan_wizard__order_ref
+msgid "关联单号"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_payment_receipt__invoice_id
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_payment_scan_wizard__invoice_id
+#: model_terms:ir.ui.view,arch_db:cn_payment_collection.view_cn_payment_receipt_form
+msgid "关联发票"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model_terms:ir.ui.view,arch_db:cn_payment_collection.view_cn_payment_config_import_form
+#: model_terms:ir.ui.view,arch_db:cn_payment_collection.view_cn_payment_scan_wizard_form
+msgid "关闭"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields.selection,name:cn_payment_collection.selection__cn_pay_channel__code__other
+msgid "其他"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model_terms:ir.ui.view,arch_db:cn_payment_collection.view_cn_payment_receipt_form
+msgid "凭证"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model_terms:ir.ui.view,arch_db:cn_payment_collection.view_cn_payment_scan_wizard_form
+msgid "刷新支付状态"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_payment_statement_line__matched_receipt_id
+msgid "匹配收款单"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_payment_statement_line__state
+msgid "匹配状态"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_payment_statement_line__raw_line
+msgid "原始行"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_payment_receipt__refund_of_id
+msgid "原收款单"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_payment_receipt__invoice_payment_state
+msgid "发票付款状态"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model_terms:ir.ui.view,arch_db:cn_payment_collection.view_cn_payment_import_wizard_form
+#: model_terms:ir.ui.view,arch_db:cn_payment_collection.view_cn_payment_receipt_form
+msgid "取消"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model_terms:ir.ui.view,arch_db:cn_payment_collection.view_cn_payment_receipt_list
+#: model_terms:ir.ui.view,arch_db:cn_payment_collection.view_cn_payment_statement_form
+#: model_terms:ir.ui.view,arch_db:cn_payment_collection.view_cn_payment_statement_list
+msgid "合计"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_pay_channel__active
+msgid "启用"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_payment_statement_line__description
+msgid "商品/备注"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_pay_channel__merchant_no
+msgid "商户号"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_pay_channel__cert_serial_no
+msgid "商户证书序列号"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_payment_scan_wizard__notify_url
+msgid "回调地址"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_pay_channel__notify_base_url
+msgid "回调地址前缀"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields,help:cn_payment_collection.field_cn_pay_channel__online_ready
+#: model:ir.model.fields,help:cn_payment_collection.field_cn_payment_scan_wizard__online_ready
+msgid "在线下单所需的 AppID、私钥、平台公钥、回调地址（微信另需商户号/证书序列号/APIv3 密钥）是否齐全"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_payment_receipt__is_online
+#: model_terms:ir.ui.view,arch_db:cn_payment_collection.view_cn_payment_receipt_search
+msgid "在线支付"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_pay_channel__online_ready
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_payment_scan_wizard__online_ready
+msgid "在线支付已配置"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_payment_scan_wizard__online_state
+msgid "在线支付状态"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model_terms:ir.ui.view,arch_db:cn_payment_collection.view_cn_pay_channel_form
+msgid "在线支付配置（收款方式为接口时填写）"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model_terms:ir.ui.view,arch_db:cn_payment_collection.view_cn_pay_channel_form
+msgid ""
+"填了「收款码内容/链接」保存后会自动生成二维码；也可以直接上传门店现成的收款码图片。\n"
+"                            扫码收款台会把这张图放大显示，客户扫完由收银员点「确认收款」。"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_payment_receipt__note
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_payment_scan_wizard__remark
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_payment_statement__note
+#: model_terms:ir.ui.view,arch_db:cn_payment_collection.view_cn_pay_channel_form
+#: model_terms:ir.ui.view,arch_db:cn_payment_collection.view_cn_payment_receipt_form
+msgid "备注"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model_terms:ir.ui.view,arch_db:cn_payment_collection.view_cn_payment_scan_wizard_form
+msgid "备注（可留空）"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields,help:cn_payment_collection.field_cn_pay_channel__notify_base_url
+msgid "如 http://<your-host>:8069 ，用于拼接支付平台的异步通知地址；必须能被外网访问"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields,help:cn_payment_collection.field_cn_pay_channel__fee_account_id
+msgid "如「财务费用—手续费」；费率为 0 可不填"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields,help:cn_payment_collection.field_cn_pay_channel__fee_rate
+#: model:ir.model.fields,help:cn_payment_collection.field_cn_payment_receipt__fee_rate
+msgid "如支付宝 0.6 表示 0.6%"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_payment_receipt__net_amount
+#: model_terms:ir.ui.view,arch_db:cn_payment_collection.view_cn_payment_receipt_list
+msgid "实际到账"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_payment_receipt__partner_id
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_payment_scan_wizard__partner_id
+msgid "客户"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields,help:cn_payment_collection.field_cn_payment_receipt__amount
+msgid "客户实际支付金额（含平台手续费前的金额）"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.actions.act_window,name:cn_payment_collection.action_cn_payment_statement
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_payment_statement_line__statement_id
+#: model:ir.ui.menu,name:cn_payment_collection.menu_cn_payment_statement
+#: model_terms:ir.ui.view,arch_db:cn_payment_collection.view_cn_payment_statement_form
+#: model_terms:ir.ui.view,arch_db:cn_payment_collection.view_cn_payment_statement_list
+msgid "对账单"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_payment_statement__name
+msgid "对账单号"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model,name:cn_payment_collection.model_cn_payment_statement_line
+msgid "对账单明细"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.actions.act_window,name:cn_payment_collection.action_cn_payment_import
+#: model:ir.ui.menu,name:cn_payment_collection.menu_cn_payment_import
+#: model_terms:ir.ui.view,arch_db:cn_payment_collection.view_cn_payment_import_wizard_form
+msgid "导入对账单"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model,name:cn_payment_collection.model_cn_payment_import_wizard
+msgid "导入支付宝/微信对账单"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_payment_config_import__result
+msgid "导入结果"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_payment_import_wizard__imported_count
+msgid "导入行数"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model_terms:ir.ui.view,arch_db:cn_payment_collection.view_cn_payment_config_import_form
+msgid "导入配置"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model_terms:ir.ui.view,arch_db:cn_payment_collection.view_cn_payment_receipt_form
+msgid "将按原收款单生成一张退款单并生成红字分录，确定吗？"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields.selection,name:cn_payment_collection.selection__cn_payment_statement_line__state__matched
+#: model_terms:ir.ui.view,arch_db:cn_payment_collection.view_cn_payment_statement_list
+msgid "已匹配"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_payment_statement__matched_amount
+msgid "已匹配金额"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields.selection,name:cn_payment_collection.selection__cn_payment_receipt__state__cancelled
+msgid "已取消"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_payment_receipt__reconciled
+#: model:ir.model.fields.selection,name:cn_payment_collection.selection__cn_payment_statement__state__matched
+msgid "已对账"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields.selection,name:cn_payment_collection.selection__cn_payment_statement__state__imported
+msgid "已导入"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model_terms:ir.ui.view,arch_db:cn_payment_collection.view_cn_pay_channel_form
+msgid "已归档"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields.selection,name:cn_payment_collection.selection__cn_payment_statement_line__state__ignored
+msgid "已忽略"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields.selection,name:cn_payment_collection.selection__cn_payment_scan_wizard__online_state__paid
+msgid "已支付"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_payment_scan_wizard__receipt_id
+msgid "已生成的收款单"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields.selection,name:cn_payment_collection.selection__cn_payment_receipt__state__confirmed
+#: model_terms:ir.ui.view,arch_db:cn_payment_collection.view_cn_payment_receipt_search
+msgid "已确认"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_payment_receipt__refunded
+msgid "已退款"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_payment_receipt__currency_id
+msgid "币种"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_payment_receipt__gateway_txn_id
+msgid "平台交易号"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_pay_channel__platform_public_key
+msgid "平台公钥/证书公钥(PEM)"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_payment_statement_line__fee
+msgid "平台手续费"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_pay_channel__receivable_account_id
+msgid "应收科目"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model_terms:ir.ui.view,arch_db:cn_payment_collection.view_cn_payment_scan_wizard_form
+msgid "应收："
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_pay_channel__app_id
+msgid "应用 AppID"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_pay_channel__private_key
+msgid "应用私钥(PEM)"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model_terms:ir.ui.view,arch_db:cn_payment_collection.view_cn_payment_import_wizard_form
+msgid "开始导入"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields.selection,name:cn_payment_collection.selection__cn_payment_receipt__state__draft
+#: model_terms:ir.ui.view,arch_db:cn_payment_collection.view_cn_payment_receipt_search
+msgid "待确认"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields.selection,name:cn_payment_collection.selection__cn_pay_channel__code__wechat
+msgid "微信支付"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields,help:cn_payment_collection.field_cn_pay_channel__api_v3_key
+msgid "微信支付 APIv3 密钥（32 位），用于解密回调报文"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields.selection,name:cn_payment_collection.selection__cn_pay_channel__pay_mode__wechat_api
+msgid "微信支付 Native（在线下单+回调）"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields,help:cn_payment_collection.field_cn_pay_channel__cert_serial_no
+msgid "微信支付商户 API 证书序列号"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model_terms:ir.ui.view,arch_db:cn_payment_collection.view_cn_payment_statement_form
+msgid "忽略"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_payment_receipt__fee_amount
+#: model_terms:ir.ui.view,arch_db:cn_payment_collection.view_cn_payment_receipt_list
+#: model_terms:ir.ui.view,arch_db:cn_payment_collection.view_cn_payment_statement_form
+msgid "手续费"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_payment_scan_wizard__fee_hint
+msgid "手续费提示"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_pay_channel__fee_account_id
+msgid "手续费科目"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.actions.act_window,name:cn_payment_collection.action_cn_payment_scan
+#: model:ir.ui.menu,name:cn_payment_collection.menu_cn_payment_scan
+msgid "扫码收款"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.module.module,summary:base.module_cn_payment_collection
+msgid "扫码收款、在线支付回调、收款单自动记账、支付宝/微信账单自动对账"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model,name:cn_payment_collection.model_cn_payment_scan_wizard
+#: model_terms:ir.ui.view,arch_db:cn_payment_collection.view_cn_payment_scan_wizard_form
+msgid "扫码收款台"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model_terms:ir.ui.view,arch_db:cn_payment_collection.view_cn_payment_receipt_search
+msgid "按日期"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model_terms:ir.ui.view,arch_db:cn_payment_collection.view_cn_payment_receipt_search
+#: model_terms:ir.ui.view,arch_db:cn_payment_collection.view_cn_payment_statement_search
+msgid "按渠道"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model_terms:ir.ui.view,arch_db:cn_payment_collection.view_cn_payment_receipt_search
+msgid "按经办人"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_pay_channel__sequence
+msgid "排序"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model_terms:ir.ui.view,arch_db:cn_payment_collection.view_cn_payment_statement_search
+msgid "搜索对账单"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model_terms:ir.ui.view,arch_db:cn_payment_collection.view_cn_payment_receipt_search
+msgid "搜索收款单"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_payment_scan_wizard__gateway_qr
+msgid "支付二维码"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_payment_scan_wizard__gateway_payload
+msgid "支付内容"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.actions.act_window,name:cn_payment_collection.action_cn_payment_config_import
+#: model:ir.ui.menu,name:cn_payment_collection.menu_cn_payment_config
+#: model_terms:ir.ui.view,arch_db:cn_payment_collection.view_cn_payment_config_import_form
+msgid "支付参数配置"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model,name:cn_payment_collection.model_cn_payment_config_import
+msgid "支付参数配置文件导入"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields.selection,name:cn_payment_collection.selection__cn_payment_scan_wizard__online_state__failed
+msgid "支付失败"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields.selection,name:cn_payment_collection.selection__cn_pay_channel__code__alipay
+msgid "支付宝"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields,help:cn_payment_collection.field_cn_payment_receipt__gateway_txn_id
+msgid "支付宝 trade_no / 微信 transaction_id"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields,help:cn_payment_collection.field_cn_pay_channel__logo
+#: model:ir.model.fields,help:cn_payment_collection.field_cn_payment_scan_wizard__logo
+msgid "支付宝/微信支付的品牌图标，列表与扫码台直接显示"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.module.module,shortdesc:base.module_cn_payment_collection
+msgid "支付宝/微信收款 (cn_payment_collection)"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields,help:cn_payment_collection.field_cn_payment_receipt__trade_no
+msgid "支付宝交易号 / 微信支付单号，用于账单自动对账"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields,help:cn_payment_collection.field_cn_pay_channel__platform_public_key
+msgid "支付宝公钥，或微信支付平台证书的公钥，用于验签回调"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields,help:cn_payment_collection.field_cn_pay_channel__merchant_no
+msgid "支付宝商户号 / 微信商户号，用于账单匹配与后续接口对接"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields,help:cn_payment_collection.field_cn_pay_channel__private_key
+msgid "支付宝应用私钥，或微信商户 API 证书私钥（PKCS#8 PEM）"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields,help:cn_payment_collection.field_cn_pay_channel__app_id
+msgid "支付宝开放平台 AppID / 微信应用 AppID"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields.selection,name:cn_payment_collection.selection__cn_pay_channel__pay_mode__alipay_api
+msgid "支付宝当面付（在线下单+回调）"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields,help:cn_payment_collection.field_cn_payment_scan_wizard__gateway_payload
+msgid "支付宝返回的收款链接 / 微信返回的 code_url"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model_terms:ir.ui.view,arch_db:cn_payment_collection.view_cn_pay_channel_form
+msgid ""
+"支付宝：填开放平台 AppID、应用私钥、支付宝公钥；回调地址为 /payment/cn/alipay/notify/渠道ID。\n"
+"                            微信：填 AppID、商户号、商户 API 私钥、证书序列号、APIv3 密钥、平台证书公钥；\n"
+"                            回调地址为 /payment/cn/wechat/notify/渠道ID。回调地址前缀必须外网可访问。"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model_terms:ir.ui.view,arch_db:cn_payment_collection.view_cn_payment_import_wizard_form
+msgid ""
+"支持支付宝、微信支付导出的账单明细 CSV：支付宝默认 GBK 编码，微信默认 UTF-8。\n"
+"                    导入后会自动按「交易号 → 金额+日期」匹配已登记的收款单。"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:res.groups.privilege,name:cn_payment_collection.res_groups_privilege_cn_payment
+msgid "收款"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:res.groups,name:cn_payment_collection.group_cn_pay_operator
+msgid "收款 / 收款员"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:res.groups,name:cn_payment_collection.group_cn_pay_manager
+msgid "收款 / 财务主管"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_pay_channel__qr_image
+#: model_terms:ir.ui.view,arch_db:cn_payment_collection.view_cn_pay_channel_form
+msgid "收款二维码"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.actions.act_window,name:cn_payment_collection.action_cn_payment_receipt
+#: model:ir.model,name:cn_payment_collection.model_cn_payment_receipt
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_pay_channel__receipt_ids
+#: model:ir.ui.menu,name:cn_payment_collection.menu_cn_payment_receipt
+#: model_terms:ir.ui.view,arch_db:cn_payment_collection.view_cn_payment_receipt_form
+#: model_terms:ir.ui.view,arch_db:cn_payment_collection.view_cn_payment_receipt_list
+msgid "收款单"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_payment_receipt__name
+#: model_terms:ir.ui.view,arch_db:cn_payment_collection.view_cn_payment_receipt_search
+msgid "收款单号"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model,name:cn_payment_collection.model_cn_payment_statement
+msgid "收款对账单"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_pay_channel__pay_mode
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_payment_scan_wizard__pay_mode
+msgid "收款方式"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_pay_channel__journal_id
+msgid "收款日记账"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_payment_receipt__pay_date
+msgid "收款时间"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model_terms:ir.ui.view,arch_db:cn_payment_collection.view_cn_payment_receipt_pivot
+msgid "收款汇总"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.actions.act_window,name:cn_payment_collection.action_cn_pay_channel
+#: model:ir.model,name:cn_payment_collection.model_cn_pay_channel
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_payment_import_wizard__channel_id
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_payment_receipt__channel_id
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_payment_scan_wizard__channel_id
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_payment_statement__channel_id
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_payment_statement_line__channel_id
+#: model:ir.ui.menu,name:cn_payment_collection.menu_cn_payment_channel
+#: model_terms:ir.ui.view,arch_db:cn_payment_collection.view_cn_pay_channel_form
+#: model_terms:ir.ui.view,arch_db:cn_payment_collection.view_cn_pay_channel_list
+msgid "收款渠道"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_pay_channel__qr_content
+msgid "收款码内容/链接"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_pay_channel__account_id
+msgid "收款科目"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_pay_channel__receipt_count
+msgid "收款笔数"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.ui.menu,name:cn_payment_collection.menu_cn_payment_root
+msgid "收款管理"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.actions.act_window,name:cn_payment_collection.action_cn_payment_stats
+#: model:ir.ui.menu,name:cn_payment_collection.menu_cn_payment_stats
+#: model_terms:ir.ui.view,arch_db:cn_payment_collection.view_cn_payment_receipt_graph
+msgid "收款统计"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_payment_receipt__amount
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_payment_scan_wizard__amount
+msgid "收款金额"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_payment_config_import__filename
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_payment_import_wizard__file_name
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_payment_statement__file_name
+msgid "文件名"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_payment_import_wizard__encoding
+msgid "文件编码"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields,help:cn_payment_collection.field_cn_pay_channel__receivable_account_id
+msgid "无发票收款时贷记的科目（预收账款/应收账款）；留空用客户往来科目"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_payment_statement__line_count
+msgid "明细行数"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model_terms:ir.ui.view,arch_db:cn_payment_collection.view_cn_payment_statement_search
+msgid "有未匹配"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields.selection,name:cn_payment_collection.selection__cn_payment_scan_wizard__online_state__idle
+msgid "未下单"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields.selection,name:cn_payment_collection.selection__cn_payment_statement_line__state__unmatched
+#: model_terms:ir.ui.view,arch_db:cn_payment_collection.view_cn_payment_statement_list
+msgid "未匹配"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_payment_statement__diff_amount
+msgid "未匹配金额"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model_terms:ir.ui.view,arch_db:cn_payment_collection.view_cn_payment_receipt_search
+msgid "未对账"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model_terms:ir.ui.view,arch_db:cn_payment_collection.view_cn_payment_receipt_form
+msgid "查看凭证"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model_terms:ir.ui.view,arch_db:cn_payment_collection.view_cn_payment_scan_wizard_form
+msgid "查看收款单"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model_terms:ir.ui.view,arch_db:cn_payment_collection.view_cn_payment_statement_form
+msgid "标记已对账"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_pay_channel__name
+msgid "渠道名称"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_pay_channel__logo
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_payment_scan_wizard__logo
+msgid "渠道图标"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_pay_channel__code
+msgid "渠道类型"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_payment_receipt__state
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_payment_statement__state
+msgid "状态"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields.selection,name:cn_payment_collection.selection__cn_pay_channel__code__cash
+msgid "现金"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model_terms:ir.ui.view,arch_db:cn_payment_collection.view_cn_payment_statement_form
+msgid "生成收款单"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_payment_import_wizard__statement_id
+msgid "生成的对账单"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields,help:cn_payment_collection.field_cn_payment_receipt__is_online
+msgid "由支付平台异步通知自动确认的收款单"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model_terms:ir.ui.view,arch_db:cn_payment_collection.view_cn_payment_receipt_form
+#: model_terms:ir.ui.view,arch_db:cn_payment_collection.view_cn_payment_scan_wizard_form
+msgid "确认收款"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields.selection,name:cn_payment_collection.selection__cn_payment_scan_wizard__online_state__pending
+msgid "等待客户支付"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields,help:cn_payment_collection.field_cn_pay_channel__qr_content
+msgid "粘贴支付宝/微信收款链接或任意二维码内容，保存后系统自动生成二维码图片；也可以直接上传现成的收款码图片"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model_terms:ir.ui.view,arch_db:cn_payment_collection.view_cn_pay_channel_form
+msgid "粘贴支付宝/微信收款链接（如 https://qr.alipay.com/... 或 wxp://...）"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_pay_channel__total_amount
+msgid "累计收款"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_payment_receipt__user_id
+msgid "经办人"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_payment_import_wizard__message
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_payment_scan_wizard__message
+msgid "结果"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model_terms:ir.ui.view,arch_db:cn_payment_collection.view_cn_pay_channel_form
+msgid "统计"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model_terms:ir.ui.view,arch_db:cn_payment_collection.view_cn_payment_statement_form
+msgid "自动匹配"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model_terms:ir.ui.view,arch_db:cn_payment_collection.view_cn_pay_channel_form
+msgid "自动生成二维码"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_payment_receipt__move_id
+msgid "记账凭证"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model_terms:ir.ui.view,arch_db:cn_payment_collection.view_cn_payment_scan_wizard_form
+msgid "该渠道未配置在线支付参数，输入金额不会自动出码"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_pay_channel__note
+msgid "说明"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model_terms:ir.ui.view,arch_db:cn_payment_collection.view_cn_payment_scan_wizard_form
+msgid "请客户用支付宝 / 微信扫码支付"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields,help:cn_payment_collection.field_cn_payment_receipt__reconciled
+msgid "账单导入后自动匹配成功或由账单生成时置为已对账"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_payment_statement__date_to
+msgid "账单截止日"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_payment_statement__file
+msgid "账单文件"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_payment_import_wizard__file
+msgid "账单文件（CSV）"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_payment_statement__line_ids
+#: model_terms:ir.ui.view,arch_db:cn_payment_collection.view_cn_payment_statement_form
+msgid "账单明细"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_payment_statement__date_from
+msgid "账单起始日"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_payment_statement__total_amount
+msgid "账单金额"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_pay_channel__fee_rate
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_payment_receipt__fee_rate
+#: model_terms:ir.ui.view,arch_db:cn_payment_collection.view_cn_pay_channel_list
+msgid "费率(%)"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields,help:cn_payment_collection.field_cn_pay_channel__account_id
+msgid "资金实际进入的科目，如「其他货币资金—支付宝」；留空则用日记账默认科目"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model_terms:ir.ui.view,arch_db:cn_payment_collection.view_cn_payment_scan_wizard_form
+msgid "输入金额后会自动生成支付二维码，无需点按钮"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model_terms:ir.ui.view,arch_db:cn_payment_collection.view_cn_payment_receipt_form
+msgid "退款"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_payment_receipt__is_refund
+#: model_terms:ir.ui.view,arch_db:cn_payment_collection.view_cn_payment_receipt_form
+#: model_terms:ir.ui.view,arch_db:cn_payment_collection.view_cn_payment_receipt_search
+msgid "退款单"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_payment_receipt__refund_ids
+msgid "退款记录"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_payment_config_import__config_file
+msgid "配置文件（JSON）"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model_terms:ir.ui.view,arch_db:cn_payment_collection.view_cn_payment_scan_wizard_form
+msgid "重新生成支付二维码"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_payment_statement_line__amount
+msgid "金额"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields.selection,name:cn_payment_collection.selection__cn_pay_channel__code__bank
+msgid "银行转账"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields,help:cn_payment_collection.field_cn_payment_receipt__order_ref
+msgid "销售订单号 / 合同号 / 备注单号"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields,help:cn_payment_collection.field_cn_payment_scan_wizard__order_ref
+msgid "销售订单号 / 合同号，可留空"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields,field_description:cn_payment_collection.field_cn_payment_scan_wizard__qr_image
+msgid "静态收款码"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields.selection,name:cn_payment_collection.selection__cn_pay_channel__pay_mode__static
+msgid "静态收款码（人工确认）"
+msgstr ""
+
+#. module: cn_payment_collection
+#: model:ir.model.fields,help:cn_payment_collection.field_cn_pay_channel__pay_mode
+#: model:ir.model.fields,help:cn_payment_collection.field_cn_payment_scan_wizard__pay_mode
+msgid "静态码：客户扫码后由收银员确认；在线下单：系统生成订单二维码，支付回调自动确认并记账"
+msgstr ""

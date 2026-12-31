@@ -1,0 +1,1309 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* l10n_cn_plus
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261217\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-27 03:26+0000\n"
+"PO-Revision-Date: 2026-12-27 03:26+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: l10n_cn_plus
+#: model:ir.actions.report,print_report_name:l10n_cn_plus.action_report_cn_voucher
+msgid "'记账凭证-%s' % (object.cn_voucher_label or object.name)"
+msgstr "'记账凭证-%s' % (object.cn_voucher_label or object.name)"
+
+#. module: l10n_cn_plus
+#: model_terms:ir.ui.view,arch_db:l10n_cn_plus.report_cn_ledger
+msgid "<span>会计主管：__________    复核：__________    制表：__________</span>"
+msgstr "<span>会计主管：__________    复核：__________    制表：__________</span>"
+
+#. module: l10n_cn_plus
+#: model_terms:ir.ui.view,arch_db:l10n_cn_plus.report_cn_voucher_document
+msgid "<span>出纳：</span>"
+msgstr "<span>出纳：</span>"
+
+#. module: l10n_cn_plus
+#: model_terms:ir.ui.view,arch_db:l10n_cn_plus.report_cn_statement
+msgid ""
+"<span>单位负责人：__________</span>"
+"                                    <span>会计主管：__________</span>"
+"                                    <span>制表：__________</span>"
+msgstr ""
+"<span>单位负责人：__________</span>"
+"                                    <span>会计主管：__________</span>"
+"                                    <span>制表：__________</span>"
+
+#. module: l10n_cn_plus
+#: model_terms:ir.ui.view,arch_db:l10n_cn_plus.report_cn_statement
+msgid "<span>单位：元</span>"
+msgstr "<span>单位：元</span>"
+
+#. module: l10n_cn_plus
+#: model:ir.model,name:l10n_cn_plus.model_account_account
+msgid "Account"
+msgstr "账户"
+
+#. module: l10n_cn_plus
+#: model_terms:ir.ui.view,arch_db:l10n_cn_plus.view_cn_pl_line_form
+msgid "CAT(op)+CAT(inv)"
+msgstr ""
+
+#. module: l10n_cn_plus
+#: model:ir.model,name:l10n_cn_plus.model_res_company
+msgid "Company"
+msgstr "公司"
+
+#. module: l10n_cn_plus
+#: model:ir.model.fields,field_description:l10n_cn_plus.field_cn_chart_load__create_uid
+#: model:ir.model.fields,field_description:l10n_cn_plus.field_cn_period_close__create_uid
+#: model:ir.model.fields,field_description:l10n_cn_plus.field_cn_period_close_line__create_uid
+#: model:ir.model.fields,field_description:l10n_cn_plus.field_cn_pl_line__create_uid
+#: model:ir.model.fields,field_description:l10n_cn_plus.field_cn_report_wizard__create_uid
+msgid "Created by"
+msgstr "创建人"
+
+#. module: l10n_cn_plus
+#: model:ir.model.fields,field_description:l10n_cn_plus.field_cn_chart_load__create_date
+#: model:ir.model.fields,field_description:l10n_cn_plus.field_cn_period_close__create_date
+#: model:ir.model.fields,field_description:l10n_cn_plus.field_cn_period_close_line__create_date
+#: model:ir.model.fields,field_description:l10n_cn_plus.field_cn_pl_line__create_date
+#: model:ir.model.fields,field_description:l10n_cn_plus.field_cn_report_wizard__create_date
+msgid "Created on"
+msgstr "创建时间"
+
+#. module: l10n_cn_plus
+#: model:ir.model.fields,field_description:l10n_cn_plus.field_cn_period_close_line__currency_id
+msgid "Currency"
+msgstr "币种"
+
+#. module: l10n_cn_plus
+#: model:ir.model.fields,field_description:l10n_cn_plus.field_account_account__display_name
+#: model:ir.model.fields,field_description:l10n_cn_plus.field_account_move__display_name
+#: model:ir.model.fields,field_description:l10n_cn_plus.field_account_move_line__display_name
+#: model:ir.model.fields,field_description:l10n_cn_plus.field_cn_chart_load__display_name
+#: model:ir.model.fields,field_description:l10n_cn_plus.field_cn_period_close__display_name
+#: model:ir.model.fields,field_description:l10n_cn_plus.field_cn_period_close_line__display_name
+#: model:ir.model.fields,field_description:l10n_cn_plus.field_cn_pl_line__display_name
+#: model:ir.model.fields,field_description:l10n_cn_plus.field_cn_report_wizard__display_name
+#: model:ir.model.fields,field_description:l10n_cn_plus.field_ir_ui_menu__display_name
+#: model:ir.model.fields,field_description:l10n_cn_plus.field_res_company__display_name
+msgid "Display Name"
+msgstr "显示名称"
+
+#. module: l10n_cn_plus
+#: model:ir.model.fields,field_description:l10n_cn_plus.field_account_account__id
+#: model:ir.model.fields,field_description:l10n_cn_plus.field_account_move__id
+#: model:ir.model.fields,field_description:l10n_cn_plus.field_account_move_line__id
+#: model:ir.model.fields,field_description:l10n_cn_plus.field_cn_chart_load__id
+#: model:ir.model.fields,field_description:l10n_cn_plus.field_cn_period_close__id
+#: model:ir.model.fields,field_description:l10n_cn_plus.field_cn_period_close_line__id
+#: model:ir.model.fields,field_description:l10n_cn_plus.field_cn_pl_line__id
+#: model:ir.model.fields,field_description:l10n_cn_plus.field_cn_report_wizard__id
+#: model:ir.model.fields,field_description:l10n_cn_plus.field_ir_ui_menu__id
+#: model:ir.model.fields,field_description:l10n_cn_plus.field_res_company__id
+msgid "ID"
+msgstr "ID"
+
+#. module: l10n_cn_plus
+#: model:ir.model,name:l10n_cn_plus.model_account_move
+msgid "Journal Entry"
+msgstr "日记账分录"
+
+#. module: l10n_cn_plus
+#: model:ir.model,name:l10n_cn_plus.model_account_move_line
+msgid "Journal Item"
+msgstr "日记账项目"
+
+#. module: l10n_cn_plus
+#: model:ir.model.fields,field_description:l10n_cn_plus.field_cn_chart_load__write_uid
+#: model:ir.model.fields,field_description:l10n_cn_plus.field_cn_period_close__write_uid
+#: model:ir.model.fields,field_description:l10n_cn_plus.field_cn_period_close_line__write_uid
+#: model:ir.model.fields,field_description:l10n_cn_plus.field_cn_pl_line__write_uid
+#: model:ir.model.fields,field_description:l10n_cn_plus.field_cn_report_wizard__write_uid
+msgid "Last Updated by"
+msgstr "最后更新人"
+
+#. module: l10n_cn_plus
+#: model:ir.model.fields,field_description:l10n_cn_plus.field_cn_chart_load__write_date
+#: model:ir.model.fields,field_description:l10n_cn_plus.field_cn_period_close__write_date
+#: model:ir.model.fields,field_description:l10n_cn_plus.field_cn_period_close_line__write_date
+#: model:ir.model.fields,field_description:l10n_cn_plus.field_cn_pl_line__write_date
+#: model:ir.model.fields,field_description:l10n_cn_plus.field_cn_report_wizard__write_date
+msgid "Last Updated on"
+msgstr "最后更新时间"
+
+#. module: l10n_cn_plus
+#: model:ir.model,name:l10n_cn_plus.model_ir_ui_menu
+msgid "Menu"
+msgstr "菜单"
+
+#. module: l10n_cn_plus
+#: model:res.groups.privilege,placeholder:l10n_cn_plus.res_groups_privilege_cn
+msgid "No"
+msgstr "否"
+
+#. module: l10n_cn_plus
+#: model:ir.model.fields,field_description:l10n_cn_plus.field_cn_period_close_line__wizard_id
+msgid "Wizard"
+msgstr "向导"
+
+#. module: l10n_cn_plus
+#: model_terms:ir.ui.view,arch_db:l10n_cn_plus.report_cn_statement
+msgid "上年同期"
+msgstr "上年同期"
+
+#. module: l10n_cn_plus
+#: model_terms:ir.ui.view,arch_db:l10n_cn_plus.report_cn_statement
+msgid "上期金额"
+msgstr "上期金额"
+
+#. module: l10n_cn_plus
+#: model:ir.model.fields.selection,name:l10n_cn_plus.selection__cn_report_wizard__compare_mode__none
+msgid "不比较"
+msgstr "不比较"
+
+#. module: l10n_cn_plus
+#: model:ir.model.fields,field_description:l10n_cn_plus.field_cn_pl_line__skip_total
+msgid "不计入类别合计（其中项）"
+msgstr "不计入类别合计（其中项）"
+
+#. module: l10n_cn_plus
+#: model:ir.ui.menu,name:l10n_cn_plus.menu_cn_root
+#: model:res.groups.privilege,name:l10n_cn_plus.res_groups_privilege_cn
+msgid "中国会计"
+msgstr "中国会计"
+
+#. module: l10n_cn_plus
+#: model:res.groups,name:l10n_cn_plus.group_cn_accountant
+msgid "中国会计 / 会计"
+msgstr "中国会计 / 会计"
+
+#. module: l10n_cn_plus
+#: model_terms:ir.ui.view,arch_db:l10n_cn_plus.view_move_form_cn
+msgid "中国会计凭证"
+msgstr "中国会计凭证"
+
+#. module: l10n_cn_plus
+#: model:ir.module.module,shortdesc:base.module_l10n_cn_plus
+msgid "中国会计增强 (l10n_cn_plus)"
+msgstr "中国会计增强 (l10n_cn_plus)"
+
+#. module: l10n_cn_plus
+#: model:ir.actions.report,name:l10n_cn_plus.action_report_cn_statement_wide
+msgid "中国利润表（含同比环比）"
+msgstr "中国利润表（含同比环比）"
+
+#. module: l10n_cn_plus
+#: model:ir.actions.report,name:l10n_cn_plus.action_report_cn_statement
+msgid "中国财务报表"
+msgstr "中国财务报表"
+
+#. module: l10n_cn_plus
+#: model:ir.actions.report,name:l10n_cn_plus.action_report_cn_ledger
+msgid "中国账簿"
+msgstr "中国账簿"
+
+#. module: l10n_cn_plus
+#: model_terms:ir.ui.view,arch_db:l10n_cn_plus.view_cn_pl_line_form
+msgid "主营业务收入,其他业务收入"
+msgstr "主营业务收入,其他业务收入"
+
+#. module: l10n_cn_plus
+#: model:ir.model.fields.selection,name:l10n_cn_plus.selection__cn_report_wizard__compare_mode__yoy
+msgid "仅同比（上年同期）"
+msgstr "仅同比（上年同期）"
+
+#. module: l10n_cn_plus
+#: model_terms:ir.ui.view,arch_db:l10n_cn_plus.view_cn_chart_load_form
+msgid "仅当本公司尚无任何凭证时可用。载入后原有科目表将被中国准则科目替换。"
+msgstr "仅当本公司尚无任何凭证时可用。载入后原有科目表将被中国准则科目替换。"
+
+#. module: l10n_cn_plus
+#: model:ir.model.fields.selection,name:l10n_cn_plus.selection__account_move__cn_voucher_word__付
+msgid "付"
+msgstr "付"
+
+#. module: l10n_cn_plus
+#: model:ir.model.fields.selection,name:l10n_cn_plus.selection__cn_chart_load__template__cn_large_bis
+msgid "企业会计准则（197 个科目，推荐）"
+msgstr "企业会计准则（197 个科目，推荐）"
+
+#. module: l10n_cn_plus
+#: model:ir.model.fields,field_description:l10n_cn_plus.field_cn_chart_load__template
+msgid "会计准则"
+msgstr "会计准则"
+
+#. module: l10n_cn_plus
+#: model_terms:ir.ui.view,arch_db:l10n_cn_plus.report_cn_voucher_document
+msgid "会计科目"
+msgstr "会计科目"
+
+#. module: l10n_cn_plus
+#: model_terms:ir.ui.view,arch_db:l10n_cn_plus.report_cn_ledger
+msgid "余额"
+msgstr "余额"
+
+#. module: l10n_cn_plus
+#: model_terms:ir.ui.view,arch_db:l10n_cn_plus.report_cn_ledger
+msgid "借"
+msgstr "借"
+
+#. module: l10n_cn_plus
+#: model:ir.model.fields,field_description:l10n_cn_plus.field_cn_period_close_line__debit
+#: model_terms:ir.ui.view,arch_db:l10n_cn_plus.report_cn_ledger
+msgid "借方"
+msgstr "借方"
+
+#. module: l10n_cn_plus
+#: model:ir.model.fields.selection,name:l10n_cn_plus.selection__cn_pl_line__balance_mode__debit
+msgid "借方发生额（成本费用类）"
+msgstr "借方发生额（成本费用类）"
+
+#. module: l10n_cn_plus
+#: model_terms:ir.ui.view,arch_db:l10n_cn_plus.report_cn_ledger
+#: model_terms:ir.ui.view,arch_db:l10n_cn_plus.view_cn_period_close_form
+#: model_terms:ir.ui.view,arch_db:l10n_cn_plus.view_cn_pl_line_entry_tree
+msgid "借方合计"
+msgstr "借方合计"
+
+#. module: l10n_cn_plus
+#: model_terms:ir.ui.view,arch_db:l10n_cn_plus.report_cn_voucher_document
+msgid "借方金额"
+msgstr "借方金额"
+
+#. module: l10n_cn_plus
+#: model:ir.model.fields.selection,name:l10n_cn_plus.selection__cn_pl_line__balance_mode__net
+msgid "借贷净额（贷正借负）"
+msgstr "借贷净额（贷正借负）"
+
+#. module: l10n_cn_plus
+#: model_terms:ir.ui.view,arch_db:l10n_cn_plus.report_cn_ledger
+msgid "借贷差额"
+msgstr "借贷差额"
+
+#. module: l10n_cn_plus
+#: model:ir.model.fields,field_description:l10n_cn_plus.field_cn_report_wizard__company_id
+msgid "公司"
+msgstr "公司"
+
+#. module: l10n_cn_plus
+#: model_terms:ir.ui.view,arch_db:l10n_cn_plus.view_cn_report_wizard_form
+msgid "关闭"
+msgstr "关闭"
+
+#. module: l10n_cn_plus
+#: model:ir.model.fields.selection,name:l10n_cn_plus.selection__cn_pl_line__line_type__memo
+msgid "其中项（公式）"
+msgstr "其中项（公式）"
+
+#. module: l10n_cn_plus
+#: model:ir.model.fields.selection,name:l10n_cn_plus.selection__cn_pl_line__category__oci
+msgid "其他综合收益"
+msgstr "其他综合收益"
+
+#. module: l10n_cn_plus
+#: model:ir.model.fields,help:l10n_cn_plus.field_cn_pl_line__legacy_bucket
+msgid "兼容模块早期按类别代码归集的结果，例如 op_rev、interest_exp。"
+msgstr "兼容模块早期按类别代码归集的结果，例如 op_rev、interest_exp。"
+
+#. module: l10n_cn_plus
+#: model:ir.model.fields,help:l10n_cn_plus.field_cn_pl_line__sign
+msgid "决定该行对类别合计是加还是减；报表上金额仍以正数列示。"
+msgstr "决定该行对类别合计是加还是减；报表上金额仍以正数列示。"
+
+#. module: l10n_cn_plus
+#: model_terms:ir.ui.view,arch_db:l10n_cn_plus.view_cn_pl_line_form
+msgid "准则依据或使用说明"
+msgstr "准则依据或使用说明"
+
+#. module: l10n_cn_plus
+#: model:ir.model.fields.selection,name:l10n_cn_plus.selection__cn_pl_line__sign__minus
+msgid "减项"
+msgstr "减项"
+
+#. module: l10n_cn_plus
+#: model:ir.model.fields,field_description:l10n_cn_plus.field_account_bank_statement_line__cn_voucher_no
+#: model:ir.model.fields,field_description:l10n_cn_plus.field_account_move__cn_voucher_no
+msgid "凭证号"
+msgstr "凭证号"
+
+#. module: l10n_cn_plus
+#: model:ir.model.fields,field_description:l10n_cn_plus.field_account_bank_statement_line__cn_voucher_word
+#: model:ir.model.fields,field_description:l10n_cn_plus.field_account_move__cn_voucher_word
+msgid "凭证字"
+msgstr "凭证字"
+
+#. module: l10n_cn_plus
+#: model:ir.model.fields,field_description:l10n_cn_plus.field_account_bank_statement_line__cn_voucher_label
+#: model:ir.model.fields,field_description:l10n_cn_plus.field_account_move__cn_voucher_label
+#: model_terms:ir.ui.view,arch_db:l10n_cn_plus.report_cn_ledger
+msgid "凭证字号"
+msgstr "凭证字号"
+
+#. module: l10n_cn_plus
+#: model_terms:ir.ui.view,arch_db:l10n_cn_plus.report_cn_voucher_document
+msgid "凭证字号："
+msgstr "凭证字号："
+
+#. module: l10n_cn_plus
+#: model:ir.model.fields,field_description:l10n_cn_plus.field_cn_period_close__journal_id
+msgid "凭证日记账"
+msgstr "凭证日记账"
+
+#. module: l10n_cn_plus
+#: model:ir.actions.act_window,name:l10n_cn_plus.action_cn_pl_entry_map
+#: model:ir.ui.menu,name:l10n_cn_plus.menu_cn_pl_entry_map
+#: model_terms:ir.ui.view,arch_db:l10n_cn_plus.view_cn_pl_line_entry_search
+#: model_terms:ir.ui.view,arch_db:l10n_cn_plus.view_cn_pl_line_entry_tree
+msgid "凭证明细归类"
+msgstr "凭证明细归类"
+
+#. module: l10n_cn_plus
+#: model:ir.model.fields,help:l10n_cn_plus.field_account_move_line__cn_pl_line_id
+msgid "凭证行级别的归类，优先于科目归类。用于同一科目下不同类别必须拆开的情形，例如财务费用：借款利息→利息费用（筹资）、汇兑差额→汇兑损益（经营）。"
+msgstr "凭证行级别的归类，优先于科目归类。用于同一科目下不同类别必须拆开的情形，例如财务费用：借款利息→利息费用（筹资）、汇兑差额→汇兑损益（经营）。"
+
+#. module: l10n_cn_plus
+#: model:ir.model.fields,field_description:l10n_cn_plus.field_res_company__cn_require_voucher_review
+msgid "凭证需审核后才能记账"
+msgstr "凭证需审核后才能记账"
+
+#. module: l10n_cn_plus
+#: model:ir.actions.act_window,name:l10n_cn_plus.action_cn_report_income
+#: model:ir.model.fields.selection,name:l10n_cn_plus.selection__cn_report_wizard__report_type__income
+#: model:ir.ui.menu,name:l10n_cn_plus.menu_cn_is
+msgid "利润表"
+msgstr "利润表"
+
+#. module: l10n_cn_plus
+#: model_terms:ir.ui.view,arch_db:l10n_cn_plus.view_cn_pl_line_form
+#: model_terms:ir.ui.view,arch_db:l10n_cn_plus.view_cn_pl_line_search
+#: model_terms:ir.ui.view,arch_db:l10n_cn_plus.view_cn_pl_line_tree
+msgid "利润表项目"
+msgstr "利润表项目"
+
+#. module: l10n_cn_plus
+#: model:ir.model,name:l10n_cn_plus.model_cn_pl_line
+msgid "利润表项目（新列报准则五类·分析填列规则）"
+msgstr "利润表项目（新列报准则五类·分析填列规则）"
+
+#. module: l10n_cn_plus
+#: model:ir.actions.act_window,name:l10n_cn_plus.action_cn_pl_line
+#: model:ir.ui.menu,name:l10n_cn_plus.menu_cn_pl_line
+msgid "利润表项目（行定义）"
+msgstr "利润表项目（行定义）"
+
+#. module: l10n_cn_plus
+#: model:ir.ui.menu,name:l10n_cn_plus.menu_cn_is_new
+msgid "利润表（新准则·分析填列）"
+msgstr "利润表（新准则·分析填列）"
+
+#. module: l10n_cn_plus
+#: model:ir.actions.act_window,name:l10n_cn_plus.action_cn_report_income_new
+#: model:ir.model.fields.selection,name:l10n_cn_plus.selection__cn_report_wizard__report_type__income_new
+msgid "利润表（新准则五类·分析填列）"
+msgstr "利润表（新准则五类·分析填列）"
+
+#. module: l10n_cn_plus
+#: model:ir.model.fields,field_description:l10n_cn_plus.field_account_bank_statement_line__cn_prepared_by
+#: model:ir.model.fields,field_description:l10n_cn_plus.field_account_move__cn_prepared_by
+msgid "制单人"
+msgstr "制单人"
+
+#. module: l10n_cn_plus
+#: model_terms:ir.ui.view,arch_db:l10n_cn_plus.report_cn_voucher_document
+msgid "制单："
+msgstr "制单："
+
+#. module: l10n_cn_plus
+#: model:ir.model.fields,field_description:l10n_cn_plus.field_cn_pl_line__bold
+msgid "加粗显示"
+msgstr "加粗显示"
+
+#. module: l10n_cn_plus
+#: model:ir.model.fields.selection,name:l10n_cn_plus.selection__cn_pl_line__sign__plus
+msgid "加项"
+msgstr "加项"
+
+#. module: l10n_cn_plus
+#: model:ir.model.fields,help:l10n_cn_plus.field_cn_pl_line__skip_total
+msgid "勾选后本行金额照常列示，但不参与经营/投资等类别合计，避免其中项被重复计算。"
+msgstr "勾选后本行金额照常列示，但不参与经营/投资等类别合计，避免其中项被重复计算。"
+
+#. module: l10n_cn_plus
+#: model:ir.model.fields,help:l10n_cn_plus.field_account_account__cn_equity_method
+msgid "勾选后，本科目发生额同时计入「其中：对联营企业和合营企业的投资收益」与「其中：经营利润及以权益法核算的投资产生的收益」两个其中项。科目名含「权益法」时自动按权益法认定，无需手工勾选。"
+msgstr "勾选后，本科目发生额同时计入「其中：对联营企业和合营企业的投资收益」与「其中：经营利润及以权益法核算的投资产生的收益」两个其中项。科目名含「权益法」时自动按权益法认定，无需手工勾选。"
+
+#. module: l10n_cn_plus
+#: model:ir.model.fields,field_description:l10n_cn_plus.field_cn_pl_line__match_priority
+msgid "匹配优先级"
+msgstr "匹配优先级"
+
+#. module: l10n_cn_plus
+#: model_terms:ir.ui.view,arch_db:l10n_cn_plus.report_cn_ledger
+#: model_terms:ir.ui.view,arch_db:l10n_cn_plus.report_cn_voucher_document
+msgid "单位："
+msgstr "单位："
+
+#. module: l10n_cn_plus
+#: model:ir.model.fields,field_description:l10n_cn_plus.field_cn_pl_line__balance_mode
+msgid "取数方向"
+msgstr "取数方向"
+
+#. module: l10n_cn_plus
+#: model_terms:ir.ui.view,arch_db:l10n_cn_plus.view_cn_pl_line_form
+msgid "取数规则（明细项）"
+msgstr "取数规则（明细项）"
+
+#. module: l10n_cn_plus
+#: model_terms:ir.ui.view,arch_db:l10n_cn_plus.view_cn_chart_load_form
+#: model_terms:ir.ui.view,arch_db:l10n_cn_plus.view_cn_period_close_form
+msgid "取消"
+msgstr "取消"
+
+#. module: l10n_cn_plus
+#: model_terms:ir.ui.view,arch_db:l10n_cn_plus.view_move_form_cn
+msgid "取消审核"
+msgstr "取消审核"
+
+#. module: l10n_cn_plus
+#: model_terms:ir.ui.view,arch_db:l10n_cn_plus.report_cn_ledger
+#: model_terms:ir.ui.view,arch_db:l10n_cn_plus.report_cn_voucher_document
+msgid "合计"
+msgstr "合计"
+
+#. module: l10n_cn_plus
+#: model:ir.model.fields.selection,name:l10n_cn_plus.selection__cn_pl_line__category__total
+#: model_terms:ir.ui.view,arch_db:l10n_cn_plus.view_cn_pl_line_search
+msgid "合计/其中项"
+msgstr "合计/其中项"
+
+#. module: l10n_cn_plus
+#: model_terms:ir.ui.view,arch_db:l10n_cn_plus.report_cn_voucher_document
+msgid "合计人民币（大写）："
+msgstr "合计人民币（大写）："
+
+#. module: l10n_cn_plus
+#: model:ir.model.fields,field_description:l10n_cn_plus.field_cn_pl_line__formula
+msgid "合计公式"
+msgstr "合计公式"
+
+#. module: l10n_cn_plus
+#: model_terms:ir.ui.view,arch_db:l10n_cn_plus.view_cn_pl_line_form
+msgid "合计公式（合计项 / 其中项）"
+msgstr "合计公式（合计项 / 其中项）"
+
+#. module: l10n_cn_plus
+#: model:ir.model.fields.selection,name:l10n_cn_plus.selection__cn_pl_line__line_type__total
+msgid "合计项（公式）"
+msgstr "合计项（公式）"
+
+#. module: l10n_cn_plus
+#: model_terms:ir.actions.act_window,help:l10n_cn_plus.action_cn_pl_entry_map
+msgid "同一个科目下不同类别的损益（财务费用里的利息与汇兑、投资收益里的权益法与处置、终止经营拆分等），在这里按凭证行单独指定。"
+msgstr "同一个科目下不同类别的损益（财务费用里的利息与汇兑、投资收益里的权益法与处置、终止经营拆分等），在这里按凭证行单独指定。"
+
+#. module: l10n_cn_plus
+#: model:ir.model.fields,help:l10n_cn_plus.field_account_bank_statement_line__cn_voucher_no
+#: model:ir.model.fields,help:l10n_cn_plus.field_account_move__cn_voucher_no
+msgid "同一凭证字、同一年度内连续编号"
+msgstr "同一凭证字、同一年度内连续编号"
+
+#. module: l10n_cn_plus
+#: model_terms:ir.ui.view,arch_db:l10n_cn_plus.report_cn_statement
+msgid "同比 %"
+msgstr "同比 %"
+
+#. module: l10n_cn_plus
+#: model:ir.model.fields.selection,name:l10n_cn_plus.selection__cn_report_wizard__compare_mode__both
+msgid "同比 + 环比"
+msgstr "同比 + 环比"
+
+#. module: l10n_cn_plus
+#: model_terms:ir.ui.view,arch_db:l10n_cn_plus.report_cn_statement
+msgid "同比增减"
+msgstr "同比增减"
+
+#. module: l10n_cn_plus
+#: model:ir.model.fields,help:l10n_cn_plus.field_cn_report_wizard__compare_mode
+msgid "同比：与上年同一自然期间比较；环比：与紧邻的上一个等长期间比较。利润表打印时自动切换为横向纸张。"
+msgstr "同比：与上年同一自然期间比较；环比：与紧邻的上一个等长期间比较。利润表打印时自动切换为横向纸张。"
+
+#. module: l10n_cn_plus
+#: model:ir.model.fields,field_description:l10n_cn_plus.field_cn_pl_line__account_keywords
+msgid "名称关键字"
+msgstr "名称关键字"
+
+#. module: l10n_cn_plus
+#: model:ir.model.fields,field_description:l10n_cn_plus.field_cn_pl_line__active
+msgid "启用"
+msgstr "启用"
+
+#. module: l10n_cn_plus
+#: model_terms:ir.ui.view,arch_db:l10n_cn_plus.view_move_form_cn
+msgid "审核"
+msgstr "审核"
+
+#. module: l10n_cn_plus
+#: model:ir.model.fields,field_description:l10n_cn_plus.field_account_bank_statement_line__cn_reviewed_by
+#: model:ir.model.fields,field_description:l10n_cn_plus.field_account_move__cn_reviewed_by
+msgid "审核人"
+msgstr "审核人"
+
+#. module: l10n_cn_plus
+#: model:ir.model.fields,field_description:l10n_cn_plus.field_account_bank_statement_line__cn_review_date
+#: model:ir.model.fields,field_description:l10n_cn_plus.field_account_move__cn_review_date
+msgid "审核时间"
+msgstr "审核时间"
+
+#. module: l10n_cn_plus
+#: model:ir.model.fields,field_description:l10n_cn_plus.field_account_bank_statement_line__cn_review_state
+#: model:ir.model.fields,field_description:l10n_cn_plus.field_account_move__cn_review_state
+msgid "审核状态"
+msgstr "审核状态"
+
+#. module: l10n_cn_plus
+#: model_terms:ir.ui.view,arch_db:l10n_cn_plus.report_cn_voucher_document
+msgid "审核："
+msgstr "审核："
+
+#. module: l10n_cn_plus
+#: model:ir.actions.act_window,name:l10n_cn_plus.action_cn_report_partner_ledger
+#: model:ir.model.fields.selection,name:l10n_cn_plus.selection__cn_report_wizard__report_type__partner_ledger
+#: model:ir.ui.menu,name:l10n_cn_plus.menu_cn_partner_ledger
+msgid "客商往来分类账"
+msgstr "客商往来分类账"
+
+#. module: l10n_cn_plus
+#: model:ir.model.fields.selection,name:l10n_cn_plus.selection__cn_chart_load__template__cn
+msgid "小企业会计准则（90 个科目）"
+msgstr "小企业会计准则（90 个科目）"
+
+#. module: l10n_cn_plus
+#: model:ir.model.fields.selection,name:l10n_cn_plus.selection__account_move__cn_review_state__reviewed
+msgid "已审核"
+msgstr "已审核"
+
+#. module: l10n_cn_plus
+#: model_terms:ir.ui.view,arch_db:l10n_cn_plus.view_cn_pl_line_entry_search
+msgid "已指定行级归类"
+msgstr "已指定行级归类"
+
+#. module: l10n_cn_plus
+#: model_terms:ir.ui.view,arch_db:l10n_cn_plus.report_cn_statement
+msgid "年初余额"
+msgstr "年初余额"
+
+#. module: l10n_cn_plus
+#: model:ir.actions.act_window,name:l10n_cn_plus.action_cn_year_close
+#: model:ir.ui.menu,name:l10n_cn_plus.menu_cn_close_year
+msgid "年末结转本年利润"
+msgstr "年末结转本年利润"
+
+#. module: l10n_cn_plus
+#: model:ir.model.fields.selection,name:l10n_cn_plus.selection__cn_period_close__close_type__year
+msgid "年末结转本年利润到利润分配"
+msgstr "年末结转本年利润到利润分配"
+
+#. module: l10n_cn_plus
+#: model:ir.model.fields,help:l10n_cn_plus.field_res_company__cn_require_voucher_review
+msgid "开启后，记账凭证必须由他人审核后才能过账（制单人不能自审）。"
+msgstr "开启后，记账凭证必须由他人审核后才能过账（制单人不能自审）。"
+
+#. module: l10n_cn_plus
+#: model:ir.model.fields,field_description:l10n_cn_plus.field_cn_period_close__date_from
+#: model:ir.model.fields,field_description:l10n_cn_plus.field_cn_report_wizard__date_from
+msgid "开始日期"
+msgstr "开始日期"
+
+#. module: l10n_cn_plus
+#: model:ir.model.fields,help:l10n_cn_plus.field_cn_pl_line__formula
+msgid "引用项目代码与 CAT(类别)、EQUITY()，例如 CAT(op)+CAT(inv)、T_PBT-CAT(tax)。"
+msgstr "引用项目代码与 CAT(类别)、EQUITY()，例如 CAT(op)+CAT(inv)、T_PBT-CAT(tax)。"
+
+#. module: l10n_cn_plus
+#: model_terms:ir.ui.view,arch_db:l10n_cn_plus.report_cn_voucher_document
+msgid "张"
+msgstr "张"
+
+#. module: l10n_cn_plus
+#: model_terms:ir.actions.act_window,help:l10n_cn_plus.action_cn_journal_entry
+msgid "录入第一张记账凭证"
+msgstr "录入第一张记账凭证"
+
+#. module: l10n_cn_plus
+#: model_terms:ir.ui.view,arch_db:l10n_cn_plus.report_cn_ledger
+msgid "往来单位"
+msgstr "往来单位"
+
+#. module: l10n_cn_plus
+#: model:ir.model.fields.selection,name:l10n_cn_plus.selection__account_move__cn_review_state__draft
+msgid "待审核"
+msgstr "待审核"
+
+#. module: l10n_cn_plus
+#: model:ir.actions.act_window,name:l10n_cn_plus.action_cn_report_general
+#: model:ir.model.fields.selection,name:l10n_cn_plus.selection__cn_report_wizard__report_type__general
+#: model:ir.ui.menu,name:l10n_cn_plus.menu_cn_general
+msgid "总账"
+msgstr "总账"
+
+#. module: l10n_cn_plus
+#: model:ir.model.fields.selection,name:l10n_cn_plus.selection__cn_pl_line__category__tax
+msgid "所得税费用"
+msgstr "所得税费用"
+
+#. module: l10n_cn_plus
+#: model_terms:ir.ui.view,arch_db:l10n_cn_plus.report_cn_statement
+msgid "所有者权益合计"
+msgstr "所有者权益合计"
+
+#. module: l10n_cn_plus
+#: model_terms:ir.ui.view,arch_db:l10n_cn_plus.report_cn_ledger
+msgid "打印时间："
+msgstr "打印时间："
+
+#. module: l10n_cn_plus
+#: model:ir.model.fields.selection,name:l10n_cn_plus.selection__cn_pl_line__category__inv
+msgid "投资"
+msgstr "投资"
+
+#. module: l10n_cn_plus
+#: model_terms:ir.ui.view,arch_db:l10n_cn_plus.report_cn_statement
+msgid "报表日期："
+msgstr "报表日期："
+
+#. module: l10n_cn_plus
+#: model:ir.model.fields,field_description:l10n_cn_plus.field_cn_report_wizard__report_type
+msgid "报表类型"
+msgstr "报表类型"
+
+#. module: l10n_cn_plus
+#: model:ir.model.fields,field_description:l10n_cn_plus.field_cn_report_wizard__account_ids
+msgid "指定科目"
+msgstr "指定科目"
+
+#. module: l10n_cn_plus
+#: model_terms:ir.actions.act_window,help:l10n_cn_plus.action_cn_journal_entry
+msgid "按「记 / 收 / 付 / 转」编号，制单后交他人审核再记账，符合中国凭证流转习惯。"
+msgstr "按「记 / 收 / 付 / 转」编号，制单后交他人审核再记账，符合中国凭证流转习惯。"
+
+#. module: l10n_cn_plus
+#: model:ir.actions.act_window,name:l10n_cn_plus.action_cn_pl_account_map
+#: model:ir.ui.menu,name:l10n_cn_plus.menu_cn_pl_account_map
+#: model_terms:ir.ui.view,arch_db:l10n_cn_plus.view_cn_pl_account_map_tree
+msgid "损益科目归类"
+msgstr "损益科目归类"
+
+#. module: l10n_cn_plus
+#: model:ir.model.fields,field_description:l10n_cn_plus.field_cn_pl_line__category
+#: model_terms:ir.ui.view,arch_db:l10n_cn_plus.view_cn_pl_line_search
+msgid "损益类别"
+msgstr "损益类别"
+
+#. module: l10n_cn_plus
+#: model_terms:ir.ui.view,arch_db:l10n_cn_plus.report_cn_voucher_document
+msgid "摘  要"
+msgstr "摘  要"
+
+#. module: l10n_cn_plus
+#: model_terms:ir.ui.view,arch_db:l10n_cn_plus.report_cn_ledger
+msgid "摘要"
+msgstr "摘要"
+
+#. module: l10n_cn_plus
+#: model:ir.model.fields.selection,name:l10n_cn_plus.selection__account_move__cn_voucher_word__收
+msgid "收"
+msgstr "收"
+
+#. module: l10n_cn_plus
+#: model:ir.model.fields,help:l10n_cn_plus.field_cn_pl_line__match_priority
+msgid "数值越大越先参与科目匹配；用于「权益法投资收益」这类需要先于同前缀科目命中的行。"
+msgstr "数值越大越先参与科目匹配；用于「权益法投资收益」这类需要先于同前缀科目命中的行。"
+
+#. module: l10n_cn_plus
+#: model:ir.model.fields,field_description:l10n_cn_plus.field_account_account__cn_pl_line_id
+msgid "新准则利润表项目"
+msgstr "新准则利润表项目"
+
+#. module: l10n_cn_plus
+#: model:ir.model.fields,field_description:l10n_cn_plus.field_account_move_line__cn_pl_line_id
+msgid "新准则利润表项目（行级）"
+msgstr "新准则利润表项目（行级）"
+
+#. module: l10n_cn_plus
+#: model:ir.model.fields,field_description:l10n_cn_plus.field_cn_pl_line__sign
+msgid "方向"
+msgstr "方向"
+
+#. module: l10n_cn_plus
+#: model_terms:ir.ui.view,arch_db:l10n_cn_plus.report_cn_ledger
+msgid "日期"
+msgstr "日期"
+
+#. module: l10n_cn_plus
+#: model_terms:ir.ui.view,arch_db:l10n_cn_plus.report_cn_voucher_document
+msgid "日期："
+msgstr "日期："
+
+#. module: l10n_cn_plus
+#: model:ir.model.fields,field_description:l10n_cn_plus.field_cn_pl_line__legacy_bucket
+msgid "旧口径类别码"
+msgstr "旧口径类别码"
+
+#. module: l10n_cn_plus
+#: model:ir.actions.act_window,name:l10n_cn_plus.action_cn_report_detail
+#: model:ir.model.fields.selection,name:l10n_cn_plus.selection__cn_report_wizard__report_type__detail
+#: model:ir.ui.menu,name:l10n_cn_plus.menu_cn_detail
+msgid "明细账"
+msgstr "明细账"
+
+#. module: l10n_cn_plus
+#: model_terms:ir.ui.view,arch_db:l10n_cn_plus.view_cn_pl_line_search
+msgid "明细项"
+msgstr "明细项"
+
+#. module: l10n_cn_plus
+#: model:ir.model.fields,help:l10n_cn_plus.field_cn_pl_line__line_type
+msgid "明细项按科目/凭证行取数；合计项与其中项按公式计算。"
+msgstr "明细项按科目/凭证行取数；合计项与其中项按公式计算。"
+
+#. module: l10n_cn_plus
+#: model:ir.model.fields.selection,name:l10n_cn_plus.selection__cn_pl_line__line_type__item
+msgid "明细项（取数）"
+msgstr "明细项（取数）"
+
+#. module: l10n_cn_plus
+#: model:ir.model.fields,field_description:l10n_cn_plus.field_cn_report_wizard__include_zero
+msgid "显示无发生额科目"
+msgstr "显示无发生额科目"
+
+#. module: l10n_cn_plus
+#: model_terms:ir.ui.view,arch_db:l10n_cn_plus.report_cn_ledger
+msgid "期初余额：借"
+msgstr "期初余额：借"
+
+#. module: l10n_cn_plus
+#: model_terms:ir.ui.view,arch_db:l10n_cn_plus.report_cn_ledger
+msgid "期初借方"
+msgstr "期初借方"
+
+#. module: l10n_cn_plus
+#: model_terms:ir.ui.view,arch_db:l10n_cn_plus.report_cn_ledger
+msgid "期初贷方"
+msgstr "期初贷方"
+
+#. module: l10n_cn_plus
+#: model_terms:ir.ui.view,arch_db:l10n_cn_plus.report_cn_ledger
+#: model_terms:ir.ui.view,arch_db:l10n_cn_plus.report_cn_statement
+msgid "期末余额"
+msgstr "期末余额"
+
+#. module: l10n_cn_plus
+#: model_terms:ir.ui.view,arch_db:l10n_cn_plus.report_cn_ledger
+msgid "期末借方"
+msgstr "期末借方"
+
+#. module: l10n_cn_plus
+#: model:ir.ui.menu,name:l10n_cn_plus.menu_cn_close
+msgid "期末处理"
+msgstr "期末处理"
+
+#. module: l10n_cn_plus
+#: model_terms:ir.ui.view,arch_db:l10n_cn_plus.view_cn_period_close_form
+msgid "期末结转"
+msgstr "期末结转"
+
+#. module: l10n_cn_plus
+#: model:ir.model,name:l10n_cn_plus.model_cn_period_close_line
+msgid "期末结转预览行"
+msgstr "期末结转预览行"
+
+#. module: l10n_cn_plus
+#: model:ir.model,name:l10n_cn_plus.model_cn_period_close
+msgid "期末结转（结转损益 / 年结）"
+msgstr "期末结转（结转损益 / 年结）"
+
+#. module: l10n_cn_plus
+#: model_terms:ir.ui.view,arch_db:l10n_cn_plus.report_cn_ledger
+msgid "期末贷方"
+msgstr "期末贷方"
+
+#. module: l10n_cn_plus
+#: model_terms:ir.ui.view,arch_db:l10n_cn_plus.report_cn_ledger
+#: model_terms:ir.ui.view,arch_db:l10n_cn_plus.report_cn_statement
+msgid "期间："
+msgstr "期间："
+
+#. module: l10n_cn_plus
+#: model_terms:ir.ui.view,arch_db:l10n_cn_plus.view_cn_pl_line_entry_search
+msgid "未指定行级归类"
+msgstr "未指定行级归类"
+
+#. module: l10n_cn_plus
+#: model_terms:ir.ui.view,arch_db:l10n_cn_plus.report_cn_statement
+msgid "本年累计"
+msgstr "本年累计"
+
+#. module: l10n_cn_plus
+#: model_terms:ir.ui.view,arch_db:l10n_cn_plus.report_cn_ledger
+msgid "本年累计借方"
+msgstr "本年累计借方"
+
+#. module: l10n_cn_plus
+#: model_terms:ir.ui.view,arch_db:l10n_cn_plus.report_cn_ledger
+msgid "本年累计贷方"
+msgstr "本年累计贷方"
+
+#. module: l10n_cn_plus
+#: model_terms:ir.ui.view,arch_db:l10n_cn_plus.report_cn_ledger
+msgid "本期借方"
+msgstr "本期借方"
+
+#. module: l10n_cn_plus
+#: model_terms:ir.ui.view,arch_db:l10n_cn_plus.report_cn_ledger
+msgid "本期合计"
+msgstr "本期合计"
+
+#. module: l10n_cn_plus
+#: model_terms:ir.ui.view,arch_db:l10n_cn_plus.report_cn_ledger
+msgid "本期贷方"
+msgstr "本期贷方"
+
+#. module: l10n_cn_plus
+#: model_terms:ir.ui.view,arch_db:l10n_cn_plus.report_cn_statement
+msgid "本期金额"
+msgstr "本期金额"
+
+#. module: l10n_cn_plus
+#: model:ir.model.fields,field_description:l10n_cn_plus.field_account_account__cn_equity_method
+msgid "权益法核算投资"
+msgstr "权益法核算投资"
+
+#. module: l10n_cn_plus
+#: model:ir.model.fields,field_description:l10n_cn_plus.field_cn_pl_line__equity_method
+msgid "权益法核算的投资收益"
+msgstr "权益法核算的投资收益"
+
+#. module: l10n_cn_plus
+#: model_terms:ir.ui.view,arch_db:l10n_cn_plus.report_cn_ledger
+msgid "校验结果"
+msgstr "校验结果"
+
+#. module: l10n_cn_plus
+#: model_terms:ir.actions.act_window,help:l10n_cn_plus.action_cn_pl_line
+msgid "模块自带准则口径的 30 行默认定义，可在「设置 → 利润表项目」中调整取数规则。"
+msgstr "模块自带准则口径的 30 行默认定义，可在「设置 → 利润表项目」中调整取数规则。"
+
+#. module: l10n_cn_plus
+#: model:ir.model.fields,field_description:l10n_cn_plus.field_cn_report_wizard__compare_mode
+msgid "比较列"
+msgstr "比较列"
+
+#. module: l10n_cn_plus
+#: model_terms:ir.ui.view,arch_db:l10n_cn_plus.report_cn_statement
+msgid "比较期间："
+msgstr "比较期间："
+
+#. module: l10n_cn_plus
+#: model_terms:ir.ui.view,arch_db:l10n_cn_plus.report_cn_statement
+msgid "环比 %"
+msgstr "环比 %"
+
+#. module: l10n_cn_plus
+#: model_terms:ir.ui.view,arch_db:l10n_cn_plus.report_cn_statement
+msgid "环比增减"
+msgstr "环比增减"
+
+#. module: l10n_cn_plus
+#: model:ir.actions.act_window,name:l10n_cn_plus.action_cn_report_cash
+#: model:ir.model.fields.selection,name:l10n_cn_plus.selection__cn_report_wizard__report_type__cash
+#: model:ir.ui.menu,name:l10n_cn_plus.menu_cn_cash
+msgid "现金日记账"
+msgstr "现金日记账"
+
+#. module: l10n_cn_plus
+#: model_terms:ir.ui.view,arch_db:l10n_cn_plus.view_cn_report_wizard_form
+msgid "生成 PDF"
+msgstr "生成 PDF"
+
+#. module: l10n_cn_plus
+#: model_terms:ir.ui.view,arch_db:l10n_cn_plus.view_cn_period_close_form
+msgid "生成凭证并记账"
+msgstr "生成凭证并记账"
+
+#. module: l10n_cn_plus
+#: model:ir.model.fields,help:l10n_cn_plus.field_cn_pl_line__equity_method
+msgid "用于「经营利润及以权益法核算的投资产生的收益」其中项。"
+msgstr "用于「经营利润及以权益法核算的投资产生的收益」其中项。"
+
+#. module: l10n_cn_plus
+#: model:ir.model.fields,help:l10n_cn_plus.field_cn_report_wizard__account_ids
+msgid "留空表示全部科目（总账/明细账可按科目筛选）"
+msgstr "留空表示全部科目（总账/明细账可按科目筛选）"
+
+#. module: l10n_cn_plus
+#: model:ir.model.fields,field_description:l10n_cn_plus.field_cn_period_close_line__account_id
+#: model_terms:ir.ui.view,arch_db:l10n_cn_plus.view_cn_pl_line_entry_search
+msgid "科目"
+msgstr "科目"
+
+#. module: l10n_cn_plus
+#: model:ir.actions.act_window,name:l10n_cn_plus.action_cn_report_trial
+#: model:ir.model.fields.selection,name:l10n_cn_plus.selection__cn_report_wizard__report_type__trial
+#: model:ir.ui.menu,name:l10n_cn_plus.menu_cn_trial
+msgid "科目余额表"
+msgstr "科目余额表"
+
+#. module: l10n_cn_plus
+#: model:ir.model.fields,field_description:l10n_cn_plus.field_cn_pl_line__account_prefixes
+msgid "科目前缀"
+msgstr "科目前缀"
+
+#. module: l10n_cn_plus
+#: model:ir.model.fields,field_description:l10n_cn_plus.field_cn_period_close_line__label
+#: model_terms:ir.ui.view,arch_db:l10n_cn_plus.report_cn_ledger
+msgid "科目名称"
+msgstr "科目名称"
+
+#. module: l10n_cn_plus
+#: model:ir.model.fields,field_description:l10n_cn_plus.field_cn_pl_line__account_to
+msgid "科目止"
+msgstr "科目止"
+
+#. module: l10n_cn_plus
+#: model_terms:ir.ui.view,arch_db:l10n_cn_plus.report_cn_ledger
+msgid "科目编码"
+msgstr "科目编码"
+
+#. module: l10n_cn_plus
+#: model:ir.model.fields,field_description:l10n_cn_plus.field_cn_pl_line__account_from
+msgid "科目起"
+msgstr "科目起"
+
+#. module: l10n_cn_plus
+#: model_terms:ir.ui.view,arch_db:l10n_cn_plus.report_cn_ledger
+msgid "科目："
+msgstr "科目："
+
+#. module: l10n_cn_plus
+#: model_terms:ir.ui.view,arch_db:l10n_cn_plus.report_cn_ledger
+msgid "笔数"
+msgstr "笔数"
+
+#. module: l10n_cn_plus
+#: model:ir.model.fields.selection,name:l10n_cn_plus.selection__cn_pl_line__category__fin
+msgid "筹资"
+msgstr "筹资"
+
+#. module: l10n_cn_plus
+#: model_terms:ir.ui.view,arch_db:l10n_cn_plus.report_cn_voucher_document
+msgid "类"
+msgstr "类"
+
+#. module: l10n_cn_plus
+#: model_terms:ir.ui.view,arch_db:l10n_cn_plus.report_cn_ledger
+msgid "类型"
+msgstr "类型"
+
+#. module: l10n_cn_plus
+#: model:ir.model.fields.selection,name:l10n_cn_plus.selection__cn_pl_line__category__disc
+msgid "终止经营"
+msgstr "终止经营"
+
+#. module: l10n_cn_plus
+#: model:ir.model.fields.selection,name:l10n_cn_plus.selection__cn_pl_line__category__op
+msgid "经营"
+msgstr "经营"
+
+#. module: l10n_cn_plus
+#: model:ir.model.fields,field_description:l10n_cn_plus.field_cn_period_close__date_to
+#: model:ir.model.fields,field_description:l10n_cn_plus.field_cn_report_wizard__date_to
+msgid "结束日期"
+msgstr "结束日期"
+
+#. module: l10n_cn_plus
+#: model:ir.actions.act_window,name:l10n_cn_plus.action_cn_period_close
+#: model:ir.ui.menu,name:l10n_cn_plus.menu_cn_close_pl
+msgid "结转本期损益"
+msgstr "结转本期损益"
+
+#. module: l10n_cn_plus
+#: model:ir.model.fields.selection,name:l10n_cn_plus.selection__cn_period_close__close_type__pl
+msgid "结转本期损益到本年利润"
+msgstr "结转本期损益到本年利润"
+
+#. module: l10n_cn_plus
+#: model:ir.model.fields,field_description:l10n_cn_plus.field_cn_period_close__close_type
+msgid "结转类型"
+msgstr "结转类型"
+
+#. module: l10n_cn_plus
+#: model_terms:ir.actions.act_window,help:l10n_cn_plus.action_cn_pl_account_map
+msgid "给损益类科目指定默认的利润表项目。留空时报表仍会按行定义的取数规则（科目前缀 / 名称关键字）自动归类。"
+msgstr "给损益类科目指定默认的利润表项目。留空时报表仍会按行定义的取数规则（科目前缀 / 名称关键字）自动归类。"
+
+#. module: l10n_cn_plus
+#: model_terms:ir.ui.view,arch_db:l10n_cn_plus.report_cn_statement
+msgid "编制单位："
+msgstr "编制单位："
+
+#. module: l10n_cn_plus
+#: model_terms:ir.ui.view,arch_db:l10n_cn_plus.report_cn_statement
+msgid "编制口径："
+msgstr "编制口径："
+
+#. module: l10n_cn_plus
+#: model_terms:ir.ui.view,arch_db:l10n_cn_plus.report_cn_ledger
+#: model_terms:ir.ui.view,arch_db:l10n_cn_plus.report_cn_statement
+msgid "至"
+msgstr "至"
+
+#. module: l10n_cn_plus
+#: model:ir.model.fields,help:l10n_cn_plus.field_cn_pl_line__code
+msgid "行内唯一码，合计公式据此引用，例如 OP_REV、T_OP。"
+msgstr "行内唯一码，合计公式据此引用，例如 OP_REV、T_OP。"
+
+#. module: l10n_cn_plus
+#: model:ir.model.fields,field_description:l10n_cn_plus.field_cn_pl_line__sequence
+msgid "行次"
+msgstr "行次"
+
+#. module: l10n_cn_plus
+#: model:ir.model.fields,field_description:l10n_cn_plus.field_cn_pl_line__line_type
+msgid "行类型"
+msgstr "行类型"
+
+#. module: l10n_cn_plus
+#: model:ir.model.fields.selection,name:l10n_cn_plus.selection__account_move__cn_voucher_word__记
+msgid "记"
+msgstr "记"
+
+#. module: l10n_cn_plus
+#: model:ir.model.fields,field_description:l10n_cn_plus.field_account_bank_statement_line__cn_posted_by
+#: model:ir.model.fields,field_description:l10n_cn_plus.field_account_move__cn_posted_by
+msgid "记账人"
+msgstr "记账人"
+
+#. module: l10n_cn_plus
+#: model:ir.actions.act_window,name:l10n_cn_plus.action_cn_journal_entry
+#: model:ir.ui.menu,name:l10n_cn_plus.menu_cn_voucher
+#: model_terms:ir.ui.view,arch_db:l10n_cn_plus.report_cn_voucher_document
+msgid "记账凭证"
+msgstr "记账凭证"
+
+#. module: l10n_cn_plus
+#: model:ir.module.module,summary:base.module_l10n_cn_plus
+msgid "记账凭证、中文账簿、资产负债表/双口径利润表（含新列报准则五类·分析填列）、期末结转，贴合中国财务习惯"
+msgstr "记账凭证、中文账簿、资产负债表/双口径利润表（含新列报准则五类·分析填列）、期末结转，贴合中国财务习惯"
+
+#. module: l10n_cn_plus
+#: model:ir.actions.report,name:l10n_cn_plus.action_report_cn_voucher
+msgid "记账凭证（中国格式）"
+msgstr "记账凭证（中国格式）"
+
+#. module: l10n_cn_plus
+#: model_terms:ir.ui.view,arch_db:l10n_cn_plus.report_cn_voucher_document
+msgid "记账："
+msgstr "记账："
+
+#. module: l10n_cn_plus
+#: model:ir.ui.menu,name:l10n_cn_plus.menu_cn_config
+msgid "设置"
+msgstr "设置"
+
+#. module: l10n_cn_plus
+#: model:ir.actions.act_window,name:l10n_cn_plus.action_cn_report_trial_balance
+#: model:ir.model.fields.selection,name:l10n_cn_plus.selection__cn_report_wizard__report_type__trial_balance
+#: model:ir.ui.menu,name:l10n_cn_plus.menu_cn_trial_balance
+msgid "试算平衡表"
+msgstr "试算平衡表"
+
+#. module: l10n_cn_plus
+#: model_terms:ir.ui.view,arch_db:l10n_cn_plus.report_cn_ledger
+msgid "该期间内没有往来单位发生额。"
+msgstr "该期间内没有往来单位发生额。"
+
+#. module: l10n_cn_plus
+#: model:ir.model.fields,help:l10n_cn_plus.field_account_account__cn_pl_line_id
+msgid "该科目默认归入的利润表项目。同一科目需要拆分时（如财务费用里的利息与汇兑），在凭证行上单独指定，行级归类优先于科目归类。"
+msgstr "该科目默认归入的利润表项目。同一科目需要拆分时（如财务费用里的利息与汇兑），在凭证行上单独指定，行级归类优先于科目归类。"
+
+#. module: l10n_cn_plus
+#: model:ir.model.fields,field_description:l10n_cn_plus.field_cn_period_close_line__note
+#: model:ir.model.fields,field_description:l10n_cn_plus.field_cn_pl_line__note
+msgid "说明"
+msgstr "说明"
+
+#. module: l10n_cn_plus
+#: model_terms:ir.ui.view,arch_db:l10n_cn_plus.report_cn_statement
+msgid "负债合计"
+msgstr "负债合计"
+
+#. module: l10n_cn_plus
+#: model_terms:ir.ui.view,arch_db:l10n_cn_plus.report_cn_statement
+msgid "负债和所有者权益"
+msgstr "负债和所有者权益"
+
+#. module: l10n_cn_plus
+#: model_terms:ir.ui.view,arch_db:l10n_cn_plus.report_cn_statement
+msgid "负债和所有者权益总计"
+msgstr "负债和所有者权益总计"
+
+#. module: l10n_cn_plus
+#: model:ir.ui.menu,name:l10n_cn_plus.menu_cn_reports
+msgid "财务报表"
+msgstr "财务报表"
+
+#. module: l10n_cn_plus
+#: model:ir.ui.menu,name:l10n_cn_plus.menu_cn_books
+msgid "账簿"
+msgstr "账簿"
+
+#. module: l10n_cn_plus
+#: model:ir.model,name:l10n_cn_plus.model_cn_report_wizard
+msgid "账簿与财务报表向导"
+msgstr "账簿与财务报表向导"
+
+#. module: l10n_cn_plus
+#: model_terms:ir.ui.view,arch_db:l10n_cn_plus.report_cn_ledger
+msgid "贷"
+msgstr "贷"
+
+#. module: l10n_cn_plus
+#: model:ir.model.fields,field_description:l10n_cn_plus.field_cn_period_close_line__credit
+#: model_terms:ir.ui.view,arch_db:l10n_cn_plus.report_cn_ledger
+msgid "贷方"
+msgstr "贷方"
+
+#. module: l10n_cn_plus
+#: model:ir.model.fields.selection,name:l10n_cn_plus.selection__cn_pl_line__balance_mode__credit
+msgid "贷方发生额（收益类）"
+msgstr "贷方发生额（收益类）"
+
+#. module: l10n_cn_plus
+#: model_terms:ir.ui.view,arch_db:l10n_cn_plus.report_cn_ledger
+#: model_terms:ir.ui.view,arch_db:l10n_cn_plus.view_cn_period_close_form
+#: model_terms:ir.ui.view,arch_db:l10n_cn_plus.view_cn_pl_line_entry_tree
+msgid "贷方合计"
+msgstr "贷方合计"
+
+#. module: l10n_cn_plus
+#: model_terms:ir.ui.view,arch_db:l10n_cn_plus.report_cn_voucher_document
+msgid "贷方金额"
+msgstr "贷方金额"
+
+#. module: l10n_cn_plus
+#: model_terms:ir.ui.view,arch_db:l10n_cn_plus.report_cn_statement
+msgid "资产"
+msgstr "资产"
+
+#. module: l10n_cn_plus
+#: model_terms:ir.ui.view,arch_db:l10n_cn_plus.report_cn_statement
+msgid "资产总计"
+msgstr "资产总计"
+
+#. module: l10n_cn_plus
+#: model:ir.actions.act_window,name:l10n_cn_plus.action_cn_report_balance_sheet
+#: model:ir.model.fields.selection,name:l10n_cn_plus.selection__cn_report_wizard__report_type__balance_sheet
+#: model:ir.ui.menu,name:l10n_cn_plus.menu_cn_bs
+#: model_terms:ir.ui.view,arch_db:l10n_cn_plus.report_cn_statement
+msgid "资产负债表"
+msgstr "资产负债表"
+
+#. module: l10n_cn_plus
+#: model:ir.model.fields.selection,name:l10n_cn_plus.selection__account_move__cn_voucher_word__转
+msgid "转"
+msgstr "转"
+
+#. module: l10n_cn_plus
+#: model_terms:ir.ui.view,arch_db:l10n_cn_plus.view_cn_chart_load_form
+msgid "载入"
+msgstr "载入"
+
+#. module: l10n_cn_plus
+#: model:ir.actions.act_window,name:l10n_cn_plus.action_cn_chart_load
+#: model:ir.model,name:l10n_cn_plus.model_cn_chart_load
+#: model:ir.ui.menu,name:l10n_cn_plus.menu_cn_chart
+#: model_terms:ir.ui.view,arch_db:l10n_cn_plus.view_cn_chart_load_form
+msgid "载入中国科目表"
+msgstr "载入中国科目表"
+
+#. module: l10n_cn_plus
+#: model_terms:ir.actions.act_window,help:l10n_cn_plus.action_cn_pl_line
+msgid "还没有行定义"
+msgstr "还没有行定义"
+
+#. module: l10n_cn_plus
+#: model_terms:ir.ui.view,arch_db:l10n_cn_plus.view_cn_report_wizard_form
+msgid "选择期间"
+msgstr "选择期间"
+
+#. module: l10n_cn_plus
+#: model:ir.model.fields,help:l10n_cn_plus.field_cn_pl_line__account_keywords
+msgid "逗号分隔，科目名称含任一关键字即命中，例如 主营业务收入,其他业务收入。"
+msgstr "逗号分隔，科目名称含任一关键字即命中，例如 主营业务收入,其他业务收入。"
+
+#. module: l10n_cn_plus
+#: model:ir.model.fields,help:l10n_cn_plus.field_cn_pl_line__account_prefixes
+msgid "逗号分隔，科目编码以任一前缀开头即命中，例如 6001,6051。"
+msgstr "逗号分隔，科目编码以任一前缀开头即命中，例如 6001,6051。"
+
+#. module: l10n_cn_plus
+#: model:ir.actions.act_window,name:l10n_cn_plus.action_cn_report_bank
+#: model:ir.model.fields.selection,name:l10n_cn_plus.selection__cn_report_wizard__report_type__bank
+#: model:ir.ui.menu,name:l10n_cn_plus.menu_cn_bank
+msgid "银行存款日记账"
+msgstr "银行存款日记账"
+
+#. module: l10n_cn_plus
+#: model_terms:ir.ui.view,arch_db:l10n_cn_plus.report_cn_voucher_document
+msgid "附件"
+msgstr "附件"
+
+#. module: l10n_cn_plus
+#: model:ir.model.fields,field_description:l10n_cn_plus.field_account_bank_statement_line__cn_attachment_count
+#: model:ir.model.fields,field_description:l10n_cn_plus.field_account_move__cn_attachment_count
+msgid "附件张数"
+msgstr "附件张数"
+
+#. module: l10n_cn_plus
+#: model_terms:ir.ui.view,arch_db:l10n_cn_plus.report_cn_ledger
+#: model_terms:ir.ui.view,arch_db:l10n_cn_plus.report_cn_statement
+msgid "项目"
+msgstr "项目"
+
+#. module: l10n_cn_plus
+#: model:ir.model.fields,field_description:l10n_cn_plus.field_cn_pl_line__code
+msgid "项目代码"
+msgstr "项目代码"
+
+#. module: l10n_cn_plus
+#: model:ir.model.constraint,message:l10n_cn_plus.constraint_cn_pl_line_code_uniq
+msgid "项目代码不能重复。"
+msgstr "项目代码不能重复。"
+
+#. module: l10n_cn_plus
+#: model:ir.model.fields,field_description:l10n_cn_plus.field_cn_pl_line__name
+msgid "项目名称"
+msgstr "项目名称"
+
+#. module: l10n_cn_plus
+#: model:ir.model.fields,field_description:l10n_cn_plus.field_cn_period_close__line_ids
+#: model_terms:ir.ui.view,arch_db:l10n_cn_plus.view_cn_period_close_form
+msgid "预览"
+msgstr "预览"
+
+#. module: l10n_cn_plus
+#: model_terms:ir.ui.view,arch_db:l10n_cn_plus.view_cn_period_close_form
+msgid "默认取「杂项」日记账"
+msgstr "默认取「杂项」日记账"

@@ -1,13 +1,13 @@
 # -*- coding: utf-8 -*-
 {
     "name": "业务单据-凭证核对闭环 (cn_account_reconcile)",
-    "version": "20.0.1.1.0",
+    "version": "20.0.1.1.2",
     "author": "Custom (cn_account_reconcile)",
     "category": "Accounting/Localizations",
     "summary": "出入库/收款等业务单据与会计凭证成套核对：单据金额、凭证号、凭证金额与差异穿透核对",
     "description": """
 业务单据-凭证核对闭环（cn_account_reconcile）
-============================================
+=============================================
 
 在 Odoo 原生库存计价凭证（stock_account）与自研收款单、固定资产折旧凭证之上，
 补一张「业务单据 ↔ 会计凭证」成套核对表，解决业务单据与凭证对不上、找不到凭证的问题：

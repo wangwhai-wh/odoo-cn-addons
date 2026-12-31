@@ -1,8 +1,12 @@
 # -*- coding: utf-8 -*-
-from datetime import date
+from datetime import date, datetime, timedelta, timezone
 
 from odoo import api, fields, models
 from odoo.exceptions import UserError
+
+# 服务器时区为 UTC，周期性盘点按中国自然日开单，避免北京时间 00:00-08:00
+# 期间 date.today() 仍停在前一天导致当期单据重复或漏开。
+CN_TZ = timezone(timedelta(hours=8))
 
 COUNT_TYPE_LABEL = {
     'monthly': '月度盘点',
@@ -226,7 +230,7 @@ class CnStockCountPlan(models.Model):
     @api.model
     def _cron_generate_due_plans(self):
         """月/季/半年三类按期开草稿单；当期已存在同类型单则跳过。"""
-        today = date.today()
+        today = datetime.now(CN_TZ).date()
         period = {
             'monthly': (today.replace(day=1),
                         date(today.year + (today.month == 12),

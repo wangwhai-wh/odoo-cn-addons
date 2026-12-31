@@ -1,0 +1,876 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* cn_warehouse_qc
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261217\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-27 03:26+0000\n"
+"PO-Revision-Date: 2026-12-27 03:26+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: cn_warehouse_qc
+#: model:ir.model.fields,field_description:cn_warehouse_qc.field_cn_stock_count_plan__message_needaction
+msgid "Action Needed"
+msgstr "需要处理"
+
+#. module: cn_warehouse_qc
+#: model:ir.model.fields,field_description:cn_warehouse_qc.field_cn_stock_count_plan__message_attachment_count
+msgid "Attachment Count"
+msgstr "附件数量"
+
+#. module: cn_warehouse_qc
+#: model:ir.model.fields,field_description:cn_warehouse_qc.field_cn_quality_transfer_wizard__create_uid
+#: model:ir.model.fields,field_description:cn_warehouse_qc.field_cn_stock_count_line__create_uid
+#: model:ir.model.fields,field_description:cn_warehouse_qc.field_cn_stock_count_plan__create_uid
+#: model:ir.model.fields,field_description:cn_warehouse_qc.field_cn_vendor_return_wizard__create_uid
+msgid "Created by"
+msgstr "创建人"
+
+#. module: cn_warehouse_qc
+#: model:ir.model.fields,field_description:cn_warehouse_qc.field_cn_quality_transfer_wizard__create_date
+#: model:ir.model.fields,field_description:cn_warehouse_qc.field_cn_stock_count_line__create_date
+#: model:ir.model.fields,field_description:cn_warehouse_qc.field_cn_stock_count_plan__create_date
+#: model:ir.model.fields,field_description:cn_warehouse_qc.field_cn_vendor_return_wizard__create_date
+msgid "Created on"
+msgstr "创建时间"
+
+#. module: cn_warehouse_qc
+#: model:ir.model.fields,help:cn_warehouse_qc.field_cn_stock_count_line__uom_id
+msgid "Default unit of measure used for all stock operations."
+msgstr ""
+
+#. module: cn_warehouse_qc
+#: model:ir.model.fields,field_description:cn_warehouse_qc.field_cn_quality_transfer_wizard__display_name
+#: model:ir.model.fields,field_description:cn_warehouse_qc.field_cn_stock_count_line__display_name
+#: model:ir.model.fields,field_description:cn_warehouse_qc.field_cn_stock_count_plan__display_name
+#: model:ir.model.fields,field_description:cn_warehouse_qc.field_cn_vendor_return_wizard__display_name
+#: model:ir.model.fields,field_description:cn_warehouse_qc.field_stock_move__display_name
+msgid "Display Name"
+msgstr "显示名称"
+
+#. module: cn_warehouse_qc
+#: model:ir.model.fields,field_description:cn_warehouse_qc.field_cn_stock_count_plan__message_follower_ids
+msgid "Followers"
+msgstr "关注者"
+
+#. module: cn_warehouse_qc
+#: model:ir.model.fields,field_description:cn_warehouse_qc.field_cn_stock_count_plan__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "关注者（联系人）"
+
+#. module: cn_warehouse_qc
+#: model:ir.model.fields,field_description:cn_warehouse_qc.field_cn_stock_count_plan__has_message
+msgid "Has Message"
+msgstr "有消息"
+
+#. module: cn_warehouse_qc
+#: model:ir.model.fields,field_description:cn_warehouse_qc.field_cn_quality_transfer_wizard__id
+#: model:ir.model.fields,field_description:cn_warehouse_qc.field_cn_stock_count_line__id
+#: model:ir.model.fields,field_description:cn_warehouse_qc.field_cn_stock_count_plan__id
+#: model:ir.model.fields,field_description:cn_warehouse_qc.field_cn_vendor_return_wizard__id
+#: model:ir.model.fields,field_description:cn_warehouse_qc.field_stock_move__id
+msgid "ID"
+msgstr "ID"
+
+#. module: cn_warehouse_qc
+#: model:ir.model.fields,help:cn_warehouse_qc.field_cn_stock_count_plan__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr ""
+
+#. module: cn_warehouse_qc
+#: model:ir.model.fields,help:cn_warehouse_qc.field_cn_stock_count_plan__message_has_error
+#: model:ir.model.fields,help:cn_warehouse_qc.field_cn_stock_count_plan__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr ""
+
+#. module: cn_warehouse_qc
+#: model:ir.model.fields,field_description:cn_warehouse_qc.field_cn_stock_count_plan__message_is_follower
+msgid "Is Follower"
+msgstr "是关注者"
+
+#. module: cn_warehouse_qc
+#: model:ir.model.fields,field_description:cn_warehouse_qc.field_cn_quality_transfer_wizard__write_uid
+#: model:ir.model.fields,field_description:cn_warehouse_qc.field_cn_stock_count_line__write_uid
+#: model:ir.model.fields,field_description:cn_warehouse_qc.field_cn_stock_count_plan__write_uid
+#: model:ir.model.fields,field_description:cn_warehouse_qc.field_cn_vendor_return_wizard__write_uid
+msgid "Last Updated by"
+msgstr "最后更新人"
+
+#. module: cn_warehouse_qc
+#: model:ir.model.fields,field_description:cn_warehouse_qc.field_cn_quality_transfer_wizard__write_date
+#: model:ir.model.fields,field_description:cn_warehouse_qc.field_cn_stock_count_line__write_date
+#: model:ir.model.fields,field_description:cn_warehouse_qc.field_cn_stock_count_plan__write_date
+#: model:ir.model.fields,field_description:cn_warehouse_qc.field_cn_vendor_return_wizard__write_date
+msgid "Last Updated on"
+msgstr "最后更新时间"
+
+#. module: cn_warehouse_qc
+#: model:ir.model.fields,field_description:cn_warehouse_qc.field_cn_stock_count_plan__message_has_error
+msgid "Message Delivery error"
+msgstr "消息发送失败"
+
+#. module: cn_warehouse_qc
+#: model:ir.model.fields,field_description:cn_warehouse_qc.field_cn_stock_count_plan__message_ids
+msgid "Messages"
+msgstr "消息"
+
+#. module: cn_warehouse_qc
+#: model:ir.model.fields,field_description:cn_warehouse_qc.field_cn_stock_count_plan__message_needaction_counter
+msgid "Number of Actions"
+msgstr "操作数量"
+
+#. module: cn_warehouse_qc
+#: model:ir.model.fields,field_description:cn_warehouse_qc.field_cn_stock_count_plan__message_has_error_counter
+msgid "Number of errors"
+msgstr "错误数量"
+
+#. module: cn_warehouse_qc
+#: model:ir.model.fields,help:cn_warehouse_qc.field_cn_stock_count_plan__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "需要处理的消息数量"
+
+#. module: cn_warehouse_qc
+#: model:ir.model.fields,help:cn_warehouse_qc.field_cn_stock_count_plan__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "发送失败的消息数量"
+
+#. module: cn_warehouse_qc
+#: model:ir.model.fields,field_description:cn_warehouse_qc.field_cn_stock_count_plan__rating_ids
+msgid "Ratings"
+msgstr "评分"
+
+#. module: cn_warehouse_qc
+#: model:ir.model.fields,field_description:cn_warehouse_qc.field_cn_stock_count_plan__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "短信发送失败"
+
+#. module: cn_warehouse_qc
+#: model:ir.model,name:cn_warehouse_qc.model_stock_move
+msgid "Stock Move"
+msgstr "库存移动"
+
+#. module: cn_warehouse_qc
+#: model:ir.actions.act_window,name:cn_warehouse_qc.action_cn_vendor_return
+#: model:ir.ui.menu,name:cn_warehouse_qc.menu_cn_vendor_return
+msgid "不合格品退供应商"
+msgstr "不合格品退供应商"
+
+#. module: cn_warehouse_qc
+#: model:ir.model,name:cn_warehouse_qc.model_cn_vendor_return_wizard
+#: model_terms:ir.ui.view,arch_db:cn_warehouse_qc.view_cn_vendor_return_form
+msgid "不合格品退回供应商"
+msgstr "不合格品退回供应商"
+
+#. module: cn_warehouse_qc
+#: model:ir.model.fields,field_description:cn_warehouse_qc.field_cn_quality_transfer_wizard__reason
+msgid "不良原因"
+msgstr "不良原因"
+
+#. module: cn_warehouse_qc
+#: model:stock.picking.type,name:cn_warehouse_qc.pt_nc_int
+msgid "不良品仓：内部调拨"
+msgstr "不良品仓：内部调拨"
+
+#. module: cn_warehouse_qc
+#: model:stock.picking.type,name:cn_warehouse_qc.pt_nc_in
+msgid "不良品仓：收货"
+msgstr "不良品仓：收货"
+
+#. module: cn_warehouse_qc
+#: model:stock.picking.type,name:cn_warehouse_qc.pt_nc_return
+msgid "不良品仓：退供应商"
+msgstr "不良品仓：退供应商"
+
+#. module: cn_warehouse_qc
+#: model:ir.actions.act_window,name:cn_warehouse_qc.action_cn_quality_transfer
+#: model:ir.model,name:cn_warehouse_qc.model_cn_quality_transfer_wizard
+#: model:ir.ui.menu,name:cn_warehouse_qc.menu_cn_quality_transfer
+#: model_terms:ir.ui.view,arch_db:cn_warehouse_qc.view_cn_quality_transfer_form
+msgid "不良品转库"
+msgstr "不良品转库"
+
+#. module: cn_warehouse_qc
+#: model:ir.model.fields.selection,name:cn_warehouse_qc.selection__cn_stock_count_line__diff_reason__lost
+msgid "丢失/被盗"
+msgstr "丢失/被盗"
+
+#. module: cn_warehouse_qc
+#: model:ir.model.fields.selection,name:cn_warehouse_qc.selection__cn_stock_count_plan__count_type__ad_hoc
+msgid "临时盘点"
+msgstr "临时盘点"
+
+#. module: cn_warehouse_qc
+#: model:ir.model.fields,field_description:cn_warehouse_qc.field_cn_quality_transfer_wizard__product_id
+#: model:ir.model.fields,field_description:cn_warehouse_qc.field_cn_stock_count_line__product_id
+#: model:ir.model.fields,field_description:cn_warehouse_qc.field_cn_vendor_return_wizard__product_id
+#: model_terms:ir.ui.view,arch_db:cn_warehouse_qc.view_cn_count_line_search
+#: model_terms:ir.ui.view,arch_db:cn_warehouse_qc.view_cn_scrap_search
+msgid "产品"
+msgstr "产品"
+
+#. module: cn_warehouse_qc
+#: model_terms:ir.ui.view,arch_db:cn_warehouse_qc.view_cn_count_line_search
+msgid "仅差异行"
+msgstr "仅差异行"
+
+#. module: cn_warehouse_qc
+#: model:ir.module.module,shortdesc:base.module_cn_warehouse_qc
+msgid "仓储盘点与不良品管理 (cn_warehouse_qc)"
+msgstr "仓储盘点与不良品管理 (cn_warehouse_qc)"
+
+#. module: cn_warehouse_qc
+#: model:ir.actions.server,name:cn_warehouse_qc.cron_cn_count_plan_ir_actions_server
+msgid "仓储盘点：按月 / 季 / 半年自动开当期盘点单"
+msgstr "仓储盘点：按月 / 季 / 半年自动开当期盘点单"
+
+#. module: cn_warehouse_qc
+#: model:ir.model,name:cn_warehouse_qc.model_cn_stock_count_plan
+msgid "仓库盘点计划"
+msgstr "仓库盘点计划"
+
+#. module: cn_warehouse_qc
+#: model:ir.model.fields,field_description:cn_warehouse_qc.field_cn_vendor_return_wizard__partner_id
+msgid "供应商"
+msgstr "供应商"
+
+#. module: cn_warehouse_qc
+#: model:ir.model.fields.selection,name:cn_warehouse_qc.selection__cn_stock_count_line__diff_reason__unrecorded_in
+msgid "入库未记账"
+msgstr "入库未记账"
+
+#. module: cn_warehouse_qc
+#: model:ir.model.fields.selection,name:cn_warehouse_qc.selection__stock_move__cn_scrap_reason__other
+msgid "其他"
+msgstr "其他"
+
+#. module: cn_warehouse_qc
+#: model:ir.model.fields.selection,name:cn_warehouse_qc.selection__cn_quality_transfer_wizard__reason__other
+#: model:ir.model.fields.selection,name:cn_warehouse_qc.selection__cn_stock_count_line__diff_reason__other
+#: model:ir.model.fields.selection,name:cn_warehouse_qc.selection__cn_vendor_return_wizard__reason__other
+msgid "其他（备注说明）"
+msgstr "其他（备注说明）"
+
+#. module: cn_warehouse_qc
+#: model:ir.model.fields.selection,name:cn_warehouse_qc.selection__cn_stock_count_line__diff_reason__unrecorded_out
+msgid "出库未记账"
+msgstr "出库未记账"
+
+#. module: cn_warehouse_qc
+#: model_terms:ir.ui.view,arch_db:cn_warehouse_qc.view_cn_count_plan_search
+msgid "半年"
+msgstr "半年"
+
+#. module: cn_warehouse_qc
+#: model:ir.model.fields.selection,name:cn_warehouse_qc.selection__cn_stock_count_plan__count_type__half_year
+msgid "半年盘点"
+msgstr "半年盘点"
+
+#. module: cn_warehouse_qc
+#: model:ir.model.fields,field_description:cn_warehouse_qc.field_cn_stock_count_line__uom_id
+msgid "单位"
+msgstr "单位"
+
+#. module: cn_warehouse_qc
+#: model_terms:ir.ui.view,arch_db:cn_warehouse_qc.view_cn_scrap_search
+msgid "原因分类"
+msgstr "原因分类"
+
+#. module: cn_warehouse_qc
+#: model:ir.model.fields,field_description:cn_warehouse_qc.field_cn_vendor_return_wizard__origin
+msgid "原收货单/来源单号"
+msgstr "原收货单/来源单号"
+
+#. module: cn_warehouse_qc
+#: model_terms:ir.ui.view,arch_db:cn_warehouse_qc.view_cn_count_plan_form
+#: model_terms:ir.ui.view,arch_db:cn_warehouse_qc.view_cn_quality_transfer_form
+#: model_terms:ir.ui.view,arch_db:cn_warehouse_qc.view_cn_vendor_return_form
+msgid "取消"
+msgstr "取消"
+
+#. module: cn_warehouse_qc
+#: model:ir.model.fields,field_description:cn_warehouse_qc.field_cn_stock_count_line__remark
+#: model:ir.model.fields,field_description:cn_warehouse_qc.field_cn_vendor_return_wizard__note
+msgid "备注"
+msgstr "备注"
+
+#. module: cn_warehouse_qc
+#: model:ir.model.fields,field_description:cn_warehouse_qc.field_cn_stock_count_plan__reviewer_id
+msgid "复核人"
+msgstr "复核人"
+
+#. module: cn_warehouse_qc
+#: model:ir.model.fields,field_description:cn_warehouse_qc.field_cn_stock_count_line__review_diff_qty
+msgid "复核差异"
+msgstr "复核差异"
+
+#. module: cn_warehouse_qc
+#: model:ir.model.fields,field_description:cn_warehouse_qc.field_cn_stock_count_line__review_qty
+msgid "复核数量"
+msgstr "复核数量"
+
+#. module: cn_warehouse_qc
+#: model:ir.model.fields,field_description:cn_warehouse_qc.field_cn_stock_count_plan__review_date
+msgid "复核时间"
+msgstr "复核时间"
+
+#. module: cn_warehouse_qc
+#: model:ir.model.fields.selection,name:cn_warehouse_qc.selection__cn_stock_count_plan__state__recheck
+msgid "复核退回"
+msgstr "复核退回"
+
+#. module: cn_warehouse_qc
+#: model_terms:ir.ui.view,arch_db:cn_warehouse_qc.view_cn_count_plan_form
+msgid "复核退回重盘"
+msgstr "复核退回重盘"
+
+#. module: cn_warehouse_qc
+#: model_terms:ir.ui.view,arch_db:cn_warehouse_qc.view_cn_count_plan_form
+msgid "复核通过并调账"
+msgstr "复核通过并调账"
+
+#. module: cn_warehouse_qc
+#: model:ir.model.fields.selection,name:cn_warehouse_qc.selection__cn_quality_transfer_wizard__reason__appearance
+#: model:ir.model.fields.selection,name:cn_warehouse_qc.selection__cn_vendor_return_wizard__reason__appearance
+msgid "外观残次"
+msgstr "外观残次"
+
+#. module: cn_warehouse_qc
+#: model_terms:ir.ui.view,arch_db:cn_warehouse_qc.view_cn_count_plan_search
+msgid "季度"
+msgstr "季度"
+
+#. module: cn_warehouse_qc
+#: model:ir.model.fields.selection,name:cn_warehouse_qc.selection__cn_stock_count_plan__count_type__quarterly
+msgid "季度盘点"
+msgstr "季度盘点"
+
+#. module: cn_warehouse_qc
+#: model_terms:ir.ui.view,arch_db:cn_warehouse_qc.view_cn_scrap_form
+msgid "实报废数量"
+msgstr "实报废数量"
+
+#. module: cn_warehouse_qc
+#: model:ir.model.fields,field_description:cn_warehouse_qc.field_stock_move__cn_scrap_approved_date
+msgid "审批时间"
+msgstr "审批时间"
+
+#. module: cn_warehouse_qc
+#: model_terms:ir.ui.view,arch_db:cn_warehouse_qc.view_cn_scrap_form
+msgid "审批通过"
+msgstr "审批通过"
+
+#. module: cn_warehouse_qc
+#: model:ir.model.fields.selection,name:cn_warehouse_qc.selection__cn_quality_transfer_wizard__reason__dimension
+#: model:ir.model.fields.selection,name:cn_warehouse_qc.selection__cn_vendor_return_wizard__reason__dimension
+msgid "尺寸超差"
+msgstr "尺寸超差"
+
+#. module: cn_warehouse_qc
+#: model:ir.model.fields.selection,name:cn_warehouse_qc.selection__stock_move__cn_scrap_reason__process
+msgid "工艺/加工报废"
+msgstr "工艺/加工报废"
+
+#. module: cn_warehouse_qc
+#: model:ir.model.fields,field_description:cn_warehouse_qc.field_cn_stock_count_line__diff_reason
+#: model_terms:ir.ui.view,arch_db:cn_warehouse_qc.view_cn_count_line_search
+msgid "差异原因"
+msgstr "差异原因"
+
+#. module: cn_warehouse_qc
+#: model:ir.model.fields,field_description:cn_warehouse_qc.field_cn_stock_count_plan__diff_count
+msgid "差异行数"
+msgstr "差异行数"
+
+#. module: cn_warehouse_qc
+#: model:ir.model.fields,field_description:cn_warehouse_qc.field_cn_stock_count_line__diff_amount
+#: model:ir.model.fields,field_description:cn_warehouse_qc.field_cn_stock_count_plan__diff_amount
+msgid "差异金额"
+msgstr "差异金额"
+
+#. module: cn_warehouse_qc
+#: model_terms:ir.ui.view,arch_db:cn_warehouse_qc.view_cn_count_plan_list
+msgid "差异金额合计"
+msgstr "差异金额合计"
+
+#. module: cn_warehouse_qc
+#: model:ir.model.fields.selection,name:cn_warehouse_qc.selection__cn_stock_count_plan__state__cancel
+msgid "已取消"
+msgstr "已取消"
+
+#. module: cn_warehouse_qc
+#: model:ir.model.fields.selection,name:cn_warehouse_qc.selection__cn_stock_count_plan__state__done
+msgid "已复核"
+msgstr "已复核"
+
+#. module: cn_warehouse_qc
+#: model_terms:ir.ui.view,arch_db:cn_warehouse_qc.view_cn_scrap_search
+msgid "已报废"
+msgstr "已报废"
+
+#. module: cn_warehouse_qc
+#: model:ir.model.fields,field_description:cn_warehouse_qc.field_cn_stock_count_line__location_id
+#: model_terms:ir.ui.view,arch_db:cn_warehouse_qc.view_cn_count_line_search
+#: model_terms:ir.ui.view,arch_db:cn_warehouse_qc.view_cn_scrap_search
+msgid "库位"
+msgstr "库位"
+
+#. module: cn_warehouse_qc
+#: model:ir.model.fields.selection,name:cn_warehouse_qc.selection__cn_stock_count_line__diff_reason__misplace
+msgid "库位放错"
+msgstr "库位放错"
+
+#. module: cn_warehouse_qc
+#: model_terms:ir.ui.view,arch_db:cn_warehouse_qc.view_cn_count_plan_search
+msgid "待处理"
+msgstr "待处理"
+
+#. module: cn_warehouse_qc
+#: model:ir.model.fields.selection,name:cn_warehouse_qc.selection__cn_stock_count_plan__state__review
+msgid "待复核"
+msgstr "待复核"
+
+#. module: cn_warehouse_qc
+#: model_terms:ir.ui.view,arch_db:cn_warehouse_qc.view_cn_scrap_search
+msgid "待审批"
+msgstr "待审批"
+
+#. module: cn_warehouse_qc
+#: model_terms:ir.ui.view,arch_db:cn_warehouse_qc.view_cn_count_plan_search
+msgid "待我复核"
+msgstr "待我复核"
+
+#. module: cn_warehouse_qc
+#: model:ir.model.fields,field_description:cn_warehouse_qc.field_cn_quality_transfer_wizard__note
+msgid "情况说明"
+msgstr "情况说明"
+
+#. module: cn_warehouse_qc
+#: model:ir.model.fields,field_description:cn_warehouse_qc.field_cn_quality_transfer_wizard__lot_id
+#: model:ir.model.fields,field_description:cn_warehouse_qc.field_cn_stock_count_line__lot_id
+#: model:ir.model.fields,field_description:cn_warehouse_qc.field_cn_vendor_return_wizard__lot_id
+msgid "批次/序列号"
+msgstr "批次/序列号"
+
+#. module: cn_warehouse_qc
+#: model_terms:ir.ui.view,arch_db:cn_warehouse_qc.view_cn_quality_transfer_form
+msgid "把判为残次 / 不合格的料从原库位转入不良品仓，登记不良原因，进入待处置流程。"
+msgstr "把判为残次 / 不合格的料从原库位转入不良品仓，登记不良原因，进入待处置流程。"
+
+#. module: cn_warehouse_qc
+#: model:ir.actions.act_window,name:cn_warehouse_qc.action_cn_scrap
+#: model:ir.ui.menu,name:cn_warehouse_qc.menu_cn_scrap
+#: model_terms:ir.ui.view,arch_db:cn_warehouse_qc.view_cn_scrap_form
+#: model_terms:ir.ui.view,arch_db:cn_warehouse_qc.view_cn_scrap_list
+#: model_terms:ir.ui.view,arch_db:cn_warehouse_qc.view_cn_scrap_search
+msgid "报废单"
+msgstr "报废单"
+
+#. module: cn_warehouse_qc
+#: model:ir.model.fields,field_description:cn_warehouse_qc.field_stock_move__cn_scrap_ref
+msgid "报废单号"
+msgstr "报废单号"
+
+#. module: cn_warehouse_qc
+#: model:ir.model.fields,field_description:cn_warehouse_qc.field_stock_move__cn_scrap_reason
+msgid "报废原因分类"
+msgstr "报废原因分类"
+
+#. module: cn_warehouse_qc
+#: model_terms:ir.ui.view,arch_db:cn_warehouse_qc.view_cn_scrap_form
+msgid "报废去向"
+msgstr "报废去向"
+
+#. module: cn_warehouse_qc
+#: model_terms:ir.ui.view,arch_db:cn_warehouse_qc.view_cn_scrap_form
+msgid "报废基本信息"
+msgstr "报废基本信息"
+
+#. module: cn_warehouse_qc
+#: model:ir.model.fields,field_description:cn_warehouse_qc.field_stock_move__cn_scrap_approver_id
+msgid "报废审批人"
+msgstr "报废审批人"
+
+#. module: cn_warehouse_qc
+#: model:ir.model.fields,field_description:cn_warehouse_qc.field_stock_move__cn_scrap_approved
+msgid "报废已审批"
+msgstr "报废已审批"
+
+#. module: cn_warehouse_qc
+#: model_terms:ir.ui.view,arch_db:cn_warehouse_qc.view_cn_scrap_list
+msgid "报废库位"
+msgstr "报废库位"
+
+#. module: cn_warehouse_qc
+#: model_terms:ir.actions.act_window,help:cn_warehouse_qc.action_cn_scrap
+msgid "报废必须填「报废原因分类」并由审批人审批，未审批不能扣减库存。"
+msgstr "报废必须填「报废原因分类」并由审批人审批，未审批不能扣减库存。"
+
+#. module: cn_warehouse_qc
+#: model:ir.model.fields,field_description:cn_warehouse_qc.field_stock_move__cn_scrap_note
+msgid "报废情况说明"
+msgstr "报废情况说明"
+
+#. module: cn_warehouse_qc
+#: model:ir.model.fields,field_description:cn_warehouse_qc.field_stock_move__cn_scrap_cost
+msgid "报废成本"
+msgstr "报废成本"
+
+#. module: cn_warehouse_qc
+#: model_terms:ir.ui.view,arch_db:cn_warehouse_qc.view_cn_scrap_list
+msgid "报废成本合计"
+msgstr "报废成本合计"
+
+#. module: cn_warehouse_qc
+#: model_terms:ir.ui.view,arch_db:cn_warehouse_qc.view_cn_scrap_list
+msgid "报废数量"
+msgstr "报废数量"
+
+#. module: cn_warehouse_qc
+#: model_terms:ir.ui.view,arch_db:cn_warehouse_qc.view_cn_scrap_form
+msgid "报废来源库位"
+msgstr "报废来源库位"
+
+#. module: cn_warehouse_qc
+#: model:ir.actions.act_window,name:cn_warehouse_qc.action_cn_scrap_graph
+#: model:ir.ui.menu,name:cn_warehouse_qc.menu_cn_scrap_graph
+#: model_terms:ir.ui.view,arch_db:cn_warehouse_qc.view_cn_scrap_graph
+msgid "报废趋势"
+msgstr "报废趋势"
+
+#. module: cn_warehouse_qc
+#: model_terms:ir.ui.view,arch_db:cn_warehouse_qc.view_cn_scrap_form
+msgid "报废追溯"
+msgstr "报废追溯"
+
+#. module: cn_warehouse_qc
+#: model:ir.actions.act_window,name:cn_warehouse_qc.action_cn_scrap_pivot
+#: model:ir.ui.menu,name:cn_warehouse_qc.menu_cn_scrap_pivot
+#: model_terms:ir.ui.view,arch_db:cn_warehouse_qc.view_cn_scrap_pivot
+msgid "报废追踪"
+msgstr "报废追踪"
+
+#. module: cn_warehouse_qc
+#: model:ir.model.fields,field_description:cn_warehouse_qc.field_cn_stock_count_plan__location_ids
+msgid "指定库位"
+msgstr "指定库位"
+
+#. module: cn_warehouse_qc
+#: model_terms:ir.ui.view,arch_db:cn_warehouse_qc.view_cn_vendor_return_form
+msgid "按批次 / 数量开退货单：从「退货待发」出库到供应商，带不良原因与原收货单号，便于索赔对账。"
+msgstr "按批次 / 数量开退货单：从「退货待发」出库到供应商，带不良原因与原收货单号，便于索赔对账。"
+
+#. module: cn_warehouse_qc
+#: model:ir.model.fields.selection,name:cn_warehouse_qc.selection__stock_move__cn_scrap_reason__damaged
+msgid "损坏报废"
+msgstr "损坏报废"
+
+#. module: cn_warehouse_qc
+#: model_terms:ir.ui.view,arch_db:cn_warehouse_qc.view_cn_count_plan_form
+msgid "提交复核"
+msgstr "提交复核"
+
+#. module: cn_warehouse_qc
+#: model:ir.model.fields,field_description:cn_warehouse_qc.field_cn_quality_transfer_wizard__qty
+msgid "数量"
+msgstr "数量"
+
+#. module: cn_warehouse_qc
+#: model_terms:ir.actions.act_window,help:cn_warehouse_qc.action_cn_count_plan
+msgid "新建一张盘点单"
+msgstr "新建一张盘点单"
+
+#. module: cn_warehouse_qc
+#: model_terms:ir.ui.view,arch_db:cn_warehouse_qc.view_cn_scrap_form
+#: model_terms:ir.ui.view,arch_db:cn_warehouse_qc.view_cn_scrap_list
+msgid "日期"
+msgstr "日期"
+
+#. module: cn_warehouse_qc
+#: model:ir.model.fields,field_description:cn_warehouse_qc.field_cn_stock_count_plan__line_count
+msgid "明细行数"
+msgstr "明细行数"
+
+#. module: cn_warehouse_qc
+#: model_terms:ir.ui.view,arch_db:cn_warehouse_qc.view_cn_count_plan_search
+msgid "月度"
+msgstr "月度"
+
+#. module: cn_warehouse_qc
+#: model:ir.module.module,summary:base.module_cn_warehouse_qc
+msgid "月度/季度/半年盘点计划 + 人工复核校验 + 不良品仓转库 + 不合格品退回供应商 + 报废审批与追踪"
+msgstr "月度/季度/半年盘点计划 + 人工复核校验 + 不良品仓转库 + 不合格品退回供应商 + 报废审批与追踪"
+
+#. module: cn_warehouse_qc
+#: model:ir.model.fields.selection,name:cn_warehouse_qc.selection__cn_stock_count_plan__count_type__monthly
+msgid "月度盘点"
+msgstr "月度盘点"
+
+#. module: cn_warehouse_qc
+#: model_terms:ir.ui.view,arch_db:cn_warehouse_qc.view_cn_count_plan_search
+msgid "有差异"
+msgstr "有差异"
+
+#. module: cn_warehouse_qc
+#: model_terms:ir.ui.view,arch_db:cn_warehouse_qc.view_cn_scrap_search
+msgid "本月"
+msgstr "本月"
+
+#. module: cn_warehouse_qc
+#: model:ir.model.fields.selection,name:cn_warehouse_qc.selection__cn_quality_transfer_wizard__reason__material
+#: model:ir.model.fields.selection,name:cn_warehouse_qc.selection__cn_vendor_return_wizard__reason__material
+msgid "材质不符"
+msgstr "材质不符"
+
+#. module: cn_warehouse_qc
+#: model:ir.model.fields.selection,name:cn_warehouse_qc.selection__cn_quality_transfer_wizard__reason__incoming
+#: model:ir.model.fields.selection,name:cn_warehouse_qc.selection__cn_vendor_return_wizard__reason__incoming
+msgid "来料不合格"
+msgstr "来料不合格"
+
+#. module: cn_warehouse_qc
+#: model:ir.model.fields,field_description:cn_warehouse_qc.field_cn_quality_transfer_wizard__src_location_id
+msgid "来源库位"
+msgstr "来源库位"
+
+#. module: cn_warehouse_qc
+#: model:ir.model.fields.selection,name:cn_warehouse_qc.selection__stock_move__cn_scrap_reason__defective
+msgid "残次报废"
+msgstr "残次报废"
+
+#. module: cn_warehouse_qc
+#: model:ir.model.fields.selection,name:cn_warehouse_qc.selection__cn_stock_count_line__diff_reason__count_error
+msgid "点数错误"
+msgstr "点数错误"
+
+#. module: cn_warehouse_qc
+#: model:ir.model.fields,field_description:cn_warehouse_qc.field_cn_stock_count_plan__state
+#: model_terms:ir.ui.view,arch_db:cn_warehouse_qc.view_cn_count_plan_search
+msgid "状态"
+msgstr "状态"
+
+#. module: cn_warehouse_qc
+#: model:ir.model.fields,field_description:cn_warehouse_qc.field_cn_vendor_return_wizard__auto_validate
+msgid "生成后直接确认出库"
+msgstr "生成后直接确认出库"
+
+#. module: cn_warehouse_qc
+#: model_terms:ir.ui.view,arch_db:cn_warehouse_qc.view_cn_quality_transfer_form
+msgid "生成并确认转库"
+msgstr "生成并确认转库"
+
+#. module: cn_warehouse_qc
+#: model_terms:ir.ui.view,arch_db:cn_warehouse_qc.view_cn_count_plan_form
+msgid "生成盘点明细"
+msgstr "生成盘点明细"
+
+#. module: cn_warehouse_qc
+#: model_terms:ir.ui.view,arch_db:cn_warehouse_qc.view_cn_vendor_return_form
+msgid "生成退货单"
+msgstr "生成退货单"
+
+#. module: cn_warehouse_qc
+#: model_terms:ir.ui.view,arch_db:cn_warehouse_qc.view_cn_scrap_form
+msgid "申请报废数量"
+msgstr "申请报废数量"
+
+#. module: cn_warehouse_qc
+#: model_terms:ir.ui.view,arch_db:cn_warehouse_qc.view_cn_count_plan_form
+msgid "留空 = 所选仓库下全部内部库位"
+msgstr "留空 = 所选仓库下全部内部库位"
+
+#. module: cn_warehouse_qc
+#: model:ir.model.fields,help:cn_warehouse_qc.field_cn_stock_count_plan__location_ids
+msgid "留空则盘所选仓库下全部内部库位；填写后只盘这些库位"
+msgstr "留空则盘所选仓库下全部内部库位；填写后只盘这些库位"
+
+#. module: cn_warehouse_qc
+#: model_terms:ir.actions.act_window,help:cn_warehouse_qc.action_cn_scrap
+msgid "登记一张报废单"
+msgstr "登记一张报废单"
+
+#. module: cn_warehouse_qc
+#: model:ir.model.fields.selection,name:cn_warehouse_qc.selection__stock_move__cn_scrap_reason__count
+msgid "盘亏转报废"
+msgstr "盘亏转报废"
+
+#. module: cn_warehouse_qc
+#: model:ir.ui.menu,name:cn_warehouse_qc.menu_cn_wms_root
+msgid "盘点与不良品"
+msgstr "盘点与不良品"
+
+#. module: cn_warehouse_qc
+#: model:ir.model.fields.selection,name:cn_warehouse_qc.selection__cn_stock_count_plan__state__counting
+msgid "盘点中"
+msgstr "盘点中"
+
+#. module: cn_warehouse_qc
+#: model:ir.model.fields,field_description:cn_warehouse_qc.field_cn_stock_count_plan__counter_id
+#: model_terms:ir.ui.view,arch_db:cn_warehouse_qc.view_cn_count_plan_search
+msgid "盘点人"
+msgstr "盘点人"
+
+#. module: cn_warehouse_qc
+#: model:ir.model.fields,field_description:cn_warehouse_qc.field_cn_stock_count_plan__warehouse_ids
+msgid "盘点仓库"
+msgstr "盘点仓库"
+
+#. module: cn_warehouse_qc
+#: model:ir.model.fields,field_description:cn_warehouse_qc.field_cn_stock_count_line__plan_id
+#: model_terms:ir.ui.view,arch_db:cn_warehouse_qc.view_cn_count_plan_form
+msgid "盘点单"
+msgstr "盘点单"
+
+#. module: cn_warehouse_qc
+#: model:ir.model.fields,field_description:cn_warehouse_qc.field_cn_stock_count_plan__name
+msgid "盘点单号"
+msgstr "盘点单号"
+
+#. module: cn_warehouse_qc
+#: model:ir.model.fields,field_description:cn_warehouse_qc.field_cn_stock_count_line__diff_qty
+msgid "盘点差异"
+msgstr "盘点差异"
+
+#. module: cn_warehouse_qc
+#: model:ir.actions.act_window,name:cn_warehouse_qc.action_cn_count_line
+#: model:ir.ui.menu,name:cn_warehouse_qc.menu_cn_count_line
+#: model_terms:ir.ui.view,arch_db:cn_warehouse_qc.view_cn_count_line_pivot
+msgid "盘点差异分析"
+msgstr "盘点差异分析"
+
+#. module: cn_warehouse_qc
+#: model:ir.model.fields,field_description:cn_warehouse_qc.field_cn_stock_count_line__counted_qty
+msgid "盘点数量"
+msgstr "盘点数量"
+
+#. module: cn_warehouse_qc
+#: model:ir.model,name:cn_warehouse_qc.model_cn_stock_count_line
+#: model:ir.model.fields,field_description:cn_warehouse_qc.field_cn_stock_count_plan__line_ids
+#: model_terms:ir.ui.view,arch_db:cn_warehouse_qc.view_cn_count_line_list
+#: model_terms:ir.ui.view,arch_db:cn_warehouse_qc.view_cn_count_line_search
+#: model_terms:ir.ui.view,arch_db:cn_warehouse_qc.view_cn_count_plan_form
+msgid "盘点明细"
+msgstr "盘点明细"
+
+#. module: cn_warehouse_qc
+#: model:ir.model.fields,field_description:cn_warehouse_qc.field_cn_stock_count_plan__date_end
+msgid "盘点期间止"
+msgstr "盘点期间止"
+
+#. module: cn_warehouse_qc
+#: model:ir.model.fields,field_description:cn_warehouse_qc.field_cn_stock_count_plan__date_start
+msgid "盘点期间起"
+msgstr "盘点期间起"
+
+#. module: cn_warehouse_qc
+#: model:ir.model.fields,field_description:cn_warehouse_qc.field_cn_stock_count_plan__count_type
+#: model_terms:ir.ui.view,arch_db:cn_warehouse_qc.view_cn_count_plan_search
+msgid "盘点类型"
+msgstr "盘点类型"
+
+#. module: cn_warehouse_qc
+#: model_terms:ir.ui.view,arch_db:cn_warehouse_qc.view_cn_count_plan_form
+msgid "盘点范围说明、抽盘比例、异常情况等"
+msgstr "盘点范围说明、抽盘比例、异常情况等"
+
+#. module: cn_warehouse_qc
+#: model:ir.actions.act_window,name:cn_warehouse_qc.action_cn_count_plan
+#: model:ir.ui.menu,name:cn_warehouse_qc.menu_cn_count_plan
+#: model_terms:ir.ui.view,arch_db:cn_warehouse_qc.view_cn_count_plan_list
+#: model_terms:ir.ui.view,arch_db:cn_warehouse_qc.view_cn_count_plan_search
+msgid "盘点计划"
+msgstr "盘点计划"
+
+#. module: cn_warehouse_qc
+#: model:ir.model.fields.selection,name:cn_warehouse_qc.selection__cn_stock_count_line__diff_reason__damaged
+msgid "破损/残次"
+msgstr "破损/残次"
+
+#. module: cn_warehouse_qc
+#: model_terms:ir.ui.view,arch_db:cn_warehouse_qc.view_cn_scrap_form
+msgid "确认完工扣库存"
+msgstr "确认完工扣库存"
+
+#. module: cn_warehouse_qc
+#: model:ir.model.fields.selection,name:cn_warehouse_qc.selection__cn_stock_count_plan__state__draft
+msgid "草稿"
+msgstr "草稿"
+
+#. module: cn_warehouse_qc
+#: model:ir.model.fields.selection,name:cn_warehouse_qc.selection__cn_quality_transfer_wizard__reason__assembly
+#: model:ir.model.fields.selection,name:cn_warehouse_qc.selection__cn_vendor_return_wizard__reason__assembly
+msgid "装配/加工损坏"
+msgstr "装配/加工损坏"
+
+#. module: cn_warehouse_qc
+#: model:ir.model.fields,field_description:cn_warehouse_qc.field_cn_stock_count_plan__note
+#: model_terms:ir.ui.view,arch_db:cn_warehouse_qc.view_cn_count_plan_form
+msgid "说明"
+msgstr "说明"
+
+#. module: cn_warehouse_qc
+#: model:ir.model.fields.selection,name:cn_warehouse_qc.selection__cn_stock_count_line__diff_reason__none
+msgid "账实相符"
+msgstr "账实相符"
+
+#. module: cn_warehouse_qc
+#: model:ir.model.fields,field_description:cn_warehouse_qc.field_cn_stock_count_line__theoretical_qty
+msgid "账面数量"
+msgstr "账面数量"
+
+#. module: cn_warehouse_qc
+#: model:ir.model.fields,field_description:cn_warehouse_qc.field_cn_quality_transfer_wizard__dest_location_id
+msgid "转入库位"
+msgstr "转入库位"
+
+#. module: cn_warehouse_qc
+#: model:ir.model.fields,field_description:cn_warehouse_qc.field_cn_quality_transfer_wizard__picking_id
+msgid "转库单"
+msgstr "转库单"
+
+#. module: cn_warehouse_qc
+#: model:ir.model.fields.selection,name:cn_warehouse_qc.selection__cn_quality_transfer_wizard__reason__expired
+#: model:ir.model.fields.selection,name:cn_warehouse_qc.selection__cn_vendor_return_wizard__reason__expired
+msgid "过期失效"
+msgstr "过期失效"
+
+#. module: cn_warehouse_qc
+#: model:ir.model.fields.selection,name:cn_warehouse_qc.selection__stock_move__cn_scrap_reason__expired
+msgid "过期报废"
+msgstr "过期报废"
+
+#. module: cn_warehouse_qc
+#: model:ir.model.fields,field_description:cn_warehouse_qc.field_cn_vendor_return_wizard__src_location_id
+msgid "退货出库库位"
+msgstr "退货出库库位"
+
+#. module: cn_warehouse_qc
+#: model:ir.model.fields,field_description:cn_warehouse_qc.field_cn_vendor_return_wizard__picking_id
+msgid "退货单"
+msgstr "退货单"
+
+#. module: cn_warehouse_qc
+#: model:ir.model.fields,field_description:cn_warehouse_qc.field_cn_vendor_return_wizard__reason
+msgid "退货原因"
+msgstr "退货原因"
+
+#. module: cn_warehouse_qc
+#: model:ir.model.fields,field_description:cn_warehouse_qc.field_cn_vendor_return_wizard__qty
+msgid "退货数量"
+msgstr "退货数量"
+
+#. module: cn_warehouse_qc
+#: model_terms:ir.actions.act_window,help:cn_warehouse_qc.action_cn_count_plan
+msgid "选盘点类型（月/季/半年）与仓库，生成账面明细后录入实盘数，提交复核；复核通过才落库存调整。"
+msgstr "选盘点类型（月/季/半年）与仓库，生成账面明细后录入实盘数，提交复核；复核通过才落库存调整。"
+
+#. module: cn_warehouse_qc
+#: model_terms:ir.ui.view,arch_db:cn_warehouse_qc.view_cn_count_plan_form
+msgid "重置草稿"
+msgstr "重置草稿"

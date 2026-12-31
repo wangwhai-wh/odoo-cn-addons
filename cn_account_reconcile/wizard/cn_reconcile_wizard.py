@@ -67,10 +67,10 @@ class CnReconcileWizard(models.TransientModel):
             moves = picking.move_ids
             if not moves:
                 continue
-            doc_amount = sum((m.value or 0.0) for m in moves)
+            doc_amount = sum(abs(m.value or 0.0) for m in moves)
             if abs(doc_amount) < TOLERANCE:
                 doc_amount = sum(
-                    (m.product_uom_qty or 0.0) * (m.price_unit or 0.0) for m in moves)
+                    abs((m.product_uom_qty or 0.0) * (m.price_unit or 0.0)) for m in moves)
             lines = self.env['account.move.line'].search(
                 [('stock_move_id', 'in', moves.ids)] + self._move_domain())
             moves_linked = lines.mapped('move_id')
@@ -89,7 +89,8 @@ class CnReconcileWizard(models.TransientModel):
                 'doc_type': 'stock',
                 'doc_name': picking.name or '',
                 'partner': picking.partner_id.display_name or '',
-                'date': (picking.date_done or fields.Datetime.now()).strftime('%Y-%m-%d'),
+                'date': fields.Datetime.context_timestamp(
+                    self, picking.date_done or fields.Datetime.now()).date().isoformat(),
                 'summary': picking.picking_type_id.name or '',
                 'qty': sum(m.product_uom_qty or 0.0 for m in moves),
                 'doc_amount': doc_amount,
@@ -132,7 +133,8 @@ class CnReconcileWizard(models.TransientModel):
                 'doc_type': 'receipt',
                 'doc_name': rec.name or '',
                 'partner': rec.partner_id.display_name or '',
-                'date': (rec.pay_date or fields.Datetime.now()).strftime('%Y-%m-%d'),
+                'date': fields.Datetime.context_timestamp(
+                    self, rec.pay_date or fields.Datetime.now()).date().isoformat(),
                 'summary': rec.channel_id.name or '',
                 'qty': 1.0,
                 'doc_amount': doc_amount,

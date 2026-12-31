@@ -1,7 +1,11 @@
 # -*- coding: utf-8 -*-
+import logging
+
 from odoo import _, api, fields, models
 from odoo.exceptions import UserError
 from odoo.tools.safe_eval import safe_eval
+
+_logger = logging.getLogger(__name__)
 
 RATE_BUCKETS = ('13', '9', '6', '5', '3', '1', '0', 'OTHER')
 SALE_TYPES = ('out_invoice', 'out_refund', 'out_receipt')
@@ -131,8 +135,11 @@ class CnVatReportWizard(models.TransientModel):
                 total = sum(bases.values())
                 if total and len(bases) == len(taxes):
                     return {tid: v / total for tid, v in bases.items()}
-            except Exception:
-                pass
+            except Exception as exc:  # noqa: BLE001
+                # 分摊算不出来时退回均分（业务上可接受），但必须留痕，
+                # 否则申报表按均分摊出来的税额无从解释。
+                _logger.warning('增值税报表税额分摊失败，改用均分：%s（行 %s，税 %s）',
+                                exc, line.id, taxes.ids)
             return {t.id: 1.0 / len(taxes) for t in taxes}
 
         sales = {b: {'base': 0.0, 'tax': 0.0} for b in RATE_BUCKETS}

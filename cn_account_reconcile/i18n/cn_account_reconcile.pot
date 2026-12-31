@@ -1,0 +1,266 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* cn_account_reconcile
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261217\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-27 03:24+0000\n"
+"PO-Revision-Date: 2026-12-27 03:24+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: cn_account_reconcile
+#: model:ir.module.module,description:base.module_cn_account_reconcile
+msgid ""
+"\n"
+"业务单据-凭证核对闭环（cn_account_reconcile）\n"
+"============================================\n"
+"\n"
+"在 Odoo 原生库存计价凭证（stock_account）与自研收款单、固定资产折旧凭证之上，\n"
+"补一张「业务单据 ↔ 会计凭证」成套核对表，解决业务单据与凭证对不上、找不到凭证的问题：\n"
+"\n"
+"* 库存出入库单：按 stock.move 汇总收发存金额，反查挂在 move 上的会计凭证；\n"
+"* 收款单（cn.payment.receipt）：单据金额与已生成记账凭证核对；\n"
+"* 核对状态：已出凭证且金额一致 / 有凭证金额不符 / 未出凭证 / 草稿凭证；\n"
+"* 差异汇总：单据数、已出凭证数、未出凭证数、金额不符数、收发存合计、凭证合计、差异合计；\n"
+"* 支持按公司、期间、单据类型过滤，凭证号可穿透跳转。\n"
+"\n"
+"口径说明\n"
+"--------\n"
+"* 库存单据金额取 stock.move 估价（value，缺省时按 数量 × 单价）；\n"
+"* 凭证金额取关联凭证借方合计；金额容差 0.01 元视为一致；\n"
+"* 草稿凭证单独标注，不计入「已记账」核对口径；\n"
+"* 固定资产折旧凭证、委外/生产成本凭证在后续成本模块落地后纳入同一视图。\n"
+msgstr ""
+
+#. module: cn_account_reconcile
+#: model_terms:ir.ui.view,arch_db:cn_account_reconcile.report_cn_reconcile
+msgid "/ 不符"
+msgstr ""
+
+#. module: cn_account_reconcile
+#: model_terms:ir.ui.view,arch_db:cn_account_reconcile.report_cn_reconcile
+msgid "/ 未出凭证"
+msgstr ""
+
+#. module: cn_account_reconcile
+#: model_terms:ir.ui.view,arch_db:cn_account_reconcile.report_cn_reconcile
+msgid "/ 草稿"
+msgstr ""
+
+#. module: cn_account_reconcile
+#: model:ir.model.fields,field_description:cn_account_reconcile.field_cn_reconcile_wizard__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: cn_account_reconcile
+#: model:ir.model.fields,field_description:cn_account_reconcile.field_cn_reconcile_wizard__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: cn_account_reconcile
+#: model:ir.model.fields,field_description:cn_account_reconcile.field_cn_reconcile_wizard__currency_id
+msgid "Currency"
+msgstr ""
+
+#. module: cn_account_reconcile
+#: model:ir.model.fields,field_description:cn_account_reconcile.field_cn_reconcile_wizard__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: cn_account_reconcile
+#: model:ir.model.fields,field_description:cn_account_reconcile.field_cn_reconcile_wizard__id
+msgid "ID"
+msgstr ""
+
+#. module: cn_account_reconcile
+#: model:ir.model.fields,field_description:cn_account_reconcile.field_cn_reconcile_wizard__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: cn_account_reconcile
+#: model:ir.model.fields,field_description:cn_account_reconcile.field_cn_reconcile_wizard__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: cn_account_reconcile
+#: model:ir.actions.act_window,name:cn_account_reconcile.action_cn_reconcile_wizard
+#: model_terms:ir.ui.view,arch_db:cn_account_reconcile.view_cn_reconcile_wizard_form
+msgid "业务单据-凭证核对"
+msgstr ""
+
+#. module: cn_account_reconcile
+#: model:ir.model,name:cn_account_reconcile.model_cn_reconcile_wizard
+msgid "业务单据-凭证核对向导"
+msgstr ""
+
+#. module: cn_account_reconcile
+#: model:ir.actions.report,name:cn_account_reconcile.action_report_cn_reconcile
+#: model_terms:ir.ui.view,arch_db:cn_account_reconcile.report_cn_reconcile
+msgid "业务单据-凭证核对表"
+msgstr ""
+
+#. module: cn_account_reconcile
+#: model:ir.module.module,shortdesc:base.module_cn_account_reconcile
+msgid "业务单据-凭证核对闭环 (cn_account_reconcile)"
+msgstr ""
+
+#. module: cn_account_reconcile
+#: model:ir.model.fields.selection,name:cn_account_reconcile.selection__cn_reconcile_wizard__doc_type__all
+msgid "全部"
+msgstr ""
+
+#. module: cn_account_reconcile
+#: model:ir.model.fields,field_description:cn_account_reconcile.field_cn_reconcile_wizard__company_id
+msgid "公司"
+msgstr ""
+
+#. module: cn_account_reconcile
+#: model_terms:ir.ui.view,arch_db:cn_account_reconcile.report_cn_reconcile
+msgid "凭证号"
+msgstr ""
+
+#. module: cn_account_reconcile
+#: model_terms:ir.ui.view,arch_db:cn_account_reconcile.report_cn_reconcile
+msgid "凭证金额"
+msgstr ""
+
+#. module: cn_account_reconcile
+#: model:ir.module.module,summary:base.module_cn_account_reconcile
+msgid "出入库/收款等业务单据与会计凭证成套核对：单据金额、凭证号、凭证金额与差异穿透核对"
+msgstr ""
+
+#. module: cn_account_reconcile
+#: model:ir.model.fields,field_description:cn_account_reconcile.field_cn_reconcile_wizard__include_unposted
+msgid "包含草稿凭证"
+msgstr ""
+
+#. module: cn_account_reconcile
+#: model:ir.ui.menu,name:cn_account_reconcile.menu_cn_reconcile_root
+msgid "单据-凭证核对"
+msgstr ""
+
+#. module: cn_account_reconcile
+#: model:ir.ui.menu,name:cn_account_reconcile.menu_cn_reconcile_report
+msgid "单据-凭证核对表"
+msgstr ""
+
+#. module: cn_account_reconcile
+#: model_terms:ir.ui.view,arch_db:cn_account_reconcile.report_cn_reconcile
+msgid "单据号"
+msgstr ""
+
+#. module: cn_account_reconcile
+#: model:ir.model.fields,field_description:cn_account_reconcile.field_cn_reconcile_wizard__doc_type
+#: model_terms:ir.ui.view,arch_db:cn_account_reconcile.report_cn_reconcile
+msgid "单据类型"
+msgstr ""
+
+#. module: cn_account_reconcile
+#: model_terms:ir.ui.view,arch_db:cn_account_reconcile.report_cn_reconcile
+msgid "单据金额"
+msgstr ""
+
+#. module: cn_account_reconcile
+#: model:ir.model.fields,field_description:cn_account_reconcile.field_cn_reconcile_wizard__info
+msgid "取数说明"
+msgstr ""
+
+#. module: cn_account_reconcile
+#: model_terms:ir.ui.view,arch_db:cn_account_reconcile.view_cn_reconcile_wizard_form
+msgid "取消"
+msgstr ""
+
+#. module: cn_account_reconcile
+#: model_terms:ir.ui.view,arch_db:cn_account_reconcile.report_cn_reconcile
+msgid "合计（单据"
+msgstr ""
+
+#. module: cn_account_reconcile
+#: model_terms:ir.ui.view,arch_db:cn_account_reconcile.report_cn_reconcile
+msgid "差异"
+msgstr ""
+
+#. module: cn_account_reconcile
+#: model:ir.model.fields.selection,name:cn_account_reconcile.selection__cn_reconcile_wizard__doc_type__stock
+msgid "库存出入库"
+msgstr ""
+
+#. module: cn_account_reconcile
+#: model_terms:ir.ui.view,arch_db:cn_account_reconcile.report_cn_reconcile
+msgid "张：一致"
+msgstr ""
+
+#. module: cn_account_reconcile
+#: model_terms:ir.ui.view,arch_db:cn_account_reconcile.report_cn_reconcile
+msgid "往来单位"
+msgstr ""
+
+#. module: cn_account_reconcile
+#: model:ir.model.fields.selection,name:cn_account_reconcile.selection__cn_reconcile_wizard__doc_type__depreciation
+msgid "折旧凭证"
+msgstr ""
+
+#. module: cn_account_reconcile
+#: model_terms:ir.ui.view,arch_db:cn_account_reconcile.report_cn_reconcile
+msgid "摘要"
+msgstr ""
+
+#. module: cn_account_reconcile
+#: model:ir.model.fields.selection,name:cn_account_reconcile.selection__cn_reconcile_wizard__doc_type__receipt
+msgid "收款单"
+msgstr ""
+
+#. module: cn_account_reconcile
+#: model_terms:ir.ui.view,arch_db:cn_account_reconcile.report_cn_reconcile
+msgid "数量"
+msgstr ""
+
+#. module: cn_account_reconcile
+#: model_terms:ir.ui.view,arch_db:cn_account_reconcile.report_cn_reconcile
+msgid "日期"
+msgstr ""
+
+#. module: cn_account_reconcile
+#: model:ir.model.fields,field_description:cn_account_reconcile.field_cn_reconcile_wizard__date_to
+msgid "期间止"
+msgstr ""
+
+#. module: cn_account_reconcile
+#: model:ir.model.fields,field_description:cn_account_reconcile.field_cn_reconcile_wizard__date_from
+msgid "期间起"
+msgstr ""
+
+#. module: cn_account_reconcile
+#. odoo-python
+#: code:addons/cn_account_reconcile/wizard/cn_reconcile_wizard.py:0
+msgid "期间起不能晚于期间止。"
+msgstr ""
+
+#. module: cn_account_reconcile
+#: model_terms:ir.ui.view,arch_db:cn_account_reconcile.report_cn_reconcile
+msgid "核对状态"
+msgstr ""
+
+#. module: cn_account_reconcile
+#: model_terms:ir.ui.view,arch_db:cn_account_reconcile.report_cn_reconcile
+msgid ""
+"注：库存单据金额取 stock.move 估价（缺省按 数量×单价）；凭证金额取关联凭证借方合计；金额容差 0.01 元视为一致。\n"
+"                                草稿凭证单独标注，不计入已记账核对口径；固定资产折旧、委外/生产成本凭证在成本模块落地后纳入本视图。"
+msgstr ""
+
+#. module: cn_account_reconcile
+#: model_terms:ir.ui.view,arch_db:cn_account_reconcile.view_cn_reconcile_wizard_form
+msgid "生成核对表"
+msgstr ""
+
+#. module: cn_account_reconcile
+#: model_terms:ir.ui.view,arch_db:cn_account_reconcile.report_cn_reconcile
+msgid "该期间内没有符合条件的业务单据。"
+msgstr ""

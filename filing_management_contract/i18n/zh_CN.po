@@ -1,0 +1,73 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* filing_management_contract
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261217\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-27 03:26+0000\n"
+"PO-Revision-Date: 2026-12-27 03:26+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: filing_management_contract
+#: model:ir.model.fields,field_description:filing_management_contract.field_filing_record__display_name
+#: model:ir.model.fields,field_description:filing_management_contract.field_purchase_order__display_name
+#: model:ir.model.fields,field_description:filing_management_contract.field_sale_order__display_name
+msgid "Display Name"
+msgstr "显示名称"
+
+#. module: filing_management_contract
+#: model:ir.model.fields,field_description:filing_management_contract.field_filing_record__id
+#: model:ir.model.fields,field_description:filing_management_contract.field_purchase_order__id
+#: model:ir.model.fields,field_description:filing_management_contract.field_sale_order__id
+msgid "ID"
+msgstr "ID"
+
+#. module: filing_management_contract
+#: model:ir.model,name:filing_management_contract.model_purchase_order
+msgid "Purchase Order"
+msgstr "采购订单"
+
+#. module: filing_management_contract
+#: model:ir.model,name:filing_management_contract.model_sale_order
+msgid "Sales Order"
+msgstr "销售订单"
+
+#. module: filing_management_contract
+#: model:ir.model.fields,field_description:filing_management_contract.field_purchase_order__filing_record_ids
+#: model:ir.model.fields,field_description:filing_management_contract.field_sale_order__filing_record_ids
+#: model_terms:ir.ui.view,arch_db:filing_management_contract.view_purchase_order_form_filing
+#: model_terms:ir.ui.view,arch_db:filing_management_contract.view_sale_order_form_filing
+msgid "关联备案"
+msgstr "关联备案"
+
+#. module: filing_management_contract
+#: model:ir.model,name:filing_management_contract.model_filing_record
+msgid "备案台账"
+msgstr "备案台账"
+
+#. module: filing_management_contract
+#: model:ir.module.module,shortdesc:base.module_filing_management_contract
+msgid "备案管理-合同关联"
+msgstr "备案管理-合同关联"
+
+#. module: filing_management_contract
+#: model:ir.module.module,summary:base.module_filing_management_contract
+msgid "把备案台账挂到销售订单与采购订单上"
+msgstr "把备案台账挂到销售订单与采购订单上"
+
+#. module: filing_management_contract
+#: model:ir.model.fields,field_description:filing_management_contract.field_filing_record__purchase_order_id
+msgid "采购合同/订单"
+msgstr "采购合同/订单"
+
+#. module: filing_management_contract
+#: model:ir.model.fields,field_description:filing_management_contract.field_filing_record__sale_order_id
+msgid "销售合同/订单"
+msgstr "销售合同/订单"

@@ -1,0 +1,93 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* filing_management_project
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261217\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-27 03:25+0000\n"
+"PO-Revision-Date: 2026-12-27 03:25+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: filing_management_project
+#: model:ir.module.module,description:base.module_filing_management_project
+msgid ""
+"# 备案管理-项目关联（filing_management_project）\n"
+"\n"
+"把备案台账挂到**项目**上，项目型业务（工程、系统集成、研发立项）可以在项目卡上直接看到相关备案状态。\n"
+"\n"
+"## 功能\n"
+"\n"
+"- `project.project` 表单新增「备案」页签，列出关联备案（编号、类型、外部备案号、状态、有效期、负责人）；\n"
+"- `filing.record` 新增「项目」字段，一份备案可关联一个项目，项目侧汇总显示；\n"
+"- 项目看板/列表可筛「有失效备案」的项目，便于交付前检查资质。\n"
+"\n"
+"## 依赖\n"
+"\n"
+"`filing_management`、`project`。仅字段与视图继承。\n"
+"\n"
+"## 安装\n"
+"\n"
+"```bash\n"
+"sudo -u odoo python3 -m odoo -c /etc/odoo/odoo.conf -d <数据库> -i filing_management_project --stop-after-init\n"
+"```\n"
+"\n"
+"## 使用\n"
+"\n"
+"1. 打开项目 → 「备案」页签 → 添加备案记录；\n"
+"2. 或先在备案台账新建，选好「项目」；\n"
+"3. 备案到期后，项目页签里该行状态会变「已失效」，由 cron 驱动，无需手工改。\n"
+"\n"
+"## 注意\n"
+"\n"
+"- 项目模块的「项目」表单在 Odoo 20 是 `project.edit_project`，若你的项目视图被自定义过，继承可能失效，按升级日志 XPath 提示调整。"
+msgstr ""
+
+#. module: filing_management_project
+#: model:ir.model.fields,field_description:filing_management_project.field_filing_record__display_name
+#: model:ir.model.fields,field_description:filing_management_project.field_project_project__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: filing_management_project
+#: model:ir.model.fields,field_description:filing_management_project.field_filing_record__id
+#: model:ir.model.fields,field_description:filing_management_project.field_project_project__id
+msgid "ID"
+msgstr ""
+
+#. module: filing_management_project
+#: model:ir.model,name:filing_management_project.model_project_project
+msgid "Project"
+msgstr ""
+
+#. module: filing_management_project
+#: model:ir.model.fields,field_description:filing_management_project.field_project_project__filing_record_ids
+#: model_terms:ir.ui.view,arch_db:filing_management_project.view_project_form_filing
+msgid "关联备案"
+msgstr ""
+
+#. module: filing_management_project
+#: model:ir.model.fields,field_description:filing_management_project.field_filing_record__project_id
+msgid "关联项目"
+msgstr ""
+
+#. module: filing_management_project
+#: model:ir.model,name:filing_management_project.model_filing_record
+msgid "备案台账"
+msgstr ""
+
+#. module: filing_management_project
+#: model:ir.module.module,shortdesc:base.module_filing_management_project
+msgid "备案管理-项目关联"
+msgstr ""
+
+#. module: filing_management_project
+#: model:ir.module.module,summary:base.module_filing_management_project
+msgid "把备案台账挂到项目上"
+msgstr ""

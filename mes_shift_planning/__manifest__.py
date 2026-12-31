@@ -1,12 +1,12 @@
 # -*- coding: utf-8 -*-
 {
     "name": "生产计划与排班 (mes_shift_planning)",
-    "version": "20.0.1.0.0",
+    "version": "20.0.1.0.1",
     "category": "Manufacturing/Manufacturing",
     "summary": "班次 → 排班 → 工序计划 → 扫码回写实际：把生产任务排到人、岗位与班次上",
     "description": """
 生产计划与排班
-===============
+==============
 
 把 MES 的 27 道工序任务排到「哪一天、哪个班次、哪个岗位、哪个人」上，并跟踪计划与实际偏差。
 

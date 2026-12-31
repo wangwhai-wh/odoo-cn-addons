@@ -13,8 +13,10 @@ class CnPeriodClose(models.TransientModel):
         [('pl', '结转本期损益到本年利润'), ('year', '年末结转本年利润到利润分配')],
         string='结转类型', default='pl', required=True,
     )
-    date_from = fields.Date(string='开始日期', required=True, default=lambda self: fields.Date.today().replace(day=1))
-    date_to = fields.Date(string='结束日期', required=True, default=fields.Date.today)
+    date_from = fields.Date(string='开始日期', required=True,
+                            default=lambda self: fields.Date.context_today(self).replace(day=1))
+    date_to = fields.Date(string='结束日期', required=True,
+                          default=lambda self: fields.Date.context_today(self))
     journal_id = fields.Many2one('account.journal', string='凭证日记账',
                                  domain=[('type', '=', 'general')])
     line_ids = fields.One2many('cn.period.close.line', 'wizard_id', string='预览', readonly=True)
@@ -174,7 +176,7 @@ class CnPeriodClose(models.TransientModel):
             'cn_voucher_word': '转',
             'line_ids': lines,
         })
-        move.with_context(cn_skip_review=True).action_post()
+        move._cn_post_system()
         return self._open_move(move, '已生成结转损益凭证：%s' % (move.cn_voucher_label or move.name))
 
     def _close_year(self, journal):
@@ -204,7 +206,7 @@ class CnPeriodClose(models.TransientModel):
             'cn_voucher_word': '转',
             'line_ids': lines,
         })
-        move.with_context(cn_skip_review=True).action_post()
+        move._cn_post_system()
         return self._open_move(move, '已生成年度结转凭证：%s' % (move.cn_voucher_label or move.name))
 
     def _open_move(self, move, message):

@@ -1,0 +1,108 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* filing_management_contract
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261217\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-27 03:25+0000\n"
+"PO-Revision-Date: 2026-12-27 03:25+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: filing_management_contract
+#: model:ir.module.module,description:base.module_filing_management_contract
+msgid ""
+"# 备案管理-合同关联（filing_management_contract）\n"
+"\n"
+"把备案台账挂到**销售订单**与**采购订单**上，接线员/销售在业务单据上就能看到这张单涉及的备案是否齐备。\n"
+"\n"
+"## 功能\n"
+"\n"
+"- `sale.order`、`purchase.order` 表单新增「备案」页签，列出关联的备案记录（编号、类型、外部备案号、状态、有效期）；\n"
+"- `filing.record` 上新增「销售订单」「采购订单」两个关联字段，同一张备案可挂到多张单据；\n"
+"- 备案列表/看板可按订单筛选，反向追溯「这批货对应的资质有没有过期」。\n"
+"\n"
+"## 依赖\n"
+"\n"
+"`filing_management`、`sale`、`purchase`。只做字段与视图继承，不新增数据表。\n"
+"\n"
+"## 安装\n"
+"\n"
+"```bash\n"
+"sudo -u odoo python3 -m odoo -c /etc/odoo/odoo.conf -d <数据库> -i filing_management_contract --stop-after-init\n"
+"```\n"
+"\n"
+"## 使用\n"
+"\n"
+"1. 销售订单/采购订单打开后进「备案」页签，点「添加」选择已有备案，或在备案台账里选订单；\n"
+"2. 备案状态为「已失效」时，列表有醒目标记，便于发货前复核；\n"
+"3. 不装本模块，备案台账与审批照常可用。\n"
+"\n"
+"## 注意\n"
+"\n"
+"- 需要先装 `filing_management`；\n"
+"- Odoo 20 中订单页签的视图 id 为 `sale.view_order_form`、`purchase.purchase_order_form`，若上游模块改版导致继承失败，升级日志会给出 XPath 报错，按提示调整锚点即可。"
+msgstr ""
+
+#. module: filing_management_contract
+#: model:ir.model.fields,field_description:filing_management_contract.field_filing_record__display_name
+#: model:ir.model.fields,field_description:filing_management_contract.field_purchase_order__display_name
+#: model:ir.model.fields,field_description:filing_management_contract.field_sale_order__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: filing_management_contract
+#: model:ir.model.fields,field_description:filing_management_contract.field_filing_record__id
+#: model:ir.model.fields,field_description:filing_management_contract.field_purchase_order__id
+#: model:ir.model.fields,field_description:filing_management_contract.field_sale_order__id
+msgid "ID"
+msgstr ""
+
+#. module: filing_management_contract
+#: model:ir.model,name:filing_management_contract.model_purchase_order
+msgid "Purchase Order"
+msgstr ""
+
+#. module: filing_management_contract
+#: model:ir.model,name:filing_management_contract.model_sale_order
+msgid "Sales Order"
+msgstr ""
+
+#. module: filing_management_contract
+#: model:ir.model.fields,field_description:filing_management_contract.field_purchase_order__filing_record_ids
+#: model:ir.model.fields,field_description:filing_management_contract.field_sale_order__filing_record_ids
+#: model_terms:ir.ui.view,arch_db:filing_management_contract.view_purchase_order_form_filing
+#: model_terms:ir.ui.view,arch_db:filing_management_contract.view_sale_order_form_filing
+msgid "关联备案"
+msgstr ""
+
+#. module: filing_management_contract
+#: model:ir.model,name:filing_management_contract.model_filing_record
+msgid "备案台账"
+msgstr ""
+
+#. module: filing_management_contract
+#: model:ir.module.module,shortdesc:base.module_filing_management_contract
+msgid "备案管理-合同关联"
+msgstr ""
+
+#. module: filing_management_contract
+#: model:ir.module.module,summary:base.module_filing_management_contract
+msgid "把备案台账挂到销售订单与采购订单上"
+msgstr ""
+
+#. module: filing_management_contract
+#: model:ir.model.fields,field_description:filing_management_contract.field_filing_record__purchase_order_id
+msgid "采购合同/订单"
+msgstr ""
+
+#. module: filing_management_contract
+#: model:ir.model.fields,field_description:filing_management_contract.field_filing_record__sale_order_id
+msgid "销售合同/订单"
+msgstr ""

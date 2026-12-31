@@ -1,15 +1,15 @@
 {
     "name": "固定资产管理（account_asset 社区平替）",
-    "version": "20.0.1.0.0",
+    "version": "20.0.1.0.1",
     "category": "Accounting/Accounting",
     "author": "Custom (community replacement)",
     "summary": "固定资产卡片、折旧计划、月度折旧凭证；开源平替 Odoo 企业版 account_asset",
     "description": """
 固定资产管理（account_asset 社区平替）
-=====================================
+======================================
 
-Odoo 企业版 `account_asset` 的开源替代实现，模块名同为 `account_asset`，
-因此依赖企业版该模块的第三方模块（例如 `filing_management_asset` 备案-资产关联）可以直接安装。
+Odoo 企业版 account_asset 的开源替代实现，模块名同为 account_asset，
+因此依赖企业版该模块的第三方模块（例如 filing_management_asset 备案-资产关联）可以直接安装。
 
 功能
 ----
@@ -24,8 +24,8 @@ Odoo 企业版 `account_asset` 的开源替代实现，模块名同为 `account_
 
 会计科目
 --------
-安装时自动补齐两个科目（若已存在则跳过）：`151100 累计折旧`、`660200 折旧费用`；
-默认类别「机器设备」使用 `151000 固定资产`。
+安装时自动补齐两个科目（若已存在则跳过）：151100 累计折旧、660200 折旧费用；
+默认类别「机器设备」使用 151000 固定资产。
 
 许可证：LGPL-3。
     """,

@@ -69,7 +69,7 @@ COMMITMENT_PHRASES = (
     '退款到账', '承诺', '赔偿', '赔付', '补偿', '免单', '免费重发',
 )
 
-# 否定词：承诺词同小句内出现这些字（如「无法承诺」「不能赔付」）时不算越权承诺，
+# 否定词：承诺词紧前出现这些字（如「无法承诺」「不能赔付」）时不算越权承诺，
 # 否则模型照实说「我不能承诺退款」反而会被判成违规，正常答复被误导去转人工。
 NEGATION_MARKERS = ('不', '无', '没', '未', '非', '难', '勿', '拒')
 
@@ -248,7 +248,7 @@ class DoubaoAiService(models.AbstractModel):
                         attempt=attempt, request_excerpt=excerpt,
                         response_excerpt=resp.text[:600],
                         error='HTTP %s：%s' % (resp.status_code, resp.text[:600]))
-                    # 404 ModelNotOpen 是推理接入点开通状态在多节点间同步滞后的瞬时错误，按可重试处理
+                    # 404 ModelNotOpen 是方舟开通状态在多节点间同步滞后的瞬时错误，按可重试处理
                     transient = (
                         resp.status_code in RETRYABLE_STATUS
                         or (resp.status_code == 404 and 'ModelNotOpen' in resp.text)

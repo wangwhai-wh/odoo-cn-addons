@@ -1,0 +1,929 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* cn_wechat_login
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261217\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-27 03:25+0000\n"
+"PO-Revision-Date: 2026-12-27 03:25+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: cn_wechat_login
+#: model:ir.module.module,description:base.module_cn_wechat_login
+msgid ""
+"\n"
+"微信 / 企业微信扫码登录与账号绑定（cn_wechat_login）\n"
+"====================================================\n"
+"\n"
+"1. 扫码登录\n"
+"   * 登录页提供「企业微信扫码」「微信扫码」两种入口，手机扫码确认后浏览器自动登录，无需输密码；\n"
+"   * 二维码内容为微信开放平台 qrconnect / 企业微信 qrConnect 的授权链接，state 为一次性登录令牌（默认 5 分钟）；\n"
+"   * 浏览器轮询 /cn_wechat/status/<token>，确认后由服务端完成会话建立，前端只负责跳转。\n"
+"\n"
+"2. 账号绑定\n"
+"   * Odoo 用户与微信 OpenID / UnionID、企业微信 UserID 一对一绑定，同一身份只能绑一个账号；\n"
+"   * 绑定入口在用户资料「微信/企业微信」页签：状态徽章显示已绑定/未绑定，提供「扫码绑定」「重新绑定」「解除绑定」；\n"
+"   * 绑定完成后自动回到资料页，身份脱敏显示（前 4 后 4）；绑定目标默认是当前登录账号，管理员代绑需 base.group_system 且留痕。\n"
+"\n"
+"3. 安全约束\n"
+"   * 绑定与登录动作写 cn.wechat.binding.log：谁、哪个渠道、什么身份、来源 IP、时间，可审计；\n"
+"   * 账号级开关「允许扫码登录」，财务等关键岗位可单独关闭，只保留密码 + 二次验证；\n"
+"   * 可关闭「保留账号密码登录」，关闭后仅管理员仍可用密码登录，避免全员被锁在门外；\n"
+"   * 演示模式仅用于内网验证流程，所有模拟登录都会在日志里标记，正式环境请用 OAuth 授权。\n"
+"\n"
+"4. 配置\n"
+"   * 设置 → 微信登录：AppID/AppSecret、CorpID/AgentId/Secret、回调前缀、二维码有效期、登录方式。\n"
+"\n"
+"许可 LGPL-3，依赖 base + web，不依赖企业版模块。\n"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model_terms:ir.ui.view,arch_db:cn_wechat_login.login_wechat_block
+msgid "<span class=\"cn-wx-mask-text\">正在生成二维码…</span>"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model_terms:ir.ui.view,arch_db:cn_wechat_login.login_wechat_block
+msgid "<span class=\"cn-wx-title\">扫码登录</span>"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model_terms:ir.ui.view,arch_db:cn_wechat_login.res_config_settings_view_form_wechat
+msgid "AgentId"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model_terms:ir.ui.view,arch_db:cn_wechat_login.res_config_settings_view_form_wechat
+msgid "AppID"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model_terms:ir.ui.view,arch_db:cn_wechat_login.res_config_settings_view_form_wechat
+msgid "AppID / AppSecret"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model_terms:ir.ui.view,arch_db:cn_wechat_login.res_config_settings_view_form_wechat
+msgid "AppSecret"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model:ir.model,name:cn_wechat_login.model_res_config_settings
+msgid "Config Settings"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model_terms:ir.ui.view,arch_db:cn_wechat_login.res_config_settings_view_form_wechat
+msgid "CorpID"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model_terms:ir.ui.view,arch_db:cn_wechat_login.res_config_settings_view_form_wechat
+msgid "CorpID / AgentId / Secret"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model:ir.model.fields,field_description:cn_wechat_login.field_cn_wechat_binding_log__create_uid
+#: model:ir.model.fields,field_description:cn_wechat_login.field_cn_wechat_login_session__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model:ir.model.fields,field_description:cn_wechat_login.field_cn_wechat_binding_log__create_date
+#: model:ir.model.fields,field_description:cn_wechat_login.field_cn_wechat_login_session__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model:ir.model.fields,field_description:cn_wechat_login.field_cn_wechat_binding_log__display_name
+#: model:ir.model.fields,field_description:cn_wechat_login.field_cn_wechat_login_session__display_name
+#: model:ir.model.fields,field_description:cn_wechat_login.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:cn_wechat_login.field_res_users__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model:ir.model.fields,field_description:cn_wechat_login.field_cn_wechat_binding_log__id
+#: model:ir.model.fields,field_description:cn_wechat_login.field_cn_wechat_login_session__id
+#: model:ir.model.fields,field_description:cn_wechat_login.field_res_config_settings__id
+#: model:ir.model.fields,field_description:cn_wechat_login.field_res_users__id
+msgid "ID"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model:ir.model.fields,field_description:cn_wechat_login.field_cn_wechat_binding_log__write_uid
+#: model:ir.model.fields,field_description:cn_wechat_login.field_cn_wechat_login_session__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model:ir.model.fields,field_description:cn_wechat_login.field_cn_wechat_binding_log__write_date
+#: model:ir.model.fields,field_description:cn_wechat_login.field_cn_wechat_login_session__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model_terms:ir.ui.view,arch_db:cn_wechat_login.res_config_settings_view_form_wechat
+msgid "Secret"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model:ir.model,name:cn_wechat_login.model_res_users
+msgid "User"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model_terms:ir.ui.view,arch_db:cn_wechat_login.res_config_settings_view_form_wechat
+msgid "https://erp.example.com"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model_terms:ir.ui.view,arch_db:cn_wechat_login.res_config_settings_view_form_wechat
+msgid "wx1234567890abcdef"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model_terms:ir.ui.view,arch_db:cn_wechat_login.mobile_page
+msgid "…，状态"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model_terms:ir.ui.view,arch_db:cn_wechat_login.login_wechat_block
+msgid ""
+"。扫码<strong>不会</strong>切换账号——\n"
+"                        换人请先"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model:ir.model.fields,field_description:cn_wechat_login.field_cn_wechat_login_session__qr_payload
+msgid "二维码内容"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model:ir.model.fields,field_description:cn_wechat_login.field_res_config_settings__wx_session_ttl
+#: model_terms:ir.ui.view,arch_db:cn_wechat_login.res_config_settings_view_form_wechat
+msgid "二维码有效期（秒）"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model_terms:ir.ui.view,arch_db:cn_wechat_login.view_cn_wechat_login_session_tree
+msgid "令牌"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model_terms:ir.ui.view,arch_db:cn_wechat_login.qr_page
+msgid "令牌："
+msgstr ""
+
+#. module: cn_wechat_login
+#: model:ir.model.fields.selection,name:cn_wechat_login.selection__cn_wechat_binding_log__channel__wecom
+#: model:ir.model.fields.selection,name:cn_wechat_login.selection__cn_wechat_login_session__channel__wecom
+#: model_terms:ir.ui.view,arch_db:cn_wechat_login.login_wechat_block
+#: model_terms:ir.ui.view,arch_db:cn_wechat_login.view_users_form_wechat
+msgid "企业微信"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model:ir.model.fields,field_description:cn_wechat_login.field_res_config_settings__wecom_agent_id
+msgid "企业微信 AgentId"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model:ir.model.fields,field_description:cn_wechat_login.field_res_config_settings__wecom_corp_id
+msgid "企业微信 CorpID"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model:ir.model.fields,field_description:cn_wechat_login.field_res_config_settings__wecom_secret
+msgid "企业微信 Secret"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model:ir.model.fields,field_description:cn_wechat_login.field_res_users__wecom_userid
+msgid "企业微信 UserID"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model:ir.model.fields,field_description:cn_wechat_login.field_res_users__wecom_userid_masked
+msgid "企业微信 UserID（脱敏）"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model_terms:ir.ui.view,arch_db:cn_wechat_login.res_config_settings_view_form_wechat
+msgid "企业微信后台 → 应用管理 → 自建应用，开启「企业微信授权登录」并配置可信域名"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model:ir.model.fields,field_description:cn_wechat_login.field_res_users__wecom_name
+msgid "企业微信姓名"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model:ir.model.fields,field_description:cn_wechat_login.field_res_users__wecom_state
+msgid "企业微信状态"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model:ir.model.fields,field_description:cn_wechat_login.field_res_users__wecom_bound_at
+msgid "企业微信绑定时间"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model_terms:ir.ui.view,arch_db:cn_wechat_login.res_config_settings_view_form_wechat
+msgid "企业微信（扫码登录）"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model_terms:ir.ui.view,arch_db:cn_wechat_login.view_cn_wechat_binding_log_tree
+#: model_terms:ir.ui.view,arch_db:cn_wechat_login.view_cn_wechat_login_session_form
+msgid "会话"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model:ir.model.fields,field_description:cn_wechat_login.field_cn_wechat_login_session__token
+msgid "会话令牌"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model_terms:ir.ui.view,arch_db:cn_wechat_login.view_cn_wechat_login_session_form
+msgid "作废此二维码"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model_terms:ir.ui.view,arch_db:cn_wechat_login.login_wechat_block
+msgid "使用账号密码登录"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model:ir.model.fields,field_description:cn_wechat_login.field_res_config_settings__wx_password_login
+#: model_terms:ir.ui.view,arch_db:cn_wechat_login.res_config_settings_view_form_wechat
+msgid "保留账号密码登录"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model:ir.model.fields,field_description:cn_wechat_login.field_res_users__wechat_login_allowed
+msgid "允许扫码登录"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model_terms:ir.ui.view,arch_db:cn_wechat_login.res_config_settings_view_form_wechat
+msgid "关闭后只有系统管理员还能用密码登录，其余账号必须扫码；建议先给所有人都绑定好再关"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model:ir.model.fields,help:cn_wechat_login.field_res_users__wechat_login_allowed
+msgid "关闭后该账号只能用密码登录，适合财务、出纳等关键岗位"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model_terms:ir.ui.view,arch_db:cn_wechat_login.view_cn_wechat_login_session_tree
+msgid "创建时间"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model:ir.model.fields,field_description:cn_wechat_login.field_cn_wechat_binding_log__action
+#: model_terms:ir.ui.view,arch_db:cn_wechat_login.view_cn_wechat_binding_log_search
+#: model_terms:ir.ui.view,arch_db:cn_wechat_login.view_cn_wechat_binding_log_tree
+msgid "动作"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model:res.groups,comment:cn_wechat_login.group_wechat_login_manager
+msgid "可查看扫码会话、绑定与登录日志，管理微信/企业微信绑定"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model:ir.model.fields,field_description:cn_wechat_login.field_res_config_settings__wecom_enabled
+#: model_terms:ir.ui.view,arch_db:cn_wechat_login.res_config_settings_view_form_wechat
+msgid "启用企业微信扫码登录"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model:ir.model.fields,field_description:cn_wechat_login.field_res_config_settings__wx_enabled
+#: model_terms:ir.ui.view,arch_db:cn_wechat_login.res_config_settings_view_form_wechat
+msgid "启用微信扫码登录"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model:ir.model.fields,field_description:cn_wechat_login.field_cn_wechat_binding_log__note
+#: model_terms:ir.ui.view,arch_db:cn_wechat_login.view_cn_wechat_binding_log_tree
+msgid "备注"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model_terms:ir.ui.view,arch_db:cn_wechat_login.view_cn_wechat_binding_log_search
+msgid "失败"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model:ir.model.fields,field_description:cn_wechat_login.field_cn_wechat_login_session__used_at
+msgid "完成登录时间"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model:ir.model.fields,field_description:cn_wechat_login.field_res_config_settings__wx_base_url
+#: model_terms:ir.ui.view,arch_db:cn_wechat_login.res_config_settings_view_form_wechat
+msgid "对外访问地址"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model:ir.model.fields.selection,name:cn_wechat_login.selection__cn_wechat_login_session__state__cancelled
+msgid "已取消"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model:ir.model.fields.selection,name:cn_wechat_login.selection__cn_wechat_login_session__state__scanned
+msgid "已扫码待确认"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model:ir.model.fields,field_description:cn_wechat_login.field_cn_wechat_login_session__scanned_at
+msgid "已扫码时间"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model:ir.model.fields.selection,name:cn_wechat_login.selection__cn_wechat_login_session__state__used
+msgid "已登录"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model:ir.model.fields.selection,name:cn_wechat_login.selection__cn_wechat_login_session__state__confirmed
+#: model_terms:ir.ui.view,arch_db:cn_wechat_login.view_cn_wechat_login_session_search
+msgid "已确认"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model_terms:ir.ui.view,arch_db:cn_wechat_login.mobile_page
+msgid "已确认："
+msgstr ""
+
+#. module: cn_wechat_login
+#: model_terms:ir.ui.view,arch_db:cn_wechat_login.mobile_page
+msgid "已绑定"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model:ir.model.fields,field_description:cn_wechat_login.field_res_users__wecom_bound
+msgid "已绑定企业微信"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model:ir.model.fields,field_description:cn_wechat_login.field_res_users__wechat_bound
+msgid "已绑定微信"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model:ir.model.fields.selection,name:cn_wechat_login.selection__cn_wechat_login_session__state__expired
+msgid "已过期"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model_terms:ir.ui.view,arch_db:cn_wechat_login.view_cn_wechat_login_session_form
+msgid "归属"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model_terms:ir.ui.view,arch_db:cn_wechat_login.qr_page
+msgid "当前为绑定用途：扫码后该身份会绑定到账号"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model_terms:ir.ui.view,arch_db:cn_wechat_login.login_wechat_block
+#: model_terms:ir.ui.view,arch_db:cn_wechat_login.qr_page
+msgid "当前已登录："
+msgstr ""
+
+#. module: cn_wechat_login
+#: model:ir.model.fields.selection,name:cn_wechat_login.selection__cn_wechat_login_session__state__pending
+#: model_terms:ir.ui.view,arch_db:cn_wechat_login.view_cn_wechat_login_session_search
+msgid "待扫码"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model:ir.model.fields.selection,name:cn_wechat_login.selection__cn_wechat_binding_log__channel__wechat
+#: model:ir.model.fields.selection,name:cn_wechat_login.selection__cn_wechat_login_session__channel__wechat
+#: model_terms:ir.ui.view,arch_db:cn_wechat_login.login_wechat_block
+#: model_terms:ir.ui.view,arch_db:cn_wechat_login.view_users_form_wechat
+msgid "微信"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model:ir.module.module,shortdesc:base.module_cn_wechat_login
+msgid "微信 / 企业微信扫码登录与账号绑定 (cn_wechat_login)"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model:ir.model,name:cn_wechat_login.model_cn_wechat_login_session
+msgid "微信 / 企业微信扫码登录会话"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model:ir.model.fields,field_description:cn_wechat_login.field_res_config_settings__wx_appid
+msgid "微信 AppID"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model:ir.model.fields,field_description:cn_wechat_login.field_res_config_settings__wx_secret
+msgid "微信 AppSecret"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model:ir.model.fields,field_description:cn_wechat_login.field_res_users__wechat_openid
+msgid "微信 OpenID"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model:ir.model.fields,field_description:cn_wechat_login.field_res_users__wechat_openid_masked
+msgid "微信 OpenID（脱敏）"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model:ir.model.fields,field_description:cn_wechat_login.field_res_users__wechat_unionid
+msgid "微信 UnionID"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model:ir.model.fields,help:cn_wechat_login.field_cn_wechat_login_session__identity
+msgid "微信 openid 或企业微信 userid"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model_terms:ir.ui.view,arch_db:cn_wechat_login.view_users_form_wechat
+msgid "微信/企业微信"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model:ir.module.module,summary:base.module_cn_wechat_login
+msgid "微信、企业微信扫码登录 Odoo；Odoo 账号与 OpenID/UserID 一对一绑定；登录与绑定全程留痕"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model_terms:ir.ui.view,arch_db:cn_wechat_login.res_config_settings_view_form_wechat
+msgid "微信开放平台网站应用的凭据；AppSecret 只在这里填写，日志里不会出现"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model_terms:ir.ui.view,arch_db:cn_wechat_login.res_config_settings_view_form_wechat
+msgid "微信开放平台（网站应用）"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model:ir.actions.server,name:cn_wechat_login.ir_cron_expire_wx_sessions_ir_actions_server
+msgid "微信扫码会话：过期清理"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model:ir.model.fields,field_description:cn_wechat_login.field_res_users__wechat_nickname
+msgid "微信昵称"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model:ir.model.fields,field_description:cn_wechat_login.field_res_users__wechat_state
+msgid "微信状态"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model:ir.ui.menu,name:cn_wechat_login.menu_wechat_login_root
+#: model_terms:ir.ui.view,arch_db:cn_wechat_login.res_config_settings_view_form_wechat
+msgid "微信登录"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model:res.groups,name:cn_wechat_login.group_wechat_login_manager
+msgid "微信登录管理员"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model:ir.model,name:cn_wechat_login.model_cn_wechat_binding_log
+msgid "微信绑定与扫码登录日志"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model:ir.model.fields,field_description:cn_wechat_login.field_res_users__wechat_bound_at
+msgid "微信绑定时间"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model:ir.model.fields,field_description:cn_wechat_login.field_cn_wechat_login_session__nickname
+msgid "扫码人昵称"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model_terms:ir.ui.view,arch_db:cn_wechat_login.view_cn_wechat_login_session_form
+#: model_terms:ir.ui.view,arch_db:cn_wechat_login.view_cn_wechat_login_session_search
+#: model_terms:ir.ui.view,arch_db:cn_wechat_login.view_cn_wechat_login_session_tree
+msgid "扫码会话"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model:ir.model.fields.selection,name:cn_wechat_login.selection__cn_wechat_binding_log__action__login
+#: model:ir.model.fields.selection,name:cn_wechat_login.selection__cn_wechat_login_session__purpose__login
+#: model_terms:ir.ui.view,arch_db:cn_wechat_login.qr_page
+#: model_terms:ir.ui.view,arch_db:cn_wechat_login.view_cn_wechat_binding_log_search
+msgid "扫码登录"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model_terms:ir.ui.view,arch_db:cn_wechat_login.login_wechat_block
+msgid "扫码登录二维码"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model:ir.actions.act_window,name:cn_wechat_login.action_cn_wechat_login_session
+#: model:ir.ui.menu,name:cn_wechat_login.menu_wechat_login_session
+msgid "扫码登录会话"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model_terms:ir.ui.view,arch_db:cn_wechat_login.res_config_settings_view_form_wechat
+msgid "扫码登录策略"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model_terms:ir.ui.view,arch_db:cn_wechat_login.view_users_form_wechat
+msgid "扫码绑定企业微信"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model_terms:ir.ui.view,arch_db:cn_wechat_login.view_users_form_wechat
+msgid "扫码绑定微信"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model_terms:ir.ui.view,arch_db:cn_wechat_login.oauth_result
+msgid "扫码结果"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model:ir.model.fields,field_description:cn_wechat_login.field_cn_wechat_login_session__identity
+#: model_terms:ir.ui.view,arch_db:cn_wechat_login.view_cn_wechat_login_session_tree
+msgid "扫码身份"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model_terms:ir.ui.view,arch_db:cn_wechat_login.res_config_settings_view_form_wechat
+msgid "拼回调地址用，例如 https://erp.example.com；留空则用系统参数 web.base.url"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model_terms:ir.ui.view,arch_db:cn_wechat_login.view_cn_wechat_binding_log_tree
+msgid "时间"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model_terms:ir.ui.view,arch_db:cn_wechat_login.qr_page
+msgid "有效期"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model:ir.model.fields,field_description:cn_wechat_login.field_cn_wechat_login_session__expires_at
+#: model_terms:ir.ui.view,arch_db:cn_wechat_login.view_cn_wechat_login_session_tree
+msgid "有效期至"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model:ir.model.fields,field_description:cn_wechat_login.field_cn_wechat_binding_log__ip
+#: model:ir.model.fields,field_description:cn_wechat_login.field_cn_wechat_login_session__ip
+#: model_terms:ir.ui.view,arch_db:cn_wechat_login.view_cn_wechat_binding_log_tree
+#: model_terms:ir.ui.view,arch_db:cn_wechat_login.view_cn_wechat_login_session_tree
+msgid "来源 IP"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model_terms:ir.ui.view,arch_db:cn_wechat_login.view_cn_wechat_login_session_tree
+msgid "模拟"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model_terms:ir.ui.view,arch_db:cn_wechat_login.qr_page
+msgid "模拟手机页"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model:ir.model.fields,field_description:cn_wechat_login.field_cn_wechat_login_session__demo
+#: model_terms:ir.ui.view,arch_db:cn_wechat_login.view_cn_wechat_login_session_search
+msgid "模拟扫码"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model_terms:ir.ui.view,arch_db:cn_wechat_login.mobile_page
+msgid "模拟扫码确认"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model:ir.model.fields.selection,name:cn_wechat_login.selection__cn_wechat_binding_log__action__demo_login
+msgid "模拟登录"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model_terms:ir.ui.view,arch_db:cn_wechat_login.res_config_settings_view_form_wechat
+msgid "正式模式：二维码是微信开放平台 / 企业微信的授权链接，手机扫码授权后登录；演示模式：二维码指向模拟手机页，只用于内网验证流程"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model:ir.model.fields.selection,name:cn_wechat_login.selection__res_config_settings__wx_login_mode__oauth
+msgid "正式（微信/企业微信 OAuth 授权）"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model:ir.model.fields,field_description:cn_wechat_login.field_cn_wechat_login_session__user_agent
+msgid "浏览器"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model:ir.model.fields,field_description:cn_wechat_login.field_cn_wechat_binding_log__channel
+#: model:ir.model.fields,field_description:cn_wechat_login.field_cn_wechat_login_session__channel
+#: model_terms:ir.ui.view,arch_db:cn_wechat_login.view_cn_wechat_binding_log_search
+#: model_terms:ir.ui.view,arch_db:cn_wechat_login.view_cn_wechat_binding_log_tree
+#: model_terms:ir.ui.view,arch_db:cn_wechat_login.view_cn_wechat_login_session_search
+#: model_terms:ir.ui.view,arch_db:cn_wechat_login.view_cn_wechat_login_session_tree
+msgid "渠道"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model_terms:ir.ui.view,arch_db:cn_wechat_login.login_wechat_block
+msgid "演示模式"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model:ir.model.fields,help:cn_wechat_login.field_cn_wechat_login_session__demo
+msgid "演示模式下确认的会话，日志会单独标记"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model_terms:ir.ui.view,arch_db:cn_wechat_login.mobile_page
+msgid "演示模式确认的登录会在「绑定与登录日志」里标记为「模拟登录」。"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model_terms:ir.ui.view,arch_db:cn_wechat_login.qr_page
+msgid "演示模式：手机打不开就点"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model_terms:ir.ui.view,arch_db:cn_wechat_login.login_wechat_block
+msgid "演示模式：打开模拟手机页"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model:ir.model.fields.selection,name:cn_wechat_login.selection__res_config_settings__wx_login_mode__demo
+msgid "演示（模拟扫码，仅测试环境）"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model:ir.model.fields,field_description:cn_wechat_login.field_cn_wechat_login_session__state
+#: model_terms:ir.ui.view,arch_db:cn_wechat_login.view_cn_wechat_login_session_search
+#: model_terms:ir.ui.view,arch_db:cn_wechat_login.view_cn_wechat_login_session_tree
+msgid "状态"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model:ir.model.fields,field_description:cn_wechat_login.field_cn_wechat_login_session__purpose
+#: model_terms:ir.ui.view,arch_db:cn_wechat_login.view_cn_wechat_login_session_tree
+msgid "用途"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model_terms:ir.ui.view,arch_db:cn_wechat_login.view_cn_wechat_login_session_form
+msgid "痕迹"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model_terms:ir.ui.view,arch_db:cn_wechat_login.qr_page
+msgid "登录二维码"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model:ir.model.fields,field_description:cn_wechat_login.field_cn_wechat_binding_log__session_id
+#: model_terms:ir.ui.view,arch_db:cn_wechat_login.qr_page
+msgid "登录会话"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model:ir.model.fields.selection,name:cn_wechat_login.selection__cn_wechat_binding_log__action__login_fail
+msgid "登录失败"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model:ir.model.fields,field_description:cn_wechat_login.field_res_config_settings__wx_login_mode
+#: model_terms:ir.ui.view,arch_db:cn_wechat_login.res_config_settings_view_form_wechat
+msgid "登录方式"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model:ir.model.fields,field_description:cn_wechat_login.field_cn_wechat_login_session__user_id
+#: model_terms:ir.ui.view,arch_db:cn_wechat_login.view_cn_wechat_login_session_tree
+msgid "登录用户"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model_terms:ir.actions.act_window,help:cn_wechat_login.action_cn_wechat_login_session
+msgid "登录页每生成一个二维码，就会在这里留下一条会话记录。"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model_terms:ir.ui.view,arch_db:cn_wechat_login.view_users_form_wechat
+msgid "确定解除该账号的企业微信绑定？解绑后不能再扫码登录。"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model_terms:ir.ui.view,arch_db:cn_wechat_login.view_users_form_wechat
+msgid "确定解除该账号的微信绑定？解绑后不能再扫码登录。"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model_terms:ir.ui.view,arch_db:cn_wechat_login.mobile_page
+msgid "确认"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model_terms:ir.ui.view,arch_db:cn_wechat_login.mobile_page
+msgid "确认把这个"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model:ir.model.fields,field_description:cn_wechat_login.field_cn_wechat_login_session__confirmed_at
+msgid "确认时间"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model_terms:ir.ui.view,arch_db:cn_wechat_login.mobile_page
+msgid "确认绑定"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model_terms:ir.ui.view,arch_db:cn_wechat_login.qr_page
+msgid "秒"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model:ir.model.fields.selection,name:cn_wechat_login.selection__cn_wechat_binding_log__action__bind
+#: model_terms:ir.ui.view,arch_db:cn_wechat_login.view_cn_wechat_binding_log_search
+msgid "绑定"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model:ir.actions.act_window,name:cn_wechat_login.action_cn_wechat_binding_log
+#: model:ir.ui.menu,name:cn_wechat_login.menu_wechat_login_log
+#: model_terms:ir.ui.view,arch_db:cn_wechat_login.view_cn_wechat_binding_log_search
+#: model_terms:ir.ui.view,arch_db:cn_wechat_login.view_cn_wechat_binding_log_tree
+msgid "绑定与登录日志"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model_terms:ir.ui.view,arch_db:cn_wechat_login.qr_page
+msgid "绑定到当前登录账号，二维码"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model_terms:ir.ui.view,arch_db:cn_wechat_login.view_users_form_wechat
+msgid ""
+"绑定只作用于<b>当前登录账号</b>：点「扫码绑定」，用手机扫码确认后自动回到本页，\n"
+"                        状态变为「已绑定」。之后退出登录，在登录页用<b>扫码登录</b>即可免密码进入。\n"
+"                        要换一个微信/企业微信，先点「解除绑定」，解绑后再「扫码绑定」；\n"
+"                        已绑定时不会再出「扫码绑定」按钮，避免在旧绑定没清掉的情况下叠加新身份。\n"
+"                        一种身份只能绑一个账号，绑到别人名下会被拒绝并提示具体账号。"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model:ir.model.fields,field_description:cn_wechat_login.field_cn_wechat_login_session__bind_user_id
+msgid "绑定目标账号"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model_terms:ir.ui.view,arch_db:cn_wechat_login.view_cn_wechat_login_session_tree
+msgid "绑定账号"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model:ir.model.fields,help:cn_wechat_login.field_cn_wechat_binding_log__identity
+msgid "脱敏后的 openid / userid"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model:ir.model.fields.selection,name:cn_wechat_login.selection__cn_wechat_binding_log__action__unbind
+msgid "解绑"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model_terms:ir.ui.view,arch_db:cn_wechat_login.view_users_form_wechat
+msgid "解除绑定"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model_terms:ir.ui.view,arch_db:cn_wechat_login.qr_page
+msgid "请用手机扫码"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model_terms:ir.ui.view,arch_db:cn_wechat_login.login_wechat_block
+msgid "请用手机扫码并在手机上确认登录"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model:ir.model.fields,field_description:cn_wechat_login.field_cn_wechat_binding_log__user_id
+#: model_terms:ir.ui.view,arch_db:cn_wechat_login.view_cn_wechat_binding_log_search
+#: model_terms:ir.ui.view,arch_db:cn_wechat_login.view_cn_wechat_binding_log_tree
+msgid "账号"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model:ir.model.fields.selection,name:cn_wechat_login.selection__cn_wechat_login_session__purpose__bind
+msgid "账号绑定"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model:ir.model.fields,field_description:cn_wechat_login.field_cn_wechat_binding_log__identity
+msgid "身份标识"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model_terms:ir.ui.view,arch_db:cn_wechat_login.view_cn_wechat_binding_log_tree
+msgid "身份标识（脱敏）"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model_terms:ir.ui.view,arch_db:cn_wechat_login.mobile_page
+msgid "身份绑定到账号："
+msgstr ""
+
+#. module: cn_wechat_login
+#: model_terms:ir.ui.view,arch_db:cn_wechat_login.oauth_result
+msgid "返回登录页"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model_terms:ir.actions.act_window,help:cn_wechat_login.action_cn_wechat_login_session
+msgid "还没有扫码会话"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model_terms:ir.ui.view,arch_db:cn_wechat_login.mobile_page
+msgid ""
+"这一步模拟「手机扫码后在手机上点确认」。\n"
+"                        令牌"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model_terms:ir.ui.view,arch_db:cn_wechat_login.login_wechat_block
+#: model_terms:ir.ui.view,arch_db:cn_wechat_login.qr_page
+msgid "退出登录"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model_terms:ir.ui.view,arch_db:cn_wechat_login.mobile_page
+msgid "选择要登录的账号："
+msgstr ""
+
+#. module: cn_wechat_login
+#: model_terms:ir.ui.view,arch_db:cn_wechat_login.res_config_settings_view_form_wechat
+msgid "需要在 open.weixin.qq.com 创建「网站应用」，并把回调域设置成上面的访问域名"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model_terms:ir.ui.view,arch_db:cn_wechat_login.res_config_settings_view_form_wechat
+msgid "默认 300 秒；过期后需要刷新二维码"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model_terms:ir.ui.view,arch_db:cn_wechat_login.mobile_page
+msgid "（绑定完成）"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model_terms:ir.ui.view,arch_db:cn_wechat_login.mobile_page
+msgid "（请回到电脑端查看，页面会自动登录）"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model_terms:ir.ui.view,arch_db:cn_wechat_login.qr_page
+msgid "，完成后自动返回用户资料"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model_terms:ir.ui.view,arch_db:cn_wechat_login.qr_page
+msgid ""
+"，扫码不会切换账号。\n"
+"                        换人请先"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model_terms:ir.ui.view,arch_db:cn_wechat_login.login_wechat_block
+msgid ""
+"；\n"
+"                        只想把这个微信/企业微信绑到当前账号，请到「我的账户 → 微信/企业微信」发起绑定。"
+msgstr ""
+
+#. module: cn_wechat_login
+#: model_terms:ir.ui.view,arch_db:cn_wechat_login.qr_page
+msgid ""
+"；\n"
+"                        只想绑定请用绑定入口。"
+msgstr ""

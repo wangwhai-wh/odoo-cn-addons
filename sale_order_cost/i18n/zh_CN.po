@@ -7,10 +7,6 @@ msgstr ""
 "Language: zh_CN\n"
 
 #. module: sale_order_cost
-msgid "单位成本"
-msgstr "单位成本"
-
-#. module: sale_order_cost
 msgid "行成本"
 msgstr "行成本"
 

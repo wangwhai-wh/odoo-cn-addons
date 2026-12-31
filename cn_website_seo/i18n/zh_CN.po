@@ -1,0 +1,1067 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* cn_website_seo
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261217\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-27 03:26+0000\n"
+"PO-Revision-Date: 2026-12-27 03:26+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: cn_website_seo
+#: model:ir.model.fields,help:cn_website_seo.field_website_page__seo_sitemap_priority
+msgid "0.0 - 1.0，首页 1.0，产品页 0.8"
+msgstr "0.0 - 1.0，首页 1.0，产品页 0.8"
+
+#. module: cn_website_seo
+#: model:ir.model.fields.selection,name:cn_website_seo.selection__cn_seo_crawl_log__status_class__2xx
+msgid "2xx 成功"
+msgstr "2xx 成功"
+
+#. module: cn_website_seo
+#: model:ir.model.fields.selection,name:cn_website_seo.selection__cn_seo_crawl_log__status_class__3xx
+msgid "3xx 跳转"
+msgstr "3xx 跳转"
+
+#. module: cn_website_seo
+#: model:ir.model.fields.selection,name:cn_website_seo.selection__cn_seo_crawl_log__status_class__4xx
+msgid "4xx 客户端错误"
+msgstr "4xx 客户端错误"
+
+#. module: cn_website_seo
+#: model:ir.model.fields.selection,name:cn_website_seo.selection__cn_seo_crawl_log__status_class__5xx
+msgid "5xx 服务端错误"
+msgstr "5xx 服务端错误"
+
+#. module: cn_website_seo
+#: model:ir.model.fields,field_description:cn_website_seo.field_res_config_settings__seo_ai_policy
+#: model:ir.model.fields,field_description:cn_website_seo.field_website__seo_ai_policy
+msgid "AI 爬虫策略"
+msgstr "AI 爬虫策略"
+
+#. module: cn_website_seo
+#: model_terms:ir.ui.view,arch_db:cn_website_seo.res_config_settings_view_form_seo
+msgid "AI 爬虫策略（robots.txt）"
+msgstr "AI 爬虫策略（robots.txt）"
+
+#. module: cn_website_seo
+#: model:ir.model.fields,field_description:cn_website_seo.field_website_page__seo_target_question
+msgid "AI 问答目标"
+msgstr "AI 问答目标"
+
+#. module: cn_website_seo
+#: model:ir.model.fields.selection,name:cn_website_seo.selection__website_page__seo_schema_type__aboutpage
+msgid "AboutPage（关于我们）"
+msgstr "AboutPage（关于我们）"
+
+#. module: cn_website_seo
+#: model:ir.model.fields.selection,name:cn_website_seo.selection__website_page__seo_schema_type__article
+msgid "Article（资讯/文章）"
+msgstr "Article（资讯/文章）"
+
+#. module: cn_website_seo
+#: model:ir.model.fields,field_description:cn_website_seo.field_website_page__seo_canonical_url
+msgid "Canonical 规范链接"
+msgstr "Canonical 规范链接"
+
+#. module: cn_website_seo
+#: model:ir.model,name:cn_website_seo.model_res_config_settings
+msgid "Config Settings"
+msgstr "配置设置"
+
+#. module: cn_website_seo
+#: model:ir.model.fields.selection,name:cn_website_seo.selection__website_page__seo_schema_type__contactpage
+msgid "ContactPage（联系页）"
+msgstr "ContactPage（联系页）"
+
+#. module: cn_website_seo
+#: model:ir.model.fields,field_description:cn_website_seo.field_cn_seo_audit__create_uid
+#: model:ir.model.fields,field_description:cn_website_seo.field_cn_seo_audit_line__create_uid
+#: model:ir.model.fields,field_description:cn_website_seo.field_cn_seo_crawl_log__create_uid
+#: model:ir.model.fields,field_description:cn_website_seo.field_cn_seo_keyword__create_uid
+msgid "Created by"
+msgstr "创建人"
+
+#. module: cn_website_seo
+#: model:ir.model.fields,field_description:cn_website_seo.field_cn_seo_audit__create_date
+#: model:ir.model.fields,field_description:cn_website_seo.field_cn_seo_audit_line__create_date
+#: model:ir.model.fields,field_description:cn_website_seo.field_cn_seo_crawl_log__create_date
+#: model:ir.model.fields,field_description:cn_website_seo.field_cn_seo_keyword__create_date
+msgid "Created on"
+msgstr "创建时间"
+
+#. module: cn_website_seo
+#: model_terms:ir.ui.view,arch_db:cn_website_seo.res_config_settings_view_form_seo
+msgid "Disallow: /web/login"
+msgstr ""
+
+#. module: cn_website_seo
+#: model:ir.model.fields,field_description:cn_website_seo.field_cn_seo_audit__display_name
+#: model:ir.model.fields,field_description:cn_website_seo.field_cn_seo_audit_line__display_name
+#: model:ir.model.fields,field_description:cn_website_seo.field_cn_seo_crawl_log__display_name
+#: model:ir.model.fields,field_description:cn_website_seo.field_cn_seo_keyword__display_name
+#: model:ir.model.fields,field_description:cn_website_seo.field_ir_http__display_name
+#: model:ir.model.fields,field_description:cn_website_seo.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:cn_website_seo.field_website__display_name
+#: model:ir.model.fields,field_description:cn_website_seo.field_website_page__display_name
+msgid "Display Name"
+msgstr "显示名称"
+
+#. module: cn_website_seo
+#: model:ir.model.fields.selection,name:cn_website_seo.selection__website_page__seo_schema_type__faqpage
+msgid "FAQPage（问答页）"
+msgstr "FAQPage（问答页）"
+
+#. module: cn_website_seo
+#: model_terms:ir.actions.act_window,help:cn_website_seo.action_cn_seo_crawl_log
+msgid "Googlebot / Bingbot / GPTBot 等访问后会在这里留痕；用 curl 带 UA 试一次就能看到。"
+msgstr "Googlebot / Bingbot / GPTBot 等访问后会在这里留痕；用 curl 带 UA 试一次就能看到。"
+
+#. module: cn_website_seo
+#: model:ir.model,name:cn_website_seo.model_ir_http
+msgid "HTTP Routing"
+msgstr "HTTP 路由"
+
+#. module: cn_website_seo
+#: model:ir.model.fields,field_description:cn_website_seo.field_cn_seo_crawl_log__http_status
+msgid "HTTP 状态"
+msgstr "HTTP 状态"
+
+#. module: cn_website_seo
+#: model:ir.model.fields,field_description:cn_website_seo.field_cn_seo_audit__id
+#: model:ir.model.fields,field_description:cn_website_seo.field_cn_seo_audit_line__id
+#: model:ir.model.fields,field_description:cn_website_seo.field_cn_seo_crawl_log__id
+#: model:ir.model.fields,field_description:cn_website_seo.field_cn_seo_keyword__id
+#: model:ir.model.fields,field_description:cn_website_seo.field_ir_http__id
+#: model:ir.model.fields,field_description:cn_website_seo.field_res_config_settings__id
+#: model:ir.model.fields,field_description:cn_website_seo.field_website__id
+#: model:ir.model.fields,field_description:cn_website_seo.field_website_page__id
+msgid "ID"
+msgstr "ID"
+
+#. module: cn_website_seo
+#: model:ir.model.fields,field_description:cn_website_seo.field_cn_seo_audit__write_uid
+#: model:ir.model.fields,field_description:cn_website_seo.field_cn_seo_audit_line__write_uid
+#: model:ir.model.fields,field_description:cn_website_seo.field_cn_seo_crawl_log__write_uid
+#: model:ir.model.fields,field_description:cn_website_seo.field_cn_seo_keyword__write_uid
+msgid "Last Updated by"
+msgstr "最后更新人"
+
+#. module: cn_website_seo
+#: model:ir.model.fields,field_description:cn_website_seo.field_cn_seo_audit__write_date
+#: model:ir.model.fields,field_description:cn_website_seo.field_cn_seo_audit_line__write_date
+#: model:ir.model.fields,field_description:cn_website_seo.field_cn_seo_crawl_log__write_date
+#: model:ir.model.fields,field_description:cn_website_seo.field_cn_seo_keyword__write_date
+msgid "Last Updated on"
+msgstr "最后更新时间"
+
+#. module: cn_website_seo
+#: model_terms:ir.ui.view,arch_db:cn_website_seo.res_config_settings_view_form_seo
+msgid "Logo 地址"
+msgstr "Logo 地址"
+
+#. module: cn_website_seo
+#: model:ir.model.fields,field_description:cn_website_seo.field_res_config_settings__seo_org_logo_url
+#: model:ir.model.fields,field_description:cn_website_seo.field_website__seo_org_logo_url
+msgid "Logo 绝对地址"
+msgstr "Logo 绝对地址"
+
+#. module: cn_website_seo
+#: model:ir.model,name:cn_website_seo.model_website_page
+msgid "Page"
+msgstr "页"
+
+#. module: cn_website_seo
+#: model:ir.model.fields.selection,name:cn_website_seo.selection__website_page__seo_schema_type__product
+msgid "Product（产品页）"
+msgstr "Product（产品页）"
+
+#. module: cn_website_seo
+#: model_terms:ir.ui.view,arch_db:cn_website_seo.view_website_page_form_seo
+msgid "SEO / AEO / GEO"
+msgstr "SEO / AEO / GEO"
+
+#. module: cn_website_seo
+#: model:ir.ui.menu,name:cn_website_seo.menu_website_seo_root
+msgid "SEO / GEO 优化"
+msgstr "SEO / GEO 优化"
+
+#. module: cn_website_seo
+#: model:ir.model,name:cn_website_seo.model_cn_seo_audit_line
+msgid "SEO 体检明细"
+msgstr "SEO 体检明细"
+
+#. module: cn_website_seo
+#: model:ir.model,name:cn_website_seo.model_cn_seo_audit
+msgid "SEO 全站体检批次"
+msgstr "SEO 全站体检批次"
+
+#. module: cn_website_seo
+#: model:ir.model,name:cn_website_seo.model_cn_seo_keyword
+msgid "SEO 关键词"
+msgstr "SEO 关键词"
+
+#. module: cn_website_seo
+#: model:ir.model.fields.selection,name:cn_website_seo.selection__cn_seo_crawl_log__bot_family__seo_工具
+msgid "SEO 工具"
+msgstr "SEO 工具"
+
+#. module: cn_website_seo
+#: model:ir.model.fields,field_description:cn_website_seo.field_website_page__seo_score
+msgid "SEO 评分"
+msgstr "SEO 评分"
+
+#. module: cn_website_seo
+#: model:ir.model.fields,field_description:cn_website_seo.field_website_page__seo_sitemap_priority
+msgid "Sitemap 优先级"
+msgstr "Sitemap 优先级"
+
+#. module: cn_website_seo
+#: model:ir.model.fields,field_description:cn_website_seo.field_website_page__seo_sitemap_changefreq
+msgid "Sitemap 更新频率"
+msgstr "Sitemap 更新频率"
+
+#. module: cn_website_seo
+#: model:ir.model.fields,field_description:cn_website_seo.field_cn_seo_audit__state
+msgid "State"
+msgstr "状态"
+
+#. module: cn_website_seo
+#: model:ir.model.fields,field_description:cn_website_seo.field_cn_seo_crawl_log__user_agent
+msgid "User-Agent"
+msgstr ""
+
+#. module: cn_website_seo
+#: model:ir.model.fields.selection,name:cn_website_seo.selection__website_page__seo_schema_type__webpage
+msgid "WebPage（普通页面）"
+msgstr "WebPage（普通页面）"
+
+#. module: cn_website_seo
+#: model:ir.model,name:cn_website_seo.model_website
+msgid "Website"
+msgstr "网站"
+
+#. module: cn_website_seo
+#: model_terms:ir.ui.view,arch_db:cn_website_seo.res_config_settings_view_form_seo
+msgid "https://..."
+msgstr ""
+
+#. module: cn_website_seo
+#: model:ir.model.fields,field_description:cn_website_seo.field_res_config_settings__seo_llms_summary
+#: model:ir.model.fields,field_description:cn_website_seo.field_website__seo_llms_summary
+msgid "llms.txt 站点说明"
+msgstr "llms.txt 站点说明"
+
+#. module: cn_website_seo
+#: model_terms:ir.ui.view,arch_db:cn_website_seo.res_config_settings_view_form_seo
+msgid "llms.txt（给生成式引擎的站点说明）"
+msgstr "llms.txt（给生成式引擎的站点说明）"
+
+#. module: cn_website_seo
+#: model:ir.model.fields,help:cn_website_seo.field_res_config_settings__seo_llms_summary
+#: model:ir.model.fields,help:cn_website_seo.field_website__seo_llms_summary
+msgid "一两句话说明本站做什么、服务谁，生成式引擎会先读这段"
+msgstr "一两句话说明本站做什么、服务谁，生成式引擎会先读这段"
+
+#. module: cn_website_seo
+#: model_terms:ir.ui.view,arch_db:cn_website_seo.res_config_settings_view_form_seo
+msgid "一两句话：本站做什么、服务谁"
+msgstr "一两句话：本站做什么、服务谁"
+
+#. module: cn_website_seo
+#: model:ir.model.fields,help:cn_website_seo.field_website_page__seo_summary
+#: model_terms:ir.ui.view,arch_db:cn_website_seo.view_website_page_form_seo
+msgid "一句话说清这页能回答什么问题"
+msgstr "一句话说清这页能回答什么问题"
+
+#. module: cn_website_seo
+#: model_terms:ir.ui.view,arch_db:cn_website_seo.res_config_settings_view_form_seo
+msgid "一行一个链接"
+msgstr "一行一个链接"
+
+#. module: cn_website_seo
+#: model:ir.model.fields,help:cn_website_seo.field_res_config_settings__seo_org_same_as
+#: model:ir.model.fields,help:cn_website_seo.field_website__seo_org_same_as
+msgid "一行一个：公众号、抖音、百家号、领英等，写进 Organization.sameAs"
+msgstr "一行一个：公众号、抖音、百家号、领英等，写进 Organization.sameAs"
+
+#. module: cn_website_seo
+#: model:ir.model.fields.selection,name:cn_website_seo.selection__website_page__seo_schema_type__none
+msgid "不输出"
+msgstr "不输出"
+
+#. module: cn_website_seo
+#: model:ir.model.fields.selection,name:cn_website_seo.selection__cn_seo_keyword__priority__2
+msgid "中"
+msgstr "中"
+
+#. module: cn_website_seo
+#: model:ir.model.fields,field_description:cn_website_seo.field_cn_seo_audit_line__keyword
+#: model:ir.model.fields,field_description:cn_website_seo.field_website_page__seo_primary_keyword
+msgid "主关键词"
+msgstr "主关键词"
+
+#. module: cn_website_seo
+#: model:ir.model.fields,field_description:cn_website_seo.field_website_page__seo_h1
+msgid "主标题 H1"
+msgstr "主标题 H1"
+
+#. module: cn_website_seo
+#: model:ir.model.fields.selection,name:cn_website_seo.selection__cn_seo_keyword__intent__product
+msgid "产品/品类词"
+msgstr "产品/品类词"
+
+#. module: cn_website_seo
+#: model_terms:ir.ui.view,arch_db:cn_website_seo.view_cn_seo_crawl_log_search
+msgid "今天"
+msgstr "今天"
+
+#. module: cn_website_seo
+#: model_terms:ir.actions.act_window,help:cn_website_seo.action_cn_seo_crawl_log
+msgid "今天还没有爬虫来抓"
+msgstr "今天还没有爬虫来抓"
+
+#. module: cn_website_seo
+#: model:ir.model.fields,field_description:cn_website_seo.field_cn_seo_keyword__priority
+msgid "优先级"
+msgstr "优先级"
+
+#. module: cn_website_seo
+#: model:ir.model.fields,field_description:cn_website_seo.field_website_page__seo_notes
+msgid "优化备注"
+msgstr "优化备注"
+
+#. module: cn_website_seo
+#: model_terms:ir.ui.view,arch_db:cn_website_seo.view_website_page_form_seo
+msgid "优化备注：改了什么、为什么"
+msgstr "优化备注：改了什么、为什么"
+
+#. module: cn_website_seo
+#: model:ir.model.fields,help:cn_website_seo.field_res_config_settings__seo_extra_robots
+#: model:ir.model.fields,help:cn_website_seo.field_website__seo_extra_robots
+msgid "会拼到 robots.txt 末尾，支持 Disallow: /web/xxx 这类自定义行"
+msgstr "会拼到 robots.txt 末尾，支持 Disallow: /web/xxx 这类自定义行"
+
+#. module: cn_website_seo
+#: model:ir.model.fields.selection,name:cn_website_seo.selection__cn_seo_keyword__priority__3
+msgid "低"
+msgstr "低"
+
+#. module: cn_website_seo
+#: model:ir.model.fields,field_description:cn_website_seo.field_cn_seo_audit__name
+#: model:ir.model.fields,field_description:cn_website_seo.field_cn_seo_audit_line__audit_id
+msgid "体检批次"
+msgstr "体检批次"
+
+#. module: cn_website_seo
+#: model:ir.model.fields,field_description:cn_website_seo.field_cn_seo_audit__date
+msgid "体检时间"
+msgstr "体检时间"
+
+#. module: cn_website_seo
+#: model:ir.actions.act_window,name:cn_website_seo.action_cn_seo_audit_line
+#: model_terms:ir.ui.view,arch_db:cn_website_seo.view_cn_seo_audit_line_search
+msgid "体检明细"
+msgstr "体检明细"
+
+#. module: cn_website_seo
+#: model_terms:ir.ui.view,arch_db:cn_website_seo.view_website_page_form_seo
+msgid "体检结果"
+msgstr "体检结果"
+
+#. module: cn_website_seo
+#: model:ir.model.fields,field_description:cn_website_seo.field_website_page__seo_issues
+msgid "体检问题"
+msgstr "体检问题"
+
+#. module: cn_website_seo
+#: model:ir.model.fields,field_description:cn_website_seo.field_cn_seo_audit__page_count
+msgid "体检页数"
+msgstr "体检页数"
+
+#. module: cn_website_seo
+#: model_terms:ir.ui.view,arch_db:cn_website_seo.res_config_settings_view_form_seo
+msgid "例如：芜湖某某精密制造有限公司"
+msgstr "例如：芜湖某某精密制造有限公司"
+
+#. module: cn_website_seo
+#: model_terms:ir.ui.view,arch_db:cn_website_seo.res_config_settings_view_form_seo
+msgid "允许列表"
+msgstr "允许列表"
+
+#. module: cn_website_seo
+#: model:ir.model.fields,field_description:cn_website_seo.field_res_config_settings__seo_ai_allow_bots
+#: model:ir.model.fields,field_description:cn_website_seo.field_website__seo_ai_allow_bots
+msgid "允许的 AI/搜索爬虫"
+msgstr "允许的 AI/搜索爬虫"
+
+#. module: cn_website_seo
+#: model_terms:ir.actions.act_window,help:cn_website_seo.action_cn_seo_keyword
+msgid "先录入要抢的词（品牌词 / 品类词 / 问答词），再挂到具体页面；覆盖率会自动算。"
+msgstr "先录入要抢的词（品牌词 / 品类词 / 问答词），再挂到具体页面；覆盖率会自动算。"
+
+#. module: cn_website_seo
+#: model:ir.actions.act_window,name:cn_website_seo.action_cn_seo_audit
+#: model:ir.ui.menu,name:cn_website_seo.menu_cn_seo_audit
+#: model_terms:ir.ui.view,arch_db:cn_website_seo.view_cn_seo_audit_form
+#: model_terms:ir.ui.view,arch_db:cn_website_seo.view_cn_seo_audit_list
+msgid "全站体检"
+msgstr "全站体检"
+
+#. module: cn_website_seo
+#: model:ir.model.fields.selection,name:cn_website_seo.selection__website__seo_ai_policy__block
+msgid "全部屏蔽 AI 爬虫"
+msgstr "全部屏蔽 AI 爬虫"
+
+#. module: cn_website_seo
+#: model:ir.model.fields.selection,name:cn_website_seo.selection__website__seo_ai_policy__allow
+msgid "全部放行"
+msgstr "全部放行"
+
+#. module: cn_website_seo
+#: model:ir.model.fields,field_description:cn_website_seo.field_cn_seo_keyword__name
+#: model_terms:ir.ui.view,arch_db:cn_website_seo.view_cn_seo_keyword_form
+#: model_terms:ir.ui.view,arch_db:cn_website_seo.view_cn_seo_keyword_search
+#: model_terms:ir.ui.view,arch_db:cn_website_seo.view_website_page_form_seo
+msgid "关键词"
+msgstr "关键词"
+
+#. module: cn_website_seo
+#: model:ir.actions.act_window,name:cn_website_seo.action_cn_seo_keyword
+#: model:ir.ui.menu,name:cn_website_seo.menu_cn_seo_keyword
+#: model_terms:ir.ui.view,arch_db:cn_website_seo.view_cn_seo_keyword_list
+msgid "关键词库"
+msgstr "关键词库"
+
+#. module: cn_website_seo
+#: model:ir.module.module,summary:base.module_cn_website_seo
+msgid "关键词库与曝光率、页面体检评分、JSON-LD 结构化数据、robots/llms.txt 与爬虫抓取留痕"
+msgstr "关键词库与曝光率、页面体检评分、JSON-LD 结构化数据、robots/llms.txt 与爬虫抓取留痕"
+
+#. module: cn_website_seo
+#: model:ir.model.fields,field_description:cn_website_seo.field_cn_seo_audit__keyword_count
+msgid "关键词数"
+msgstr "关键词数"
+
+#. module: cn_website_seo
+#: model:ir.model.fields,help:cn_website_seo.field_cn_seo_keyword__ai_target
+msgid "勾选后该词会进入 GEO 体检口径：页面是否有问答式内容"
+msgstr "勾选后该词会进入 GEO 体检口径：页面是否有问答式内容"
+
+#. module: cn_website_seo
+#: model:ir.model.fields,field_description:cn_website_seo.field_cn_seo_audit__pass_count
+msgid "及格页数（≥80）"
+msgstr "及格页数（≥80）"
+
+#. module: cn_website_seo
+#: model:ir.model.fields,field_description:cn_website_seo.field_cn_seo_keyword__active
+msgid "启用"
+msgstr "启用"
+
+#. module: cn_website_seo
+#: model_terms:ir.ui.view,arch_db:cn_website_seo.res_config_settings_view_form_seo
+msgid "品牌主页/社媒"
+msgstr "品牌主页/社媒"
+
+#. module: cn_website_seo
+#: model:ir.model.fields,field_description:cn_website_seo.field_res_config_settings__seo_org_same_as
+#: model:ir.model.fields,field_description:cn_website_seo.field_website__seo_org_same_as
+msgid "品牌主页/社媒链接"
+msgstr "品牌主页/社媒链接"
+
+#. module: cn_website_seo
+#: model:ir.model.fields.selection,name:cn_website_seo.selection__cn_seo_keyword__intent__brand
+msgid "品牌词"
+msgstr "品牌词"
+
+#. module: cn_website_seo
+#: model_terms:ir.ui.view,arch_db:cn_website_seo.res_config_settings_view_form_seo
+msgid "在页面 head 输出 Organization / WebSite / BreadcrumbList / WebPage，生成式引擎靠它识别实体"
+msgstr "在页面 head 输出 Organization / WebSite / BreadcrumbList / WebPage，生成式引擎靠它识别实体"
+
+#. module: cn_website_seo
+#: model:ir.model.fields,field_description:cn_website_seo.field_res_config_settings__seo_org_address
+#: model:ir.model.fields,field_description:cn_website_seo.field_website__seo_org_address
+#: model_terms:ir.ui.view,arch_db:cn_website_seo.res_config_settings_view_form_seo
+msgid "地址"
+msgstr "地址"
+
+#. module: cn_website_seo
+#: model:ir.model.fields.selection,name:cn_website_seo.selection__cn_seo_keyword__intent__local
+msgid "地域词"
+msgstr "地域词"
+
+#. module: cn_website_seo
+#: model:ir.model.fields,field_description:cn_website_seo.field_cn_seo_keyword__note
+msgid "备注"
+msgstr "备注"
+
+#. module: cn_website_seo
+#: model_terms:ir.ui.view,arch_db:cn_website_seo.view_cn_seo_keyword_form
+msgid "备注：这个词的落地思路"
+msgstr "备注：这个词的落地思路"
+
+#. module: cn_website_seo
+#: model_terms:ir.ui.view,arch_db:cn_website_seo.view_website_page_form_seo
+msgid "客户会直接问 AI 的那句话"
+msgstr "客户会直接问 AI 的那句话"
+
+#. module: cn_website_seo
+#: model:ir.model.fields,help:cn_website_seo.field_website_page__seo_target_question
+msgid "客户会直接问生成式引擎的那句话，例如「芜湖钣金加工厂怎么选」。填了会在 llms.txt 与 FAQPage 结构化数据里出现。"
+msgstr "客户会直接问生成式引擎的那句话，例如「芜湖钣金加工厂怎么选」。填了会在 llms.txt 与 FAQPage 结构化数据里出现。"
+
+#. module: cn_website_seo
+#: model_terms:ir.ui.view,arch_db:cn_website_seo.res_config_settings_view_form_seo
+msgid "屏蔽列表"
+msgstr "屏蔽列表"
+
+#. module: cn_website_seo
+#: model:ir.model.fields,field_description:cn_website_seo.field_res_config_settings__seo_ai_block_bots
+#: model:ir.model.fields,field_description:cn_website_seo.field_website__seo_ai_block_bots
+msgid "屏蔽的 AI 爬虫"
+msgstr "屏蔽的 AI 爬虫"
+
+#. module: cn_website_seo
+#: model:ir.model.fields.selection,name:cn_website_seo.selection__cn_seo_audit__state__done
+msgid "已完成"
+msgstr "已完成"
+
+#. module: cn_website_seo
+#: model:ir.model.fields.selection,name:cn_website_seo.selection__cn_seo_keyword__exposure_level__good
+msgid "已铺开"
+msgstr "已铺开"
+
+#. module: cn_website_seo
+#: model:ir.model.fields,field_description:cn_website_seo.field_cn_seo_audit__avg_score
+msgid "平均分"
+msgstr "平均分"
+
+#. module: cn_website_seo
+#: model:ir.model.fields,field_description:cn_website_seo.field_cn_seo_audit__fail_count
+msgid "待整改页数"
+msgstr "待整改页数"
+
+#. module: cn_website_seo
+#: model_terms:ir.ui.view,arch_db:cn_website_seo.view_cn_seo_audit_line_list
+msgid "待整改页面"
+msgstr "待整改页面"
+
+#. module: cn_website_seo
+#: model_terms:ir.ui.view,arch_db:cn_website_seo.view_cn_seo_audit_line_search
+msgid "待整改（<80）"
+msgstr "待整改（<80）"
+
+#. module: cn_website_seo
+#: model:ir.model.fields,help:cn_website_seo.field_cn_seo_keyword__monthly_volume
+msgid "手工填第三方工具（百度指数 / 5118 / 站长工具）看到的量级"
+msgstr "手工填第三方工具（百度指数 / 5118 / 站长工具）看到的量级"
+
+#. module: cn_website_seo
+#: model_terms:ir.ui.view,arch_db:cn_website_seo.view_cn_seo_audit_form
+#: model_terms:ir.ui.view,arch_db:cn_website_seo.view_cn_seo_audit_line_list
+msgid "打开页面"
+msgstr "打开页面"
+
+#. module: cn_website_seo
+#: model_terms:ir.ui.view,arch_db:cn_website_seo.view_website_page_form_seo
+msgid "抓取与收录"
+msgstr "抓取与收录"
+
+#. module: cn_website_seo
+#: model_terms:ir.ui.view,arch_db:cn_website_seo.view_cn_seo_crawl_log_search
+msgid "抓取失败（4xx/5xx）"
+msgstr "抓取失败（4xx/5xx）"
+
+#. module: cn_website_seo
+#: model_terms:ir.ui.view,arch_db:cn_website_seo.view_cn_seo_crawl_log_search
+msgid "抓取日志"
+msgstr "抓取日志"
+
+#. module: cn_website_seo
+#: model:ir.model.fields,field_description:cn_website_seo.field_cn_seo_crawl_log__path
+msgid "抓取路径"
+msgstr "抓取路径"
+
+#. module: cn_website_seo
+#: model_terms:ir.ui.view,arch_db:cn_website_seo.view_cn_seo_crawl_log_pivot
+msgid "抓取透视"
+msgstr "抓取透视"
+
+#. module: cn_website_seo
+#: model_terms:ir.ui.view,arch_db:cn_website_seo.view_cn_seo_crawl_log_graph
+msgid "抓取量"
+msgstr "抓取量"
+
+#. module: cn_website_seo
+#: model_terms:ir.ui.view,arch_db:cn_website_seo.view_cn_seo_keyword_search
+msgid "按优先级"
+msgstr "按优先级"
+
+#. module: cn_website_seo
+#: model_terms:ir.ui.view,arch_db:cn_website_seo.view_cn_seo_crawl_log_search
+msgid "按天"
+msgstr "按天"
+
+#. module: cn_website_seo
+#: model_terms:ir.ui.view,arch_db:cn_website_seo.res_config_settings_view_form_seo
+msgid "按已发布页面生成 llms.txt"
+msgstr "按已发布页面生成 llms.txt"
+
+#. module: cn_website_seo
+#: model_terms:ir.ui.view,arch_db:cn_website_seo.res_config_settings_view_form_seo
+msgid "按已发布页面自动生成；生成式引擎抓取前会先读 /llms.txt"
+msgstr "按已发布页面自动生成；生成式引擎抓取前会先读 /llms.txt"
+
+#. module: cn_website_seo
+#: model_terms:ir.ui.view,arch_db:cn_website_seo.view_cn_seo_keyword_search
+msgid "按意图"
+msgstr "按意图"
+
+#. module: cn_website_seo
+#: model_terms:ir.ui.view,arch_db:cn_website_seo.view_cn_seo_audit_line_search
+msgid "按批次"
+msgstr "按批次"
+
+#. module: cn_website_seo
+#: model_terms:ir.ui.view,arch_db:cn_website_seo.view_cn_seo_crawl_log_search
+msgid "按机器人"
+msgstr "按机器人"
+
+#. module: cn_website_seo
+#: model_terms:ir.ui.view,arch_db:cn_website_seo.view_cn_seo_keyword_form
+msgid "按标题自动挂页"
+msgstr "按标题自动挂页"
+
+#. module: cn_website_seo
+#: model_terms:ir.ui.view,arch_db:cn_website_seo.view_cn_seo_crawl_log_search
+msgid "按状态"
+msgstr "按状态"
+
+#. module: cn_website_seo
+#: model_terms:ir.ui.view,arch_db:cn_website_seo.view_cn_seo_crawl_log_search
+msgid "按类别"
+msgstr "按类别"
+
+#. module: cn_website_seo
+#: model:ir.model.fields,field_description:cn_website_seo.field_cn_seo_audit_line__desc_len
+msgid "描述字数"
+msgstr "描述字数"
+
+#. module: cn_website_seo
+#: model:ir.model.fields.selection,name:cn_website_seo.selection__cn_seo_crawl_log__bot_family__搜索引擎
+msgid "搜索引擎"
+msgstr "搜索引擎"
+
+#. module: cn_website_seo
+#: model_terms:ir.ui.view,arch_db:cn_website_seo.view_cn_seo_audit_line_search
+msgid "无主关键词"
+msgstr "无主关键词"
+
+#. module: cn_website_seo
+#: model_terms:ir.ui.view,arch_db:cn_website_seo.view_cn_seo_crawl_log_list
+msgid "时间"
+msgstr "时间"
+
+#. module: cn_website_seo
+#: model:ir.model.fields,field_description:cn_website_seo.field_cn_seo_audit__line_ids
+msgid "明细"
+msgstr "明细"
+
+#. module: cn_website_seo
+#: model:ir.model.fields,field_description:cn_website_seo.field_cn_seo_keyword__exposure_level
+msgid "曝光状态"
+msgstr "曝光状态"
+
+#. module: cn_website_seo
+#: model:ir.model.fields,field_description:cn_website_seo.field_website_page__seo_last_scan
+msgid "最近体检"
+msgstr "最近体检"
+
+#. module: cn_website_seo
+#: model:ir.model.fields,field_description:cn_website_seo.field_cn_seo_keyword__monthly_volume
+msgid "月搜索量参考"
+msgstr "月搜索量参考"
+
+#. module: cn_website_seo
+#: model:ir.model.fields.selection,name:cn_website_seo.selection__cn_seo_keyword__exposure_level__none
+msgid "未落地"
+msgstr "未落地"
+
+#. module: cn_website_seo
+#: model:ir.model.fields,help:cn_website_seo.field_website_page__seo_primary_keyword
+msgid "本页要抢的那一个词，体检以它为准"
+msgstr "本页要抢的那一个词，体检以它为准"
+
+#. module: cn_website_seo
+#: model:ir.model.fields,field_description:cn_website_seo.field_cn_seo_crawl_log__bot_name
+msgid "机器人"
+msgstr "机器人"
+
+#. module: cn_website_seo
+#: model:ir.model.fields,field_description:cn_website_seo.field_cn_seo_crawl_log__remote_ip
+msgid "来源 IP"
+msgstr "来源 IP"
+
+#. module: cn_website_seo
+#: model:ir.model.fields,field_description:cn_website_seo.field_cn_seo_keyword__title_hits
+msgid "标题命中页数"
+msgstr "标题命中页数"
+
+#. module: cn_website_seo
+#: model:ir.model.fields,field_description:cn_website_seo.field_cn_seo_audit_line__title_len
+msgid "标题字数"
+msgstr "标题字数"
+
+#. module: cn_website_seo
+#: model:ir.model.fields,field_description:cn_website_seo.field_cn_seo_keyword__coverage_rate
+msgid "标题覆盖率 %"
+msgstr "标题覆盖率 %"
+
+#. module: cn_website_seo
+#: model:ir.model.fields,field_description:cn_website_seo.field_cn_seo_audit_line__char_count
+msgid "正文字数"
+msgstr "正文字数"
+
+#. module: cn_website_seo
+#: model:ir.model.fields.selection,name:cn_website_seo.selection__website_page__seo_sitemap_changefreq__weekly
+msgid "每周"
+msgstr "每周"
+
+#. module: cn_website_seo
+#: model:ir.model.fields.selection,name:cn_website_seo.selection__website_page__seo_sitemap_changefreq__yearly
+msgid "每年"
+msgstr "每年"
+
+#. module: cn_website_seo
+#: model:ir.model.fields.selection,name:cn_website_seo.selection__website_page__seo_sitemap_changefreq__daily
+msgid "每日"
+msgstr "每日"
+
+#. module: cn_website_seo
+#: model:ir.model.fields.selection,name:cn_website_seo.selection__website_page__seo_sitemap_changefreq__monthly
+msgid "每月"
+msgstr "每月"
+
+#. module: cn_website_seo
+#: model_terms:ir.actions.act_window,help:cn_website_seo.action_cn_seo_audit
+msgid "点「新建」再点「运行体检」，会逐页打分并列出待改项。"
+msgstr "点「新建」再点「运行体检」，会逐页打分并列出待改项。"
+
+#. module: cn_website_seo
+#: model:ir.actions.act_window,name:cn_website_seo.action_cn_seo_crawl_log
+#: model:ir.model,name:cn_website_seo.model_cn_seo_crawl_log
+#: model:ir.ui.menu,name:cn_website_seo.menu_cn_seo_crawl_log
+#: model_terms:ir.ui.view,arch_db:cn_website_seo.view_cn_seo_crawl_log_list
+msgid "爬虫抓取日志"
+msgstr "爬虫抓取日志"
+
+#. module: cn_website_seo
+#: model_terms:ir.ui.view,arch_db:cn_website_seo.res_config_settings_view_form_seo
+msgid "爬虫抓取留痕"
+msgstr "爬虫抓取留痕"
+
+#. module: cn_website_seo
+#: model:ir.model.fields,field_description:cn_website_seo.field_cn_seo_crawl_log__status_class
+msgid "状态归类"
+msgstr "状态归类"
+
+#. module: cn_website_seo
+#: model:ir.model.fields.selection,name:cn_website_seo.selection__cn_seo_crawl_log__bot_family__生成式_ai
+#: model_terms:ir.ui.view,arch_db:cn_website_seo.view_cn_seo_crawl_log_search
+msgid "生成式 AI"
+msgstr "生成式 AI"
+
+#. module: cn_website_seo
+#: model:ir.model.fields,help:cn_website_seo.field_website_page__seo_canonical_url
+msgid "留空则用系统默认 canonical"
+msgstr "留空则用系统默认 canonical"
+
+#. module: cn_website_seo
+#: model:ir.model.fields,help:cn_website_seo.field_res_config_settings__seo_org_name
+#: model:ir.model.fields,help:cn_website_seo.field_website__seo_org_name
+msgid "留空取网站名称"
+msgstr "留空取网站名称"
+
+#. module: cn_website_seo
+#: model_terms:ir.ui.view,arch_db:cn_website_seo.view_website_page_form_seo
+msgid "留空用系统默认"
+msgstr "留空用系统默认"
+
+#. module: cn_website_seo
+#: model:ir.model.fields,field_description:cn_website_seo.field_website_page__seo_keyword_ids
+msgid "目标关键词"
+msgstr "目标关键词"
+
+#. module: cn_website_seo
+#: model:ir.model.fields,field_description:cn_website_seo.field_cn_seo_keyword__page_ids
+#: model_terms:ir.ui.view,arch_db:cn_website_seo.view_cn_seo_keyword_form
+msgid "目标页面"
+msgstr "目标页面"
+
+#. module: cn_website_seo
+#: model_terms:ir.ui.view,arch_db:cn_website_seo.view_cn_seo_audit_form
+msgid "看待整改页面"
+msgstr "看待整改页面"
+
+#. module: cn_website_seo
+#: model:ir.model.fields.selection,name:cn_website_seo.selection__cn_seo_crawl_log__bot_family__社交/预览
+msgid "社交/预览"
+msgstr "社交/预览"
+
+#. module: cn_website_seo
+#: model:ir.model.fields,field_description:cn_website_seo.field_cn_seo_crawl_log__bot_family
+msgid "类别"
+msgstr "类别"
+
+#. module: cn_website_seo
+#: model:ir.model.fields,field_description:cn_website_seo.field_res_config_settings__seo_org_name
+#: model:ir.model.fields,field_description:cn_website_seo.field_website__seo_org_name
+#: model_terms:ir.ui.view,arch_db:cn_website_seo.res_config_settings_view_form_seo
+msgid "组织名称"
+msgstr "组织名称"
+
+#. module: cn_website_seo
+#: model_terms:ir.ui.view,arch_db:cn_website_seo.view_website_page_form_seo
+msgid "结构化数据与 AI 问答"
+msgstr "结构化数据与 AI 问答"
+
+#. module: cn_website_seo
+#: model:ir.model.fields,field_description:cn_website_seo.field_website_page__seo_schema_type
+msgid "结构化数据类型"
+msgstr "结构化数据类型"
+
+#. module: cn_website_seo
+#: model_terms:ir.ui.view,arch_db:cn_website_seo.res_config_settings_view_form_seo
+msgid "结构化数据（JSON-LD）"
+msgstr "结构化数据（JSON-LD）"
+
+#. module: cn_website_seo
+#: model:ir.model.fields,field_description:cn_website_seo.field_cn_seo_audit__note
+msgid "结论"
+msgstr "结论"
+
+#. module: cn_website_seo
+#: model:ir.model.fields,field_description:cn_website_seo.field_cn_seo_audit__website_id
+#: model:ir.model.fields,field_description:cn_website_seo.field_cn_seo_crawl_log__website_id
+#: model:ir.model.fields,field_description:cn_website_seo.field_cn_seo_keyword__website_id
+msgid "网站"
+msgstr "网站"
+
+#. module: cn_website_seo
+#: model:ir.module.module,shortdesc:base.module_cn_website_seo
+msgid "网站 SEO / AEO / GEO 优化 (cn_website_seo)"
+msgstr "网站 SEO / AEO / GEO 优化 (cn_website_seo)"
+
+#. module: cn_website_seo
+#: model:ir.model.fields,field_description:cn_website_seo.field_cn_seo_crawl_log__duration_ms
+msgid "耗时 (ms)"
+msgstr "耗时 (ms)"
+
+#. module: cn_website_seo
+#: model:ir.model.fields,field_description:cn_website_seo.field_res_config_settings__seo_org_phone
+#: model:ir.model.fields,field_description:cn_website_seo.field_website__seo_org_phone
+#: model_terms:ir.ui.view,arch_db:cn_website_seo.res_config_settings_view_form_seo
+msgid "联系电话"
+msgstr "联系电话"
+
+#. module: cn_website_seo
+#: model:ir.model.fields,field_description:cn_website_seo.field_res_config_settings__seo_org_email
+#: model:ir.model.fields,field_description:cn_website_seo.field_website__seo_org_email
+#: model_terms:ir.ui.view,arch_db:cn_website_seo.res_config_settings_view_form_seo
+msgid "联系邮箱"
+msgstr "联系邮箱"
+
+#. module: cn_website_seo
+#: model:ir.model.fields.selection,name:cn_website_seo.selection__cn_seo_audit__state__draft
+msgid "草稿"
+msgstr "草稿"
+
+#. module: cn_website_seo
+#: model_terms:ir.ui.view,arch_db:cn_website_seo.view_cn_seo_keyword_form
+msgid "覆盖页面"
+msgstr "覆盖页面"
+
+#. module: cn_website_seo
+#: model:ir.model.fields,field_description:cn_website_seo.field_cn_seo_keyword__page_count
+msgid "覆盖页面数"
+msgstr "覆盖页面数"
+
+#. module: cn_website_seo
+#: model_terms:ir.ui.view,arch_db:cn_website_seo.res_config_settings_view_form_seo
+msgid "记录 Googlebot / Bingbot / GPTBot 等抓了哪些路径、状态码与耗时，用来盯抓取成功率与死链"
+msgstr "记录 Googlebot / Bingbot / GPTBot 等抓了哪些路径、状态码与耗时，用来盯抓取成功率与死链"
+
+#. module: cn_website_seo
+#: model:ir.model.fields,field_description:cn_website_seo.field_res_config_settings__seo_track_bots
+#: model:ir.model.fields,field_description:cn_website_seo.field_website__seo_track_bots
+msgid "记录爬虫抓取日志"
+msgstr "记录爬虫抓取日志"
+
+#. module: cn_website_seo
+#: model:ir.model.fields,field_description:cn_website_seo.field_cn_seo_audit_line__score
+msgid "评分"
+msgstr "评分"
+
+#. module: cn_website_seo
+#: model:ir.model.fields,field_description:cn_website_seo.field_cn_seo_keyword__intent
+msgid "词的意图"
+msgstr "词的意图"
+
+#. module: cn_website_seo
+#: model:ir.model.fields,field_description:cn_website_seo.field_cn_seo_crawl_log__lang
+msgid "语言"
+msgstr "语言"
+
+#. module: cn_website_seo
+#: model:ir.model.fields,field_description:cn_website_seo.field_res_config_settings__seo_enable_jsonld
+#: model:ir.model.fields,field_description:cn_website_seo.field_website__seo_enable_jsonld
+msgid "输出 JSON-LD 结构化数据"
+msgstr "输出 JSON-LD 结构化数据"
+
+#. module: cn_website_seo
+#: model_terms:ir.ui.view,arch_db:cn_website_seo.view_cn_seo_audit_form
+msgid "运行体检"
+msgstr "运行体检"
+
+#. module: cn_website_seo
+#: model_terms:ir.ui.view,arch_db:cn_website_seo.res_config_settings_view_form_seo
+msgid "运行全站 SEO 体检"
+msgstr "运行全站 SEO 体检"
+
+#. module: cn_website_seo
+#: model_terms:ir.actions.act_window,help:cn_website_seo.action_cn_seo_audit
+msgid "还没有体检记录"
+msgstr "还没有体检记录"
+
+#. module: cn_website_seo
+#: model_terms:ir.actions.act_window,help:cn_website_seo.action_cn_seo_keyword
+msgid "还没有关键词"
+msgstr "还没有关键词"
+
+#. module: cn_website_seo
+#: model:ir.model.fields,field_description:cn_website_seo.field_res_config_settings__seo_extra_robots
+#: model:ir.model.fields,field_description:cn_website_seo.field_website__seo_extra_robots
+msgid "追加 robots.txt 规则"
+msgstr "追加 robots.txt 规则"
+
+#. module: cn_website_seo
+#: model_terms:ir.ui.view,arch_db:cn_website_seo.res_config_settings_view_form_seo
+msgid "追加规则"
+msgstr "追加规则"
+
+#. module: cn_website_seo
+#: model_terms:ir.ui.view,arch_db:cn_website_seo.res_config_settings_view_form_seo
+msgid "选择性放行检索型 AI（OAI-SearchBot / PerplexityBot 等），屏蔽训练型（GPTBot / CCBot / Bytespider）"
+msgstr "选择性放行检索型 AI（OAI-SearchBot / PerplexityBot 等），屏蔽训练型（GPTBot / CCBot / Bytespider）"
+
+#. module: cn_website_seo
+#: model:ir.model.fields.selection,name:cn_website_seo.selection__website__seo_ai_policy__selective
+msgid "选择性：放检索型 AI，挡训练型 AI"
+msgstr "选择性：放检索型 AI，挡训练型 AI"
+
+#. module: cn_website_seo
+#: model:ir.model.fields,help:cn_website_seo.field_res_config_settings__seo_ai_allow_bots
+#: model:ir.model.fields,help:cn_website_seo.field_res_config_settings__seo_ai_block_bots
+#: model:ir.model.fields,help:cn_website_seo.field_website__seo_ai_allow_bots
+#: model:ir.model.fields,help:cn_website_seo.field_website__seo_ai_block_bots
+msgid "逗号分隔的 User-Agent 名"
+msgstr "逗号分隔的 User-Agent 名"
+
+#. module: cn_website_seo
+#: model:ir.model.fields.selection,name:cn_website_seo.selection__cn_seo_keyword__exposure_level__partial
+msgid "部分覆盖"
+msgstr "部分覆盖"
+
+#. module: cn_website_seo
+#: model_terms:ir.ui.view,arch_db:cn_website_seo.view_cn_seo_audit_form
+msgid "重新体检"
+msgstr "重新体检"
+
+#. module: cn_website_seo
+#: model_terms:ir.ui.view,arch_db:cn_website_seo.view_website_page_form_seo
+msgid "重新体检本页"
+msgstr "重新体检本页"
+
+#. module: cn_website_seo
+#: model:ir.model.fields.selection,name:cn_website_seo.selection__cn_seo_keyword__intent__longtail
+msgid "长尾词"
+msgstr "长尾词"
+
+#. module: cn_website_seo
+#: model:ir.model.fields,help:cn_website_seo.field_cn_seo_keyword__intent
+msgid "问答词用于生成式引擎：客户会直接问 AI「XX 怎么选」，这类词决定是否被引用"
+msgstr "问答词用于生成式引擎：客户会直接问 AI「XX 怎么选」，这类词决定是否被引用"
+
+#. module: cn_website_seo
+#: model:ir.model.fields.selection,name:cn_website_seo.selection__cn_seo_keyword__intent__question
+msgid "问答词（AEO/GEO）"
+msgstr "问答词（AEO/GEO）"
+
+#. module: cn_website_seo
+#: model:ir.model.fields,field_description:cn_website_seo.field_cn_seo_audit_line__issues
+msgid "问题清单"
+msgstr "问题清单"
+
+#. module: cn_website_seo
+#: model:ir.model.fields,field_description:cn_website_seo.field_cn_seo_keyword__ai_target
+#: model_terms:ir.ui.view,arch_db:cn_website_seo.view_cn_seo_keyword_search
+msgid "面向生成式引擎"
+msgstr "面向生成式引擎"
+
+#. module: cn_website_seo
+#: model:ir.model.fields,field_description:cn_website_seo.field_cn_seo_audit_line__page_id
+msgid "页面"
+msgstr "页面"
+
+#. module: cn_website_seo
+#: model:ir.model.fields,help:cn_website_seo.field_website_page__seo_h1
+msgid "页面唯一 H1；留空时体检会尝试从页面内容里找"
+msgstr "页面唯一 H1；留空时体检会尝试从页面内容里找"
+
+#. module: cn_website_seo
+#: model:ir.model.fields,field_description:cn_website_seo.field_website_page__seo_summary
+msgid "页面摘要（给 AI 读）"
+msgstr "页面摘要（给 AI 读）"
+
+#. module: cn_website_seo
+#: model:ir.model.fields,field_description:cn_website_seo.field_cn_seo_audit_line__page_last_scan
+msgid "页面最近体检"
+msgstr "页面最近体检"
+
+#. module: cn_website_seo
+#: model:ir.model.fields,field_description:cn_website_seo.field_cn_seo_audit_line__title
+msgid "页面标题"
+msgstr "页面标题"
+
+#. module: cn_website_seo
+#: model:ir.model.fields,field_description:cn_website_seo.field_website_page__seo_stats
+msgid "页面统计"
+msgstr "页面统计"
+
+#. module: cn_website_seo
+#: model:ir.model.fields,help:cn_website_seo.field_cn_seo_keyword__name
+msgid "页面要抢的词，建议一个页面一个主词"
+msgstr "页面要抢的词，建议一个页面一个主词"
+
+#. module: cn_website_seo
+#: model:ir.model.fields,field_description:cn_website_seo.field_cn_seo_audit_line__url
+msgid "页面路径"
+msgstr "页面路径"
+
+#. module: cn_website_seo
+#: model:ir.model.fields.selection,name:cn_website_seo.selection__cn_seo_keyword__priority__1
+msgid "高"
+msgstr "高"
+
+#. module: cn_website_seo
+#: model_terms:ir.ui.view,arch_db:cn_website_seo.view_cn_seo_keyword_search
+msgid "高优先级"
+msgstr "高优先级"

@@ -65,7 +65,7 @@ class AccountMove(models.Model):
 
     cn_voucher_word = fields.Selection(
         selection=[('记', '记'), ('收', '收'), ('付', '付'), ('转', '转')],
-        string='凭证字', default='记', required=True,
+        string='凭证字', default='记',
     )
     cn_voucher_no = fields.Integer(string='凭证号', copy=False, help='同一凭证字、同一年度内连续编号')
     cn_voucher_label = fields.Char(
@@ -81,6 +81,11 @@ class AccountMove(models.Model):
     cn_review_state = fields.Selection(
         selection=[('draft', '待审核'), ('reviewed', '已审核')],
         string='审核状态', compute='_compute_cn_review_state', store=True,
+    )
+    cn_auto_generated = fields.Boolean(
+        string='系统自动凭证', copy=False, readonly=True, default=False,
+        help='由收款确认、期末结转等系统流程生成的凭证，无需人工审核；'
+             '手工凭证一律需要审核后才能记账。',
     )
 
     @api.depends('cn_voucher_word', 'cn_voucher_no')
@@ -111,32 +116,61 @@ class AccountMove(models.Model):
         self.ensure_one()
         if self.cn_voucher_no:
             return self.cn_voucher_no
+        date = self.date or fields.Date.context_today(self)
+        word = self.cn_voucher_word or '记'
+        seq = self._cn_get_sequence(word, date.year)
+        # 兼容历史凭证号：序列未推进到历史最大值时先对齐，避免新号与旧号重复
         self.env.cr.execute(
             """
             SELECT COALESCE(MAX(cn_voucher_no), 0)
               FROM account_move
              WHERE company_id = %s
                AND cn_voucher_word = %s
-               AND date_trunc('year', date) = date_trunc('year', %s::date)
+               AND EXTRACT(YEAR FROM date) = %s
             """,
-            (self.company_id.id, self.cn_voucher_word or '记', self.date or fields.Date.context_today(self)),
+            (self.company_id.id, word, date.year),
         )
         last = self.env.cr.fetchone()[0] or 0
-        self.write({'cn_voucher_no': last + 1})
-        return last + 1
+        if last >= (seq.number_next_actual or 0):
+            seq.number_next = last + 1
+        self.write({'cn_voucher_no': seq.next_by_id()})
+        return self.cn_voucher_no
+
+    @api.model
+    def _cn_get_sequence(self, word, year):
+        """每（公司, 凭证字, 年度）一条 no_gap 序列：数据库行锁分配，并发不会重号。"""
+        company = self.env.company
+        code = 'cn.voucher.%d.%s.%d' % (company.id, word, year)
+        Sequence = self.env['ir.sequence'].sudo()
+        seq = Sequence.search([('code', '=', code)], limit=1)
+        if not seq:
+            seq = Sequence.create({
+                'name': '中国记账凭证 %s %s' % (word, year),
+                'code': code,
+                'implementation': 'no_gap',
+                'padding': 4,
+                'number_next': 1,
+                'number_increment': 1,
+                'company_id': company.id,
+            })
+        return seq
 
     @api.constrains('cn_voucher_no', 'cn_voucher_word', 'date', 'company_id')
     def _check_cn_voucher_unique(self):
         for move in self.filtered('cn_voucher_no'):
-            duplicate = self.search_count([
-                ('id', '!=', move.id),
-                ('company_id', '=', move.company_id.id),
-                ('cn_voucher_word', '=', move.cn_voucher_word),
-                ('cn_voucher_no', '=', move.cn_voucher_no),
-                ('date', '>=', move.date.replace(month=1, day=1) if move.date else False),
-                ('date', '<=', move.date.replace(month=12, day=31) if move.date else False),
-            ])
-            if duplicate:
+            if not move.date:
+                continue
+            self.env.cr.execute(
+                """
+                SELECT count(*) FROM account_move
+                 WHERE id <> %s AND company_id = %s
+                   AND cn_voucher_word = %s AND cn_voucher_no = %s
+                   AND EXTRACT(YEAR FROM date) = %s
+                """,
+                (move.id, move.company_id.id, move.cn_voucher_word,
+                 move.cn_voucher_no, move.date.year),
+            )
+            if self.env.cr.fetchone()[0]:
                 raise ValidationError('凭证号 %s 在本年度重复，请重新编号。' % move.cn_voucher_label)
 
     # ------------------------------------------------------------------
@@ -158,24 +192,44 @@ class AccountMove(models.Model):
         return True
 
     def action_cn_unreview(self):
+        is_manager = self.env.user.has_group('account.group_account_manager')
         for move in self:
             if move.state != 'draft':
                 raise UserError('已记账的凭证不能取消审核。')
+            if not (is_manager or move.cn_reviewed_by == self.env.user):
+                raise UserError('只有审核人本人或会计管理员可以取消审核。')
             move.write({'cn_reviewed_by': False, 'cn_review_date': False})
         return True
 
     # ------------------------------------------------------------------
     # 记账
     # ------------------------------------------------------------------
+    def _cn_check_review_gate(self):
+        """三岗分立的唯一校验入口：手工凭证未审核不许记账。
+        系统自动凭证（cn_auto_generated）豁免，并在凭证上留痕。
+        注意：只在 action_post 上校验，不在 _post 上兜底 —— 库存出库、工资、
+        折旧等系统单据直接调用 _post 生成凭证，若在 _post 拦截会让这些业务无法记账。"""
+        if not self.env.company.cn_require_voucher_review:
+            return
+        pending = self.filtered(
+            lambda m: m.move_type == 'entry' and m.state == 'draft'
+            and not m.cn_reviewed_by and not m.cn_auto_generated)
+        if pending:
+            raise UserError('以下凭证尚未审核，不能记账：%s'
+                            % '、'.join(pending.mapped('cn_voucher_label') or ['新凭证']))
+
+    def _cn_post_system(self):
+        """系统自动生成的凭证统一走这里：打标记后过账，不需要人工审核。"""
+        for move in self:
+            if not move.cn_auto_generated:
+                move.write({'cn_auto_generated': True})
+        return self.action_post()
+
     def action_post(self):
         for move in self:
             if move.move_type == 'entry' and move.state == 'draft' and not move.cn_voucher_no:
                 move._cn_assign_voucher_no()
-        if self.env.company.cn_require_voucher_review and not self.env.context.get('cn_skip_review'):
-            pending = self.filtered(lambda m: m.move_type == 'entry' and m.state == 'draft' and not m.cn_reviewed_by)
-            if pending:
-                raise UserError('以下凭证尚未审核，不能记账：%s'
-                                % '、'.join(pending.mapped('cn_voucher_label') or ['新凭证']))
+        self._cn_check_review_gate()
         result = super().action_post()
         for move in self:
             if move.state == 'posted' and not move.cn_posted_by:

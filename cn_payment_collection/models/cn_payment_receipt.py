@@ -177,6 +177,13 @@ class CnPaymentReceipt(models.Model):
             'line_ids': [(0, 0, line) for line in lines],
         }
 
+    def _cn_post_move(self, move):
+        """系统生成凭证过账：装了 l10n_cn_plus 走自动凭证通道（免人工审核并留痕），否则标准过账。"""
+        if hasattr(move, '_cn_post_system'):
+            move._cn_post_system()
+        else:
+            move.action_post()
+        return move
     def _create_entry(self):
         """无发票收款：借 收款科目(净额) / 借 手续费 / 贷 应收或预收。"""
         self.ensure_one()
@@ -207,7 +214,7 @@ class CnPaymentReceipt(models.Model):
                 'credit': 0.0,
             })
         move = self.env['account.move'].create(self._entry_vals(lines))
-        move.with_context(cn_skip_review=True).action_post()
+        self._cn_post_move(move)
         self.move_id = move
 
     def _pay_invoice(self):
@@ -249,7 +256,7 @@ class CnPaymentReceipt(models.Model):
                 'credit': 0.0,
             })
         move = self.env['account.move'].create(self._entry_vals(lines))
-        move.with_context(cn_skip_review=True).action_post()
+        self._cn_post_move(move)
         self.move_id = move
 
         # 与发票应收行做核销，发票付款状态自动变为 已付款/部分付款
@@ -280,7 +287,7 @@ class CnPaymentReceipt(models.Model):
             'debit': 0.0,
             'credit': self.amount,
         }], ref_suffix='退款'))
-        move.with_context(cn_skip_review=True).action_post()
+        self._cn_post_move(move)
         self.move_id = move
 
     def _action_open_receipt(self, receipt):

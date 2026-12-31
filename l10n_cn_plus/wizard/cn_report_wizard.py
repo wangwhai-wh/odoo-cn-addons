@@ -15,7 +15,7 @@ BS_ASSETS = [
     ('应收账款', [('1122', 1)]),
     ('预付款项', [('1123', 1)]),
     ('其他应收款', [('1221', 1)]),
-    ('存货', [('14', 1)]),
+    ('存货', [('14', 1), ('5001', 1), ('5101', 1)]),
     ('固定资产', [('1601', 1), ('1602', -1)]),
     ('在建工程', [('1604', 1)]),
     ('无形资产', [('1701', 1)]),
@@ -34,22 +34,23 @@ BS_LIABILITIES = [
 BS_EQUITY = [
     ('实收资本（股本）', [('4001', -1)]),
     ('资本公积', [('4002', -1)]),
+    ('其他综合收益', [('4003', -1)]),
     ('盈余公积', [('4101', -1)]),
     ('未分配利润', [('4103', -1), ('4104', -1)]),
 ]
 
 # 利润表项目：借贷方向 1 = 贷方发生为正（收入），-1 = 借方发生为正（成本费用）
 IS_ROWS = [
-    ('一、营业收入', [('5001', 1), ('5051', 1), ('6001', 1), ('6051', 1)], 'revenue'),
-    ('减：营业成本', [('5401', -1), ('6401', -1)], 'expense'),
+    ('一、营业收入', [('6001', 1), ('6051', 1), ('6041', 1)], 'revenue'),
+    ('减：营业成本', [('6401', -1), ('6402', -1), ('5401', -1)], 'expense'),
     ('税金及附加', [('5402', -1), ('6403', -1)], 'expense'),
     ('销售费用', [('5601', -1), ('6601', -1)], 'expense'),
     ('管理费用', [('5602', -1), ('6602', -1)], 'expense'),
     ('财务费用', [('5603', -1), ('6603', -1)], 'expense'),
-    ('加：其他收益', [('5111', 1), ('6111', 1)], 'other_income'),
-    ('投资收益', [('5101', 1), ('6101', 1)], 'other_income'),
+    ('加：其他收益', [('6301', 1), ('5111', 1)], 'other_income'),
+    ('投资收益', [('6111', 1), ('6101', 1)], 'other_income'),
     ('二、营业利润', [], 'sub_operating'),
-    ('加：营业外收入', [('5301', 1), ('6301', 1)], 'other_income'),
+    ('加：营业外收入', [], 'other_income'),
     ('减：营业外支出', [('5604', -1), ('6711', -1)], 'expense'),
     ('三、利润总额', [], 'sub_pretax'),
     ('减：所得税费用', [('5801', -1), ('6801', -1)], 'expense'),
@@ -65,15 +66,15 @@ IS_ROWS = [
 NEW_CODE_RULES = [
     ('6601', 'sell'), ('5601', 'sell'),
     ('6602', 'admin'), ('5602', 'admin'),
-    ('6603', 'fin'), ('5603', 'fin'), ('6604', 'rd'),
+    ('6603', 'fin'), ('5603', 'fin'), ('6604', 'rd'), ('5301', 'rd'),
     ('6403', 'tax'), ('5402', 'tax'), ('5403', 'tax'),
     ('6401', 'op_cost'), ('6402', 'op_cost'), ('5401', 'op_cost'), ('5405', 'op_cost'),
-    ('6001', 'op_rev'), ('6051', 'op_rev'), ('5001', 'op_rev'), ('5051', 'op_rev'),
-    ('6701', 'asset_impair'), ('6702', 'credit_impair'),
+    ('6001', 'op_rev'), ('6051', 'op_rev'), ('6041', 'op_rev'),
+    ('6701', 'asset_impair'), ('6702', 'credit_impair'), ('6721', 'credit_impair'),
     ('6101', 'fv'), ('6102', 'fv'),
-    ('6111', 'invest'), ('5101', 'invest'),
+    ('6111', 'invest'),
     ('6115', 'disposal'),
-    ('6301', 'nonop_in'), ('5301', 'nonop_in'),
+    ('6301', 'other_income'),
     ('6711', 'nonop_out'), ('5711', 'nonop_out'),
     ('6801', 'income_tax'), ('5801', 'income_tax'),
     ('6901', 'oci'),
@@ -125,8 +126,9 @@ class CnReportWizard(models.TransientModel):
         string='报表类型', default='trial', required=True,
     )
     date_from = fields.Date(string='开始日期', required=True,
-                            default=lambda self: fields.Date.today().replace(month=1, day=1))
-    date_to = fields.Date(string='结束日期', required=True, default=fields.Date.today)
+                            default=lambda self: fields.Date.context_today(self).replace(month=1, day=1))
+    date_to = fields.Date(string='结束日期', required=True,
+                          default=lambda self: fields.Date.context_today(self))
     account_ids = fields.Many2many('account.account', string='指定科目',
                                    help='留空表示全部科目（总账/明细账可按科目筛选）')
     include_zero = fields.Boolean(string='显示无发生额科目', default=False)
@@ -392,7 +394,22 @@ class CnReportWizard(models.TransientModel):
     def _journal_types(self):
         return {'cash': ['cash'], 'bank': ['bank']}.get(self.report_type)
 
+    def _cn_journal_accounts(self):
+        """日记账只应列货币资金科目：取该类型日记账的默认科目，
+        没有默认科目时退回 asset_cash 类型科目。"""
+        types = self._journal_types() or []
+        journals = self.env['account.journal'].search(
+            [('type', 'in', types), ('company_id', '=', self.company_id.id)])
+        accounts = journals.mapped('default_account_id')
+        if not accounts:
+            accounts = self.env['account.account'].search(
+                [('company_ids', 'in', self.company_id.id), ('account_type', '=', 'asset_cash')],
+                order='code')
+        return accounts
+
     def _ledger_lines(self, account):
+        # 中国账簿按科目取数，不按 Odoo 日记账（journal）过滤：
+        # 同一银行科目可能出现在 MISC 等多种日记账里，按 journal 过滤会漏账。
         domain = [
             ('parent_state', '=', 'posted'),
             ('account_id', '=', account.id),
@@ -400,15 +417,12 @@ class CnReportWizard(models.TransientModel):
             ('date', '>=', self.date_from),
             ('date', '<=', self.date_to),
         ]
-        types = self._journal_types()
-        if types:
-            domain.append(('journal_id.type', 'in', types))
         return self.env['account.move.line'].search(domain, order='date, move_id, id')
 
-    def _cn_ledger_blocks(self, monthly=False):
+    def _cn_ledger_blocks(self, monthly=False, accounts=None, keep_empty=False):
         data = self._balance_map()
         blocks = []
-        for account in self._accounts():
+        for account in (accounts if accounts is not None else self._accounts()):
             open_bal = data.get(account.id, (0.0,) * 5)[0]
             lines = self._ledger_lines(account)
             rows = []
@@ -443,7 +457,7 @@ class CnReportWizard(models.TransientModel):
                         'credit': self._fmt(line.credit) if line.credit else '',
                         'balance': self._fmt(running),
                     })
-            if not rows and not self.include_zero and not open_bal:
+            if not rows and not self.include_zero and not open_bal and not keep_empty:
                 continue
             od, oc = self._split(open_bal)
             cd, cc = self._split(running)
@@ -466,6 +480,13 @@ class CnReportWizard(models.TransientModel):
             return self._cn_trial_balance_data()
         if self.report_type == 'partner_ledger':
             return self._cn_partner_data()
+        if self.report_type in ('cash', 'bank'):
+            # 日记账：只按货币资金科目出页，避免把应收/应付等对方科目当作账页；
+            # keep_empty 让本月无发生额的货币资金科目也出空白账页（法定账簿要按月打印）
+            return {'type': 'detail',
+                    'blocks': self._cn_ledger_blocks(monthly=False,
+                                                     accounts=self._cn_journal_accounts(),
+                                                     keep_empty=True)}
         if self.report_type == 'general':
             return {'type': 'general', 'blocks': self._cn_ledger_blocks(monthly=True)}
         return {'type': 'detail', 'blocks': self._cn_ledger_blocks(monthly=False)}

@@ -1,6 +1,10 @@
 # -*- coding: utf-8 -*-
+import logging
+
 from odoo import api, fields, models
 from odoo.exceptions import UserError
+
+_logger = logging.getLogger(__name__)
 
 
 class MesOrder(models.Model):
@@ -209,8 +213,14 @@ class MesOrder(models.Model):
                 move.quantity = move.product_uom_qty
             try:
                 picking.with_context(skip_backorder=True, skip_sms=True).button_validate()
-            except Exception:
-                pass
+            except Exception as exc:  # noqa: BLE001
+                # 不阻断开工，但必须留痕：静默失败会让拣货单停在待处理，
+                # 库存未扣减而界面看起来已发料，造成账实不符且无从排查。
+                _logger.warning('MES %s 生产拣货单 %s 自动校验失败：%s',
+                                order.name, picking.name, exc)
+                order.message_post(body='生产拣货单 %s 自动校验失败：%s<br/>'
+                                        '该单可能仍为「待处理」，库存未扣减，请仓库人工确认。'
+                                   % (picking.name, exc))
             order.production_picking_id = picking.id
 
     # ------------------------------------------------------------------
@@ -239,8 +249,9 @@ class MesOrder(models.Model):
                     'origin': order.name,
                     'line_ids': lines,
                 })
-            except Exception:
-                pass
+            except Exception as exc:  # noqa: BLE001
+                # 同样不阻断完工，但记日志：否则成品检验单漏建无人知晓。
+                _logger.warning('MES %s 生成成品检验单失败：%s', order.name, exc)
 
 
 class MesOrderProcess(models.Model):

@@ -2,13 +2,21 @@
 import json
 import urllib.parse
 import urllib.request
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 
 from odoo.exceptions import UserError, ValidationError
 
 from .crypto import rsa2_sign, rsa2_verify
 
 ALIPAY_GATEWAY = 'https://openapi.alipay.com/gateway.do'
+# 支付宝要求 timestamp 为北京时间（GMT+8）。服务器若是 UTC，直接用
+# datetime.now() 会差 8 小时，网关会以「时间戳非法」拒单。
+CN_TZ = timezone(timedelta(hours=8))
+
+
+def cn_now():
+    """当前北京时间（naive，去掉 tzinfo 供 strftime 用）。"""
+    return datetime.now(CN_TZ).replace(tzinfo=None)
 
 
 def _read_json(resp):
@@ -38,7 +46,7 @@ class AlipayGateway:
             'format': 'JSON',
             'charset': 'utf-8',
             'sign_type': 'RSA2',
-            'timestamp': datetime.now().strftime('%Y-%m-%d %H:%M:%S'),
+            'timestamp': cn_now().strftime('%Y-%m-%d %H:%M:%S'),
             'version': '1.0',
         }
         if notify_url:

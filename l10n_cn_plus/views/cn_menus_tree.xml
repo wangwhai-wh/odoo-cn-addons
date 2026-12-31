@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <data>
-        <!-- 菜单骨架：必须比所有引用 parent="menu_cn_*" 的视图文件先加载，
+        <!-- 菜单骨架：必须先于所有 parent="menu_cn_*" 的视图文件加载，
              否则会报 External ID not found in the system: l10n_cn_plus.menu_cn_config -->
         <menuitem id="menu_cn_root" name="中国会计" parent="account.menu_finance"
                   sequence="5" groups="l10n_cn_plus.group_cn_accountant"/>

@@ -14,7 +14,7 @@ msgstr ""
 #. module: mes_pipeline
 #: model:ir.module.module,summary:base.module_mes_pipeline
 msgid "27 道工序扫码防错 + 工艺指南 PDF 按岗位上发与阅读确认"
-msgstr ""
+msgstr "27 道工序扫码防错 + 工艺指南 PDF 按岗位上发与阅读确认"
 
 #. module: mes_pipeline
 #: model:ir.model.fields,field_description:mes_pipeline.field_mes_order__message_needaction
@@ -246,7 +246,7 @@ msgstr "发送失败的消息数量"
 #. module: mes_pipeline
 #: model_terms:ir.ui.view,arch_db:mes_pipeline.view_mes_guide_form
 msgid "PDF 文件"
-msgstr ""
+msgstr "PDF 文件"
 
 #. module: mes_pipeline
 #: model:ir.model.fields,field_description:mes_pipeline.field_mes_order__rating_ids
@@ -278,148 +278,148 @@ msgstr "记录上异常活动的类型。"
 #. module: mes_pipeline
 #: model:ir.module.module,description:base.module_mes_pipeline
 msgid "\\n流水线 MES 管理\\n===============\\n\\n* 工序主数据：27 道工序（可自行改名/增删），每道工序绑定岗位；\\n* 岗位：每道工序对应一个岗位，岗位绑定操作人员；\\n* 工艺指南：技术部上传 PDF，按工序下发到对应岗位，操作工只能在扫码台看到本岗位/本工序的指南；\\n* 扫码防错：每道工序必须扫产品二维码（产品条码）才能过站，跳工序、重复扫描、非本岗位人员扫描都被系统拦住；\\n* 工艺确认：新工序首次扫描前必须勾选「已阅读工艺指南」，系统留痕（谁、何时、哪份指南）；\\n* 生产订单：下单后自动生成 27 道工序流转明细，实时显示当前工序与进度；\\n* 扫描记录：全部扫描（合格/不合格/被拦截）留痕，可按订单、工序、人员、时间检索。\\n"
-msgstr ""
+msgstr "\\n流水线 MES 管理\\n===============\\n\\n* 工序主数据：27 道工序（可自行改名/增删），每道工序绑定岗位；\\n* 岗位：每道工序对应一个岗位，岗位绑定操作人员；\\n* 工艺指南：技术部上传 PDF，按工序下发到对应岗位，操作工只能在扫码台看到本岗位/本工序的指南；\\n* 扫码防错：每道工序必须扫产品二维码（产品条码）才能过站，跳工序、重复扫描、非本岗位人员扫描都被系统拦住；\\n* 工艺确认：新工序首次扫描前必须勾选「已阅读工艺指南」，系统留痕（谁、何时、哪份指南）；\\n* 生产订单：下单后自动生成 27 道工序流转明细，实时显示当前工序与进度；\\n* 扫描记录：全部扫描（合格/不合格/被拦截）留痕，可按订单、工序、人员、时间检索。\\n"
 
 #. module: mes_pipeline
 #: model:res.groups,comment:mes_pipeline.group_mes_manager
 msgid "下单、开工、看进度、处理返工"
-msgstr ""
+msgstr "下单、开工、看进度、处理返工"
 
 #. module: mes_pipeline
 #: model:ir.model.fields,field_description:mes_pipeline.field_mes_process_guide__published_by
 msgid "下发人"
-msgstr ""
+msgstr "下发人"
 
 #. module: mes_pipeline
 #: model_terms:ir.ui.view,arch_db:mes_pipeline.view_mes_guide_form
 msgid "下发到岗位"
-msgstr ""
+msgstr "下发到岗位"
 
 #. module: mes_pipeline
 #: model:ir.model.fields,field_description:mes_pipeline.field_mes_process_guide__workstation_ids
 msgid "下发岗位"
-msgstr ""
+msgstr "下发岗位"
 
 #. module: mes_pipeline
 #: model:ir.model.fields,field_description:mes_pipeline.field_mes_process_guide__published_date
 msgid "下发时间"
-msgstr ""
+msgstr "下发时间"
 
 #. module: mes_pipeline
 #: model:ir.model.fields.selection,name:mes_pipeline.selection__mes_scan_log__result__ng
 #: model:ir.model.fields.selection,name:mes_pipeline.selection__mes_scan_wizard__result_level__ng
 #: model_terms:ir.ui.view,arch_db:mes_pipeline.view_mes_scanlog_search
 msgid "不合格"
-msgstr ""
+msgstr "不合格"
 
 #. module: mes_pipeline
 #: model:ir.model.fields,field_description:mes_pipeline.field_mes_order_process__qty_ng
 #: model:ir.model.fields,field_description:mes_pipeline.field_mes_scan_log__qty_ng
 #: model:ir.model.fields,field_description:mes_pipeline.field_mes_scan_wizard__qty_ng
 msgid "不合格数"
-msgstr ""
+msgstr "不合格数"
 
 #. module: mes_pipeline
 #: model:ir.model.fields,field_description:mes_pipeline.field_mes_order__product_id
 msgid "产品"
-msgstr ""
+msgstr "产品"
 
 #. module: mes_pipeline
 #: model:ir.model.fields,field_description:mes_pipeline.field_mes_scan_wizard__barcode
 msgid "产品二维码"
-msgstr ""
+msgstr "产品二维码"
 
 #. module: mes_pipeline
 #: model:ir.model.fields,field_description:mes_pipeline.field_mes_order__product_barcode
 msgid "产品条码"
-msgstr ""
+msgstr "产品条码"
 
 #. module: mes_pipeline
 #: model:ir.model.fields,field_description:mes_pipeline.field_mes_order__company_id
 msgid "公司"
-msgstr ""
+msgstr "公司"
 
 #. module: mes_pipeline
 #: model:ir.model.fields,help:mes_pipeline.field_mes_process_guide__require_ack
 msgid "勾选后，操作工首次扫描该工序前必须确认已阅读本指南"
-msgstr ""
+msgstr "勾选后，操作工首次扫描该工序前必须确认已阅读本指南"
 
 #. module: mes_pipeline
 #: model:ir.model.fields,field_description:mes_pipeline.field_mes_scan_wizard__order_id
 msgid "匹配到的订单"
-msgstr ""
+msgstr "匹配到的订单"
 
 #. module: mes_pipeline
 #: model_terms:ir.ui.view,arch_db:mes_pipeline.view_mes_order_form
 msgid "取消"
-msgstr ""
+msgstr "取消"
 
 #. module: mes_pipeline
 #: model_terms:ir.ui.view,arch_db:mes_pipeline.view_mes_guide_search
 msgid "只看已下发"
-msgstr ""
+msgstr "只看已下发"
 
 #. module: mes_pipeline
 #: model_terms:ir.ui.view,arch_db:mes_pipeline.view_mes_scanlog_search
 msgid "合格"
-msgstr ""
+msgstr "合格"
 
 #. module: mes_pipeline
 #: model:ir.model.fields,field_description:mes_pipeline.field_mes_order_process__qty_ok
 #: model:ir.model.fields,field_description:mes_pipeline.field_mes_scan_log__qty_ok
 #: model:ir.model.fields,field_description:mes_pipeline.field_mes_scan_wizard__qty_ok
 msgid "合格数"
-msgstr ""
+msgstr "合格数"
 
 #. module: mes_pipeline
 #: model:ir.model.fields.selection,name:mes_pipeline.selection__mes_scan_log__result__ok
 #: model:ir.model.fields.selection,name:mes_pipeline.selection__mes_scan_wizard__result_level__ok
 msgid "合格过站"
-msgstr ""
+msgstr "合格过站"
 
 #. module: mes_pipeline
 #: model:ir.model.fields,field_description:mes_pipeline.field_mes_process_guide__display_name
 msgid "名称"
-msgstr ""
+msgstr "名称"
 
 #. module: mes_pipeline
 #: model:ir.model.fields,field_description:mes_pipeline.field_mes_process__active
 #: model:ir.model.fields,field_description:mes_pipeline.field_mes_process_guide__active
 #: model:ir.model.fields,field_description:mes_pipeline.field_mes_workstation__active
 msgid "启用"
-msgstr ""
+msgstr "启用"
 
 #. module: mes_pipeline
 #: model:res.groups,comment:mes_pipeline.group_mes_operator
 msgid "在扫码台按工序扫产品二维码过站、阅读本工序工艺指南"
-msgstr ""
+msgstr "在扫码台按工序扫产品二维码过站、阅读本工序工艺指南"
 
 #. module: mes_pipeline
 #: model_terms:ir.ui.view,arch_db:mes_pipeline.view_mes_process_form
 msgid "填写本工序的工艺要求、关键控制点、常见不良…"
-msgstr ""
+msgstr "填写本工序的工艺要求、关键控制点、常见不良…"
 
 #. module: mes_pipeline
 #: model:ir.model.fields,field_description:mes_pipeline.field_mes_order__note
 #: model:ir.model.fields,field_description:mes_pipeline.field_mes_order_process__remark
 #: model:ir.model.fields,field_description:mes_pipeline.field_mes_scan_wizard__remark
 msgid "备注"
-msgstr ""
+msgstr "备注"
 
 #. module: mes_pipeline
 #: model:ir.model.fields,field_description:mes_pipeline.field_mes_order__production_picking_id
 msgid "完工入库单"
-msgstr ""
+msgstr "完工入库单"
 
 #. module: mes_pipeline
 #: model:ir.model.fields,field_description:mes_pipeline.field_mes_order__finish_date
 msgid "完工时间"
-msgstr ""
+msgstr "完工时间"
 
 #. module: mes_pipeline
 #: model:ir.model.fields,field_description:mes_pipeline.field_mes_process__workstation_ids
 msgid "对应岗位"
-msgstr ""
+msgstr "对应岗位"
 
 #. module: mes_pipeline
 #: model:ir.actions.act_window,name:mes_pipeline.action_mes_workstation
@@ -429,32 +429,32 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:mes_pipeline.view_mes_workstation_form
 #: model_terms:ir.ui.view,arch_db:mes_pipeline.view_mes_workstation_list
 msgid "岗位"
-msgstr ""
+msgstr "岗位"
 
 #. module: mes_pipeline
 #: model:ir.model.fields,field_description:mes_pipeline.field_mes_workstation__user_ids
 msgid "岗位人员"
-msgstr ""
+msgstr "岗位人员"
 
 #. module: mes_pipeline
 #: model:ir.model.fields,field_description:mes_pipeline.field_mes_workstation__name
 msgid "岗位名称"
-msgstr ""
+msgstr "岗位名称"
 
 #. module: mes_pipeline
 #: model:ir.model.fields,field_description:mes_pipeline.field_mes_workstation__code
 msgid "岗位编码"
-msgstr ""
+msgstr "岗位编码"
 
 #. module: mes_pipeline
 #: model_terms:ir.ui.view,arch_db:mes_pipeline.view_mes_workstation_form
 msgid "岗位职责、设备、注意事项…"
-msgstr ""
+msgstr "岗位职责、设备、注意事项…"
 
 #. module: mes_pipeline
 #: model:ir.model,name:mes_pipeline.model_mes_workstation
 msgid "岗位（工位）"
-msgstr ""
+msgstr "岗位（工位）"
 
 #. module: mes_pipeline
 #: model:ir.actions.act_window,name:mes_pipeline.action_mes_process
@@ -467,63 +467,63 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:mes_pipeline.view_mes_process_form
 #: model_terms:ir.ui.view,arch_db:mes_pipeline.view_mes_process_list
 msgid "工序"
-msgstr ""
+msgstr "工序"
 
 #. module: mes_pipeline
 #: model:ir.ui.menu,name:mes_pipeline.menu_mes_master
 msgid "工序与岗位"
-msgstr ""
+msgstr "工序与岗位"
 
 #. module: mes_pipeline
 #: model:ir.model.fields,field_description:mes_pipeline.field_mes_order_process__process_name
 #: model:ir.model.fields,field_description:mes_pipeline.field_mes_process__name
 msgid "工序名称"
-msgstr ""
+msgstr "工序名称"
 
 #. module: mes_pipeline
 #: model:ir.model.fields,field_description:mes_pipeline.field_mes_order__total_count
 msgid "工序总数"
-msgstr ""
+msgstr "工序总数"
 
 #. module: mes_pipeline
 #: model:ir.model,name:mes_pipeline.model_mes_scan_wizard
 msgid "工序扫码台"
-msgstr ""
+msgstr "工序扫码台"
 
 #. module: mes_pipeline
 #: model:ir.model.fields,field_description:mes_pipeline.field_mes_order__line_ids
 msgid "工序明细"
-msgstr ""
+msgstr "工序明细"
 
 #. module: mes_pipeline
 #: model_terms:ir.ui.view,arch_db:mes_pipeline.view_mes_order_form
 msgid "工序流转"
-msgstr ""
+msgstr "工序流转"
 
 #. module: mes_pipeline
 #: model_terms:ir.ui.view,arch_db:mes_pipeline.view_mes_order_form
 msgid "工序流转（扫码记录）"
-msgstr ""
+msgstr "工序流转（扫码记录）"
 
 #. module: mes_pipeline
 #: model:ir.model.fields,field_description:mes_pipeline.field_mes_process__code
 msgid "工序编码"
-msgstr ""
+msgstr "工序编码"
 
 #. module: mes_pipeline
 #: model:ir.model.fields,field_description:mes_pipeline.field_mes_order_process__sequence
 msgid "工序顺序"
-msgstr ""
+msgstr "工序顺序"
 
 #. module: mes_pipeline
 #: model:ir.ui.menu,name:mes_pipeline.menu_mes_process
 msgid "工序（27 道）"
-msgstr ""
+msgstr "工序（27 道）"
 
 #. module: mes_pipeline
 #: model_terms:ir.ui.view,arch_db:mes_pipeline.view_mes_order_form
 msgid "工艺备注、特殊要求…"
-msgstr ""
+msgstr "工艺备注、特殊要求…"
 
 #. module: mes_pipeline
 #: model:ir.actions.act_window,name:mes_pipeline.action_mes_guide
@@ -535,27 +535,27 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:mes_pipeline.view_mes_guide_search
 #: model_terms:ir.ui.view,arch_db:mes_pipeline.view_mes_process_form
 msgid "工艺指南"
-msgstr ""
+msgstr "工艺指南"
 
 #. module: mes_pipeline
 #: model:ir.model.fields,field_description:mes_pipeline.field_mes_process_guide__pdf_file
 msgid "工艺指南 PDF"
-msgstr ""
+msgstr "工艺指南 PDF"
 
 #. module: mes_pipeline
 #: code:addons/mes_pipeline/controllers/main.py:0
 msgid "工艺指南不存在或还没有上传 PDF。"
-msgstr ""
+msgstr "工艺指南不存在或还没有上传 PDF。"
 
 #. module: mes_pipeline
 #: model:ir.model,name:mes_pipeline.model_mes_guide_ack
 msgid "工艺指南阅读确认"
-msgstr ""
+msgstr "工艺指南阅读确认"
 
 #. module: mes_pipeline
 #: model:ir.model,name:mes_pipeline.model_mes_process_guide
 msgid "工艺指南（PDF）"
-msgstr ""
+msgstr "工艺指南（PDF）"
 
 #. module: mes_pipeline
 #: model:ir.model.fields,field_description:mes_pipeline.field_mes_process__description
@@ -563,93 +563,93 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:mes_pipeline.view_mes_process_form
 #: model_terms:ir.ui.view,arch_db:mes_pipeline.view_mes_scan_form
 msgid "工艺要求"
-msgstr ""
+msgstr "工艺要求"
 
 #. module: mes_pipeline
 #: model:ir.model.fields.selection,name:mes_pipeline.selection__mes_process_guide__state__published
 msgid "已下发"
-msgstr ""
+msgstr "已下发"
 
 #. module: mes_pipeline
 #: model:ir.model.fields.selection,name:mes_pipeline.selection__mes_order__state__cancelled
 msgid "已取消"
-msgstr ""
+msgstr "已取消"
 
 #. module: mes_pipeline
 #: model:ir.model.fields.selection,name:mes_pipeline.selection__mes_order__state__done
 #: model_terms:ir.ui.view,arch_db:mes_pipeline.view_mes_order_search
 msgid "已完工"
-msgstr ""
+msgstr "已完工"
 
 #. module: mes_pipeline
 #: model:ir.model.fields,field_description:mes_pipeline.field_mes_order__done_count
 msgid "已完成工序"
-msgstr ""
+msgstr "已完成工序"
 
 #. module: mes_pipeline
 #: model:ir.model.fields.selection,name:mes_pipeline.selection__mes_process_guide__state__withdrawn
 msgid "已撤回"
-msgstr ""
+msgstr "已撤回"
 
 #. module: mes_pipeline
 #: model:ir.model.fields.selection,name:mes_pipeline.selection__mes_order_process__state__skipped
 msgid "已跳过"
-msgstr ""
+msgstr "已跳过"
 
 #. module: mes_pipeline
 #: model:ir.model.fields.selection,name:mes_pipeline.selection__mes_order_process__state__done
 msgid "已过站"
-msgstr ""
+msgstr "已过站"
 
 #. module: mes_pipeline
 #: model:ir.model.fields,field_description:mes_pipeline.field_mes_order__start_date
 msgid "开工时间"
-msgstr ""
+msgstr "开工时间"
 
 #. module: mes_pipeline
 #: model_terms:ir.ui.view,arch_db:mes_pipeline.view_mes_order_form
 msgid "开工（生成 27 道工序）"
-msgstr ""
+msgstr "开工（生成 27 道工序）"
 
 #. module: mes_pipeline
 #: model:ir.model.fields,field_description:mes_pipeline.field_mes_order__current_process_id
 msgid "当前工序"
-msgstr ""
+msgstr "当前工序"
 
 #. module: mes_pipeline
 #: model:ir.model.fields.selection,name:mes_pipeline.selection__mes_order_process__state__pending
 msgid "待加工"
-msgstr ""
+msgstr "待加工"
 
 #. module: mes_pipeline
 #: model:ir.model.fields.selection,name:mes_pipeline.selection__mes_scan_wizard__result_level__none
 msgid "待扫描"
-msgstr ""
+msgstr "待扫描"
 
 #. module: mes_pipeline
 #: code:addons/mes_pipeline/controllers/main.py:0
 msgid "您所在的岗位没有这份工艺指南的查看权限。"
-msgstr ""
+msgstr "您所在的岗位没有这份工艺指南的查看权限。"
 
 #. module: mes_pipeline
 #: model:ir.model.fields,field_description:mes_pipeline.field_mes_scan_wizard__ack_now
 msgid "我已阅读本工序工艺指南"
-msgstr ""
+msgstr "我已阅读本工序工艺指南"
 
 #. module: mes_pipeline
 #: model_terms:ir.ui.view,arch_db:mes_pipeline.view_mes_scan_form
 msgid "扫描产品二维码 / 输入订单号后回车"
-msgstr ""
+msgstr "扫描产品二维码 / 输入订单号后回车"
 
 #. module: mes_pipeline
 #: model:ir.model.fields,field_description:mes_pipeline.field_mes_scan_log__barcode
 msgid "扫描码"
-msgstr ""
+msgstr "扫描码"
 
 #. module: mes_pipeline
 #: model:ir.model.fields,field_description:mes_pipeline.field_mes_scan_wizard__result_level
 msgid "扫描结果"
-msgstr ""
+msgstr "扫描结果"
 
 #. module: mes_pipeline
 #: model:ir.actions.act_window,name:mes_pipeline.action_mes_scanlog
@@ -658,194 +658,194 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:mes_pipeline.view_mes_scanlog_list
 #: model_terms:ir.ui.view,arch_db:mes_pipeline.view_mes_scanlog_search
 msgid "扫描记录"
-msgstr ""
+msgstr "扫描记录"
 
 #. module: mes_pipeline
 #: model_terms:ir.ui.view,arch_db:mes_pipeline.view_mes_scan_form
 msgid "扫描过站"
-msgstr ""
+msgstr "扫描过站"
 
 #. module: mes_pipeline
 #: model:ir.model.fields,field_description:mes_pipeline.field_mes_order_process__scan_user_id
 msgid "扫码人"
-msgstr ""
+msgstr "扫码人"
 
 #. module: mes_pipeline
 #: model:ir.actions.act_window,name:mes_pipeline.action_mes_scan
 #: model:ir.ui.menu,name:mes_pipeline.menu_mes_scan
 #: model_terms:ir.ui.view,arch_db:mes_pipeline.view_mes_scan_form
 msgid "扫码台"
-msgstr ""
+msgstr "扫码台"
 
 #. module: mes_pipeline
 #: model:ir.model.fields,help:mes_pipeline.field_mes_process__description
 msgid "扫码台会显示本工序的工艺要求要点"
-msgstr ""
+msgstr "扫码台会显示本工序的工艺要求要点"
 
 #. module: mes_pipeline
 #: model:ir.model.fields,field_description:mes_pipeline.field_mes_order_process__scan_date
 msgid "扫码时间"
-msgstr ""
+msgstr "扫码时间"
 
 #. module: mes_pipeline
 #: model:ir.model,name:mes_pipeline.model_mes_scan_log
 msgid "扫码记录"
-msgstr ""
+msgstr "扫码记录"
 
 #. module: mes_pipeline
 #: model:res.groups,name:mes_pipeline.group_mes_tech
 msgid "技术部"
-msgstr ""
+msgstr "技术部"
 
 #. module: mes_pipeline
 #: model_terms:ir.ui.view,arch_db:mes_pipeline.view_mes_scan_form
 msgid "技术部尚未填写本工序工艺要求"
-msgstr ""
+msgstr "技术部尚未填写本工序工艺要求"
 
 #. module: mes_pipeline
 #: model:ir.model.fields,field_description:mes_pipeline.field_mes_scan_wizard__guide_name
 msgid "指南"
-msgstr ""
+msgstr "指南"
 
 #. module: mes_pipeline
 #: model:ir.model.fields,field_description:mes_pipeline.field_mes_process_guide__name
 msgid "指南名称"
-msgstr ""
+msgstr "指南名称"
 
 #. module: mes_pipeline
 #: model:ir.model.fields,field_description:mes_pipeline.field_mes_process__guide_count
 msgid "指南数"
-msgstr ""
+msgstr "指南数"
 
 #. module: mes_pipeline
 #: model:ir.model.fields,field_description:mes_pipeline.field_mes_scan_wizard__guide_filename
 msgid "指南文件名"
-msgstr ""
+msgstr "指南文件名"
 
 #. module: mes_pipeline
 #: model_terms:ir.ui.view,arch_db:mes_pipeline.view_mes_scanlog_search
 msgid "按人员分组"
-msgstr ""
+msgstr "按人员分组"
 
 #. module: mes_pipeline
 #: model_terms:ir.ui.view,arch_db:mes_pipeline.view_mes_guide_search
 #: model_terms:ir.ui.view,arch_db:mes_pipeline.view_mes_scanlog_search
 msgid "按工序分组"
-msgstr ""
+msgstr "按工序分组"
 
 #. module: mes_pipeline
 #: model_terms:ir.ui.view,arch_db:mes_pipeline.view_mes_guide_search
 msgid "按状态分组"
-msgstr ""
+msgstr "按状态分组"
 
 #. module: mes_pipeline
 #: model_terms:ir.ui.view,arch_db:mes_pipeline.view_mes_scanlog_search
 msgid "按订单分组"
-msgstr ""
+msgstr "按订单分组"
 
 #. module: mes_pipeline
 #: model_terms:ir.ui.view,arch_db:mes_pipeline.view_mes_guide_form
 msgid "撤回"
-msgstr ""
+msgstr "撤回"
 
 #. module: mes_pipeline
 #: model:ir.model.fields,field_description:mes_pipeline.field_mes_scan_log__user_id
 msgid "操作人"
-msgstr ""
+msgstr "操作人"
 
 #. module: mes_pipeline
 #: model:res.groups,name:mes_pipeline.group_mes_operator
 msgid "操作工"
-msgstr ""
+msgstr "操作工"
 
 #. module: mes_pipeline
 #: model:ir.model.fields,help:mes_pipeline.field_mes_process__sequence
 msgid "数字越小越靠前，决定过站顺序"
-msgstr ""
+msgstr "数字越小越靠前，决定过站顺序"
 
 #. module: mes_pipeline
 #: model:ir.model.fields,field_description:mes_pipeline.field_mes_process_guide__pdf_filename
 msgid "文件名"
-msgstr ""
+msgstr "文件名"
 
 #. module: mes_pipeline
 #: model:ir.model.fields,field_description:mes_pipeline.field_mes_scan_wizard__guide_id
 msgid "本工序工艺指南"
-msgstr ""
+msgstr "本工序工艺指南"
 
 #. module: mes_pipeline
 #: model_terms:ir.ui.view,arch_db:mes_pipeline.view_mes_scan_form
 msgid "本工序工艺指南（技术部下发的 PDF）"
-msgstr ""
+msgstr "本工序工艺指南（技术部下发的 PDF）"
 
 #. module: mes_pipeline
 #: model_terms:ir.ui.view,arch_db:mes_pipeline.view_mes_guide_form
 msgid "查看 PDF"
-msgstr ""
+msgstr "查看 PDF"
 
 #. module: mes_pipeline
 #: model_terms:ir.ui.view,arch_db:mes_pipeline.view_mes_scan_form
 msgid "查看本工序工艺指南 PDF"
-msgstr ""
+msgstr "查看本工序工艺指南 PDF"
 
 #. module: mes_pipeline
 #: model:ir.model.fields,field_description:mes_pipeline.field_mes_scan_wizard__guide_acked
 msgid "此前已确认阅读"
-msgstr ""
+msgstr "此前已确认阅读"
 
 #. module: mes_pipeline
 #: model:res.groups.privilege,name:mes_pipeline.res_groups_privilege_mes
 msgid "流水线 MES"
-msgstr ""
+msgstr "流水线 MES"
 
 #. module: mes_pipeline
 #: model:ir.module.module,shortdesc:base.module_mes_pipeline
 msgid "流水线 MES 管理 (mes_pipeline)"
-msgstr ""
+msgstr "流水线 MES 管理 (mes_pipeline)"
 
 #. module: mes_pipeline
 #: model:ir.module.category,name:mes_pipeline.module_category_mes
 #: model:ir.ui.menu,name:mes_pipeline.menu_mes_root
 msgid "流水线MES"
-msgstr ""
+msgstr "流水线MES"
 
 #. module: mes_pipeline
 #: model:ir.module.category,description:mes_pipeline.module_category_mes
 msgid "流水线工序扫码与工艺指南管理"
-msgstr ""
+msgstr "流水线工序扫码与工艺指南管理"
 
 #. module: mes_pipeline
 #: model:ir.model,name:mes_pipeline.model_mes_order
 msgid "流水线生产订单"
-msgstr ""
+msgstr "流水线生产订单"
 
 #. module: mes_pipeline
 #: model:ir.model.fields,field_description:mes_pipeline.field_mes_process_guide__version
 msgid "版本"
-msgstr ""
+msgstr "版本"
 
 #. module: mes_pipeline
 #: model_terms:ir.ui.view,arch_db:mes_pipeline.view_mes_guide_form
 msgid "版本变更点、适用机型、注意事项…"
-msgstr ""
+msgstr "版本变更点、适用机型、注意事项…"
 
 #. module: mes_pipeline
 #: model:ir.model.fields,field_description:mes_pipeline.field_mes_order__state
 #: model:ir.model.fields,field_description:mes_pipeline.field_mes_order_process__state
 #: model:ir.model.fields,field_description:mes_pipeline.field_mes_process_guide__state
 msgid "状态"
-msgstr ""
+msgstr "状态"
 
 #. module: mes_pipeline
 #: model:ir.model.fields.selection,name:mes_pipeline.selection__mes_order__state__in_progress
 #: model_terms:ir.ui.view,arch_db:mes_pipeline.view_mes_order_search
 msgid "生产中"
-msgstr ""
+msgstr "生产中"
 
 #. module: mes_pipeline
 #: model:res.groups,name:mes_pipeline.group_mes_manager
 msgid "生产主管"
-msgstr ""
+msgstr "生产主管"
 
 #. module: mes_pipeline
 #: model:ir.actions.act_window,name:mes_pipeline.action_mes_order
@@ -857,117 +857,117 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:mes_pipeline.view_mes_order_list
 #: model_terms:ir.ui.view,arch_db:mes_pipeline.view_mes_order_search
 msgid "生产订单"
-msgstr ""
+msgstr "生产订单"
 
 #. module: mes_pipeline
 #: model_terms:ir.ui.view,arch_db:mes_pipeline.view_mes_guide_form
 msgid "留空下发时自动取工序绑定的岗位"
-msgstr ""
+msgstr "留空下发时自动取工序绑定的岗位"
 
 #. module: mes_pipeline
 #: model:ir.model.fields,field_description:mes_pipeline.field_mes_guide_ack__user_id
 msgid "确认人"
-msgstr ""
+msgstr "确认人"
 
 #. module: mes_pipeline
 #: model:ir.model.fields,field_description:mes_pipeline.field_mes_guide_ack__ack_date
 msgid "确认时间"
-msgstr ""
+msgstr "确认时间"
 
 #. module: mes_pipeline
 #: model:ir.model.fields,field_description:mes_pipeline.field_mes_scan_log__message
 #: model:ir.model.fields,field_description:mes_pipeline.field_mes_scan_wizard__result_message
 #: model_terms:ir.ui.view,arch_db:mes_pipeline.view_mes_scanlog_form
 msgid "系统提示"
-msgstr ""
+msgstr "系统提示"
 
 #. module: mes_pipeline
 #: model:ir.model.fields,field_description:mes_pipeline.field_mes_scan_log__result
 msgid "结果"
-msgstr ""
+msgstr "结果"
 
 #. module: mes_pipeline
 #: model:res.groups,comment:mes_pipeline.group_mes_tech
 msgid "维护 27 道工序与岗位、上传并下发工艺指南 PDF"
-msgstr ""
+msgstr "维护 27 道工序与岗位、上传并下发工艺指南 PDF"
 
 #. module: mes_pipeline
 #: model:ir.model.fields.selection,name:mes_pipeline.selection__mes_order__state__draft
 #: model:ir.model.fields.selection,name:mes_pipeline.selection__mes_process_guide__state__draft
 msgid "草稿"
-msgstr ""
+msgstr "草稿"
 
 #. module: mes_pipeline
 #: model:ir.model.fields.selection,name:mes_pipeline.selection__mes_scan_log__result__blocked
 #: model:ir.model.fields.selection,name:mes_pipeline.selection__mes_scan_wizard__result_level__blocked
 #: model_terms:ir.ui.view,arch_db:mes_pipeline.view_mes_scanlog_search
 msgid "被拦截"
-msgstr ""
+msgstr "被拦截"
 
 #. module: mes_pipeline
 #: model:ir.model.fields,field_description:mes_pipeline.field_mes_process_guide__require_ack
 msgid "要求阅读确认"
-msgstr ""
+msgstr "要求阅读确认"
 
 #. module: mes_pipeline
 #: model:ir.model.fields,field_description:mes_pipeline.field_mes_order__qty
 msgid "计划数量"
-msgstr ""
+msgstr "计划数量"
 
 #. module: mes_pipeline
 #: model:ir.model.fields,field_description:mes_pipeline.field_mes_order__name
 msgid "订单号"
-msgstr ""
+msgstr "订单号"
 
 #. module: mes_pipeline
 #: model:ir.model,name:mes_pipeline.model_mes_order_process
 msgid "订单工序流转明细"
-msgstr ""
+msgstr "订单工序流转明细"
 
 #. module: mes_pipeline
 #: model:ir.model.fields,field_description:mes_pipeline.field_mes_process_guide__note
 #: model:ir.model.fields,field_description:mes_pipeline.field_mes_workstation__note
 #: model_terms:ir.ui.view,arch_db:mes_pipeline.view_mes_guide_form
 msgid "说明"
-msgstr ""
+msgstr "说明"
 
 #. module: mes_pipeline
 #: model:ir.model.fields,field_description:mes_pipeline.field_mes_workstation__process_ids
 msgid "负责工序"
-msgstr ""
+msgstr "负责工序"
 
 #. module: mes_pipeline
 #: model_terms:ir.ui.view,arch_db:mes_pipeline.view_mes_guide_form
 msgid "转为草稿"
-msgstr ""
+msgstr "转为草稿"
 
 #. module: mes_pipeline
 #: model:ir.model.fields,field_description:mes_pipeline.field_mes_order__progress
 msgid "进度(%)"
-msgstr ""
+msgstr "进度(%)"
 
 #. module: mes_pipeline
 #: model:ir.model.fields,field_description:mes_pipeline.field_mes_process_guide__ack_count
 msgid "阅读人数"
-msgstr ""
+msgstr "阅读人数"
 
 #. module: mes_pipeline
 #: model_terms:ir.ui.view,arch_db:mes_pipeline.view_mes_guide_form
 msgid "阅读确认记录"
-msgstr ""
+msgstr "阅读确认记录"
 
 #. module: mes_pipeline
 #: model:ir.model.fields,field_description:mes_pipeline.field_mes_process_guide__ack_ids
 msgid "阅读记录"
-msgstr ""
+msgstr "阅读记录"
 
 #. module: mes_pipeline
 #: model:ir.model.fields,field_description:mes_pipeline.field_mes_scan_wizard__guide_require_ack
 msgid "需阅读确认"
-msgstr ""
+msgstr "需阅读确认"
 
 #. module: mes_pipeline
 #: model:ir.model.fields,field_description:mes_pipeline.field_mes_process__sequence
 #: model:ir.model.fields,field_description:mes_pipeline.field_mes_workstation__sequence
 msgid "顺序"
-msgstr ""
+msgstr "顺序"

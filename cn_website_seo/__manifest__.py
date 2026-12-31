@@ -1,12 +1,12 @@
 # -*- coding: utf-8 -*-
 {
     'name': '网站 SEO / AEO / GEO 优化 (cn_website_seo)',
-    'version': '20.0.1.0.0',
+    'version': '20.0.1.0.1',
     'category': 'Website/Website',
     'summary': '关键词库与曝光率、页面体检评分、JSON-LD 结构化数据、robots/llms.txt 与爬虫抓取留痕',
     'description': """
 网站 SEO / AEO / GEO 优化（cn_website_seo）
-==========================================
+===========================================
 
 面向中国中小企业官网的三件事：
 

@@ -10,7 +10,7 @@
 2. 安装命令（服务器为例）：
 
 ```bash
-python -m odoo -d <your-db> -i l10n_cn_plus --stop-after-init
+python -m odoo -d <数据库> -i l10n_cn_plus --stop-after-init
 ```
 
 3. 新库首次安装时，`post_init_hook` 会自动载入 **企业会计准则（cn_large_bis，197 个科目）** 科目表；
@@ -37,8 +37,6 @@ python -m odoo -d <your-db> -i l10n_cn_plus --stop-after-init
 菜单「中国会计 → 账簿」，统一向导选期间后生成 PDF：
 
 - **科目余额表**：期初借/贷、本期借/贷、本年累计借/贷、期末借/贷，含合计行；
-- **试算平衡表**：全部科目期初 / 本期 / 期末借方合计 vs 贷方合计，自动校验借贷是否平衡；
-- **客商往来分类账**：按客户 / 供应商分组的往来期初、本期借贷、期末余额；
 - **总账**：按科目按月汇总（本月合计 + 余额）；
 - **明细账**：逐笔（日期 / 凭证字号 / 摘要 / 借 / 贷 / 余额），含期初、本期合计、期末；
 - **现金日记账 / 银行存款日记账**：按日记账类型（cash / bank）过滤的明细账。
@@ -137,9 +135,9 @@ python -m odoo -d <your-db> -i l10n_cn_plus --stop-after-init
 
 ```bash
 # 安装
-python -m odoo -d <your-db> -i l10n_cn_plus --stop-after-init
+python -m odoo -d <db> -i l10n_cn_plus --stop-after-init
 # 升级（改了视图/模板/代码后）
-python -m odoo -d <your-db> -u l10n_cn_plus --stop-after-init
+python -m odoo -d <db> -u l10n_cn_plus --stop-after-init
 # 重启
 ```
 
