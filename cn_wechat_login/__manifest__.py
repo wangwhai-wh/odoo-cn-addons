@@ -33,7 +33,7 @@
 许可 LGPL-3，依赖 base + web，不依赖企业版模块。
     """,
     'author': 'wangwhai',
-    'website': 'https://github.com/wangwhai-wh/odoo20-cn-addons',
+    'website': 'https://github.com/wangwhai-wh/odoo-cn-addons',
     'license': 'LGPL-3',
     'depends': ['base', 'web'],
     'data': [

@@ -1,9 +1,9 @@
-# Odoo 20 中国本地化扩展集（odoo20-cn-addons）
+# Odoo 20 中国本地化扩展集（odoo-cn-addons）
 
 面向中国中小制造/贸易企业的一套 Odoo 20 扩展模块，覆盖**备案合规、收款对账、中国会计（含往来账簿成套查询）、增值税申报、销售成本与毛利预警、业务单据-凭证核对、采购协同、产线 MES、仓储与物流（三仓拆分 / 盘点与不良品 / 线边配送与成品发货）、AI 运营中台、网站运营（备案页脚 + SEO/AEO/GEO）、固定资产管理、文档中心与在线签署（企业版 Documents / Sign 的社区平替）**业务，全部在 Odoo 20（`20.0+e-20261121`）实库安装、造数据、跑通业务闭环后开源。
 
-- 仓库：<https://github.com/wangwhai-wh/odoo20-cn-addons>
-- 镜像：<https://gitee.com/wangwhai/odoo20-cn-addons>
+- 仓库：<https://github.com/wangwhai-wh/odoo-cn-addons>
+- 镜像：<https://gitee.com/wangwhai/odoo-cn-addons>
 - 许可：LGPL-3，与 Odoo 社区生态一致，可商用、可二次开发
 - 适用版本：Odoo 20.0（Python 3.12 / PostgreSQL 16）
 - 界面语言：简体中文（模块内文案直接为中文，无需额外 po 文件）
@@ -41,7 +41,7 @@
 
 ```bash
 # 1. 把仓库里的模块目录放进自定义 addons 目录
-git clone https://github.com/wangwhai-wh/odoo20-cn-addons.git /opt/odoo-addons-src
+git clone https://github.com/wangwhai-wh/odoo-cn-addons.git /opt/odoo-addons-src
 
 # 2. odoo.conf 的 addons_path 追加该目录
 #    addons_path = /usr/lib/python3/dist-packages/odoo/addons,/opt/odoo-addons-src
@@ -84,7 +84,7 @@ python3 -m odoo -c /etc/odoo/odoo.conf -d <your-db> -u website_cn_icp --stop-aft
 ## 目录结构
 
 ```
-odoo20-cn-addons/
+odoo-cn-addons/
 ├── filing_management/            # 备案台账主模块
 ├── filing_management_contract/   # 备案 × 销售/采购
 ├── filing_management_project/    # 备案 × 项目

@@ -29,7 +29,7 @@
 许可 LGPL-3，与 Odoo 社区生态一致。
     """,
     'author': 'wangwhai',
-    'website': 'https://github.com/wangwhai-wh/odoo20-cn-addons',
+    'website': 'https://github.com/wangwhai-wh/odoo-cn-addons',
     'license': 'LGPL-3',
     'depends': ['website'],
     'data': [

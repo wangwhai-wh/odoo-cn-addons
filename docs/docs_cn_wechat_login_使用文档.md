@@ -23,7 +23,7 @@
 
 ## 2. 安装与升级
 
-模块源码目录：`odoo20-cn-addons/cn_wechat_login/`，放到 Odoo 的 addons 路径下即可安装。
+模块源码目录：`odoo-cn-addons/cn_wechat_login/`，放到 Odoo 的 addons 路径下即可安装。
 
 ```bash
 # 上传到 addons 目录

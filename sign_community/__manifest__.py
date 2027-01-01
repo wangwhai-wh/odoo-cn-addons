@@ -20,7 +20,7 @@ lightweight replacement:
 * Two access levels: Sign User / Sign Manager, records isolated per company
 """,
     'author': 'wangwhai-wh',
-    'website': 'https://github.com/wangwhai-wh/odoo20-cn-addons',
+    'website': 'https://github.com/wangwhai-wh/odoo-cn-addons',
     'license': 'LGPL-3',
     'depends': ['base', 'web', 'mail'],
     'data': [

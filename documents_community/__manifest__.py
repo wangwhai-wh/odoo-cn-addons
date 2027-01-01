@@ -22,7 +22,7 @@ provides a lightweight replacement:
 * Access rights: two levels, Documents User and Documents Manager
 """,
     'author': 'wangwhai-wh',
-    'website': 'https://github.com/wangwhai-wh/odoo20-cn-addons',
+    'website': 'https://github.com/wangwhai-wh/odoo-cn-addons',
     'license': 'LGPL-3',
     'depends': ['base', 'web'],
     'data': [

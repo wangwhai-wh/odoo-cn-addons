@@ -13,7 +13,7 @@
 * 配送执行明细、发货留痕分析两张报表
     """,
     'author': 'wangwhai',
-    'website': 'https://github.com/wangwhai-wh/odoo20-cn-addons',
+    'website': 'https://github.com/wangwhai-wh/odoo-cn-addons',
     'license': 'LGPL-3',
     'depends': ['base', 'stock', 'mrp', 'sale_stock', 'cn_warehouse', 'mes_pipeline'],
     'data': [
