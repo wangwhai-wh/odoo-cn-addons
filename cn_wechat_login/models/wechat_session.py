@@ -5,6 +5,8 @@ import secrets
 from datetime import timedelta
 from urllib.parse import quote
 
+import psycopg2
+
 from odoo import api, fields, models
 from odoo.exceptions import UserError
 
@@ -286,6 +288,42 @@ class CnWechatLoginSession(models.Model):
             'wecom_bound_at': now,
         }
 
+    def _transition_state(self, new_state, allowed_states, mark_used=False):
+        """原子条件状态迁移：抢到返回 True，否则（已被并发迁移）返回 False。
+
+        用带旧状态条件的 UPDATE ... RETURNING 代替“先 search 再 write”，避免
+        并发轮询/多端同时消费同一会话时，输家在 UPDATE 上抛序列化错误并污染
+        整个请求事务。并发更新异常用保存点接住并按“未抢到”处理。
+        """
+        self.ensure_one()
+        allowed = tuple(allowed_states)
+        if not allowed:
+            return False
+        sets = ['state = %s', 'write_date = NOW()', 'write_uid = %s']
+        params = [new_state, self.env.uid]
+        if mark_used:
+            sets.append('used_at = NOW()')
+        placeholders = ','.join(['%s'] * len(allowed))
+        sql = (
+            'UPDATE {table} SET {sets} '
+            'WHERE id = %s AND state IN ({states}) RETURNING id'
+        ).format(
+            table=self._table,
+            sets=', '.join(sets),
+            states=placeholders,
+        )
+        params += [self.id] + list(allowed)
+        try:
+            with self.env.cr.savepoint():
+                self.env.cr.execute(sql, params)
+                return self.env.cr.fetchone() is not None
+        except psycopg2.errors.TransactionRollbackError:
+            # 40001 序列化失败 / 40P01 死锁等：回滚到保存点，交由上层按失败处理
+            _logger.warning(
+                '扫码会话状态并发迁移失败 id=%s -> %s，按未抢到处理',
+                self.id, new_state, exc_info=True)
+            return False
+
     @api.model
     def _consume_login_token(self, token, user):
         """给 res.users._check_credentials 用：一次性令牌，消费即作废。"""
@@ -300,9 +338,12 @@ class CnWechatLoginSession(models.Model):
         if not sess:
             return False
         if sess._is_expired():
-            sess.write({'state': 'expired'})
+            sess._transition_state('expired', ('confirmed', 'pending', 'scanned'))
             return False
-        sess.write({'state': 'used', 'used_at': fields.Datetime.now()})
+        if not sess._transition_state('used', ('confirmed',), mark_used=True):
+            # 已被并发请求消费，或状态刚被改变：本次认证按令牌无效处理。
+            return False
+        sess.invalidate_recordset()
         return sess
 
     @api.model

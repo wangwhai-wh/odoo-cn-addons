@@ -121,8 +121,8 @@ class CnWechatLoginController(http.Controller):
             if not user:
                 return self._json({'state': 'error', 'message': '会话没有关联账号'})
             if request.session.uid == user.id:
-                # 本浏览器已经是这个账号：直接作废令牌
-                sess.write({'state': 'used', 'used_at': fields.Datetime.now()})
+                # 本浏览器已经是这个账号：原子作废令牌（并发下已作废也无妨）
+                sess._transition_state('used', ('confirmed',), mark_used=True)
                 return self._json({'state': 'ok', 'redirect': '/odoo'})
             if request.session.uid:
                 # 浏览器已登录别的账号：扫码登录不做静默换人，必须由人显式退出后再登

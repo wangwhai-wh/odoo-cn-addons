@@ -269,7 +269,9 @@ class MesOrderProcess(models.Model):
 
     order_id = fields.Many2one('mes.order', string='生产订单', required=True, ondelete='cascade', index=True)
     process_id = fields.Many2one('mes.process', string='工序', required=True, ondelete='restrict')
-    process_name = fields.Char(related='process_id.name', string='工序名称', store=True)
+    # 工序名是翻译字段，不能做存储型关联（Odoo 会告警且多语言存储值不正确）；
+    # 该字段仅用于列表展示与读取，不参与搜索/分组，改为非存储关联实时取值。
+    process_name = fields.Char(related='process_id.name', string='工序名称')
     sequence = fields.Integer(string='工序顺序', default=10)
     state = fields.Selection([
         ('pending', '待加工'),

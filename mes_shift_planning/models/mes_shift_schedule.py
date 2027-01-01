@@ -75,6 +75,26 @@ class MesShiftSchedule(models.Model):
             rec.load_hours = sum(t.plan_hours or 0.0 for t in tasks)
             rec.utilization = (rec.load_hours / rec.planned_hours * 100.0) if rec.planned_hours else 0.0
 
+    @api.constrains('date', 'shift_id', 'user_id', 'company_id')
+    def _check_unique_shift_user(self):
+        """写入前的重复排班校验，把数据库唯一约束转成中文提示。
+
+        与唯一索引 (date, shift_id, user_id, company_id) 口径保持一致（不区分
+        排班状态）；并发写入的竞态仍由数据库约束兜底。
+        """
+        for rec in self:
+            if not (rec.date and rec.shift_id and rec.user_id):
+                continue
+            duplicate = self.search_count([
+                ('date', '=', rec.date),
+                ('shift_id', '=', rec.shift_id.id),
+                ('user_id', '=', rec.user_id.id),
+                ('company_id', '=', rec.company_id.id),
+                ('id', '!=', rec.id),
+            ])
+            if duplicate:
+                raise UserError(_('同一员工在同一天的同一班次已存在排班，请勿重复安排。'))
+
     # ------------------------------------------------------------------ 取或建
     @api.model
     def _get_or_create(self, date, shift, workstation=None, user=None, department=None):
