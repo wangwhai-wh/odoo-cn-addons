@@ -123,11 +123,24 @@ class AccountAssetLine(models.Model):
 
     def action_reset_draft(self):
         for line in self:
+            # 已计提更晚期间时，不允许直接回退早期折旧，避免折旧链/累计额错乱
+            later_posted = self.search_count([
+                ("asset_id", "=", line.asset_id.id),
+                ("date", ">", line.date),
+                ("state", "=", "posted"),
+            ])
+            if later_posted:
+                raise UserError(
+                    "资产「%s」在 %s 之后已有计提完成的折旧，请按期间从晚到早逆序重置。"
+                    % (line.asset_id.name, line.date))
             if line.move_id:
                 if line.move_id.state == "posted":
                     line.move_id.button_draft()
                 line.move_id.unlink()
             line.write({"move_id": False, "state": "draft"})
+            # 资产若已因全部折完被关闭，回退一期后应重新进入折旧中
+            if line.asset_id.state == "close":
+                line.asset_id.write({"state": "open"})
         return True
 
     # ------------------------------------------------------------------

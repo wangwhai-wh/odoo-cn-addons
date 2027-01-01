@@ -35,8 +35,10 @@
                                 class="btn-secondary" invisible="state == 'posted'"/>
                         <button name="action_post" string="生成结转凭证" type="object"
                                 class="btn-primary" invisible="state == 'posted'"/>
+                        <button name="action_sync_posted" string="同步凭证状态" type="object"
+                                class="btn-secondary" invisible="state == 'posted' or move_count == 0"/>
                         <button name="action_view_moves" string="查看凭证" type="object"
-                                class="btn-secondary" invisible="state != 'posted'"/>
+                                class="btn-secondary" invisible="move_count == 0"/>
                         <field name="state" widget="statusbar"/>
                     </header>
                     <sheet>

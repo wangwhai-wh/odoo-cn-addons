@@ -99,6 +99,8 @@ class CnPurchaseRequest(models.Model):
 
     def action_approve(self):
         for rec in self:
+            if rec.state != "draft":
+                raise UserError("只有草稿状态的请购单可以审批。")
             if not rec.line_ids:
                 raise UserError("请购单至少需要一条明细行。")
             rec._check_partner_control()
@@ -107,6 +109,10 @@ class CnPurchaseRequest(models.Model):
 
     def action_reject(self):
         for rec in self:
+            if rec.state != "draft":
+                raise UserError("只有草稿状态的请购单可以驳回；已审批或已转采购订单的单据不能直接驳回。")
+            if rec.po_order_id:
+                raise UserError("该请购单已生成采购订单，请先处理采购订单。")
             rec.state = "rejected"
         return True
 
@@ -166,9 +172,22 @@ class CnPurchaseRequest(models.Model):
 
     def action_prepay(self):
         for rec in self:
+            if rec.state != "converted":
+                raise UserError("只有已转采购订单的请购单可以登记预付款。")
             amount = round(rec.prepay_amount or 0.0, 2)
             if amount <= 0.0:
                 raise UserError("请先填写本次预付金额。")
+            # 已生成（含待审核草稿）的预付凭证都占用额度，防止审核期间重复提交/超额预付。
+            # 上限优先取采购订单含税总额，无 PO 时退回请购不含税合计。
+            base_amount = rec.po_order_id.amount_total if rec.po_order_id else rec.amount_total
+            if base_amount:
+                used = sum(rec.move_ids.filtered(
+                    lambda m: m.state in ("draft", "posted")
+                ).mapped("amount_total"))
+                if used + amount > base_amount + 0.01:
+                    raise UserError(
+                        "预付超额：合同/订单总额 %s，已生成预付凭证 %s，本次拟预付 %s，"
+                        "累计不能超过总额。" % (base_amount, used, amount))
             if not rec.account_prepay_id:
                 raise UserError("缺少预付账款科目配置。")
             if not rec.account_bank_id:

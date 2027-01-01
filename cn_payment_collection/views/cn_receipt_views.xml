@@ -33,7 +33,7 @@
                     <button name="action_confirm" string="确认收款" type="object" class="btn-primary"
                             invisible="state != 'draft'"/>
                     <button name="action_refund" string="退款" type="object"
-                            invisible="state != 'confirmed' or is_refund"
+                            invisible="state != 'confirmed' or is_refund or refunded"
                             confirm="将按原收款单生成一张退款单并生成红字分录，确定吗？"/>
                     <button name="action_cancel" string="取消" type="object"
                             invisible="state != 'draft'"/>

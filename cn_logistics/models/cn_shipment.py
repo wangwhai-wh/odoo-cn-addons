@@ -176,4 +176,8 @@ class CnShipment(models.Model):
         for rec in self:
             if rec.state == 'received':
                 raise UserError('已签收的发货单不能取消。')
+            if rec.state == 'shipped':
+                raise UserError(
+                    '发货单 %s 已发货并完成出库，不能直接取消；'
+                    '如客户拒收或退回，请先做退货入库（冲销原出库单）后再处理。' % rec.name)
             rec.state = 'cancel'

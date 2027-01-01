@@ -1,6 +1,10 @@
 # -*- coding: utf-8 -*-
+import logging
+
 from odoo import api, fields, models
 from odoo.exceptions import UserError, ValidationError
+
+_logger = logging.getLogger(__name__)
 
 
 class CnPaymentReceipt(models.Model):
@@ -75,6 +79,15 @@ class CnPaymentReceipt(models.Model):
             if rec.is_refund and not rec.refund_of_id:
                 raise ValidationError('退款单必须选择原收款单。')
 
+    def init(self):
+        # 平台交易号数据库级唯一：仅约束非空值（退款/手工单可能没有 gateway_txn_id）。
+        # 应用层查重在并发下可能同时漏过，部分唯一索引是最终兜底。
+        self.env.cr.execute("""
+            CREATE UNIQUE INDEX IF NOT EXISTS cn_payment_receipt_gateway_txn_uniq
+            ON cn_payment_receipt (gateway_txn_id)
+            WHERE gateway_txn_id IS NOT NULL AND gateway_txn_id <> ''
+        """)
+
     @api.model_create_multi
     def create(self, vals_list):
         for vals in vals_list:
@@ -85,7 +98,18 @@ class CnPaymentReceipt(models.Model):
     def action_gateway_paid(self, txn_id, paid_amount):
         """支付平台异步通知到达后调用：核对金额并自动确认记账，幂等。"""
         self.ensure_one()
+        # 并发通知串行化：锁定本收款单行，后到事务在锁释放后读到 confirmed，
+        # 走下方幂等返回，避免两个回调同时把 draft 单确认两次、生成两套凭证。
+        self.env.cr.execute(
+            "SELECT id FROM cn_payment_receipt WHERE id = %s FOR UPDATE",
+            (self.id,),
+        )
+        self.invalidate_recordset(['state', 'amount', 'gateway_txn_id', 'trade_no'])
         if self.state == 'confirmed':
+            if txn_id and self.gateway_txn_id and txn_id != self.gateway_txn_id:
+                _logger.warning(
+                    '支付回调交易号与已入账收款单 %s 不一致：已入账 %s，回调 %s；不重复入账。',
+                    self.name, self.gateway_txn_id, txn_id)
             return True
         if self.state != 'draft':
             return False
@@ -114,6 +138,7 @@ class CnPaymentReceipt(models.Model):
             if rec.invoice_id and rec.is_refund:
                 raise UserError('关联发票的收款单不支持直接退款，请用发票的退款单（贷项通知）处理。')
             if rec.is_refund:
+                rec._check_refund_within_limit()
                 rec._create_refund_entry()
             elif rec.invoice_id:
                 rec._pay_invoice()
@@ -266,6 +291,20 @@ class CnPaymentReceipt(models.Model):
             if (inv_lines[:1].account_id != pay_line[:1].account_id):
                 raise UserError('收款科目与发票应收科目不一致，无法自动核销。')
             (inv_lines + pay_line).reconcile()
+
+    def _check_refund_within_limit(self):
+        """退款单确认前校验：同一原单累计已确认退款不得超过原收款金额。"""
+        self.ensure_one()
+        if not (self.is_refund and self.refund_of_id):
+            return
+        origin = self.refund_of_id
+        used = sum(origin.refund_ids.filtered(
+            lambda r: r.state == 'confirmed' and r.id != self.id
+        ).mapped('amount'))
+        if used + self.amount > origin.amount + 0.01:
+            raise UserError(
+                '退款超额：原收款单 %s 金额 %s，已退 %s，本次拟退 %s，累计不能超过原金额。'
+                % (origin.name, origin.amount, used, self.amount))
 
     def _create_refund_entry(self):
         """退款：借 应收 / 贷 收款科目（手续费不退）。"""

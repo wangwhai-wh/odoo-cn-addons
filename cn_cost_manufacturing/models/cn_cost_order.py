@@ -137,6 +137,8 @@ class CnCostOrder(models.Model):
     # ------------------------------------------------------------------
     def action_collect(self):
         for rec in self:
+            if rec.state == "posted":
+                raise UserError("成本归集单 %s 已结转，不能重新归集材料。" % (rec.name or rec.id))
             if not rec.mrp_production_id:
                 raise UserError("请先关联生产工单，再归集材料成本。")
             moves = self.env["stock.move"].search([
@@ -221,8 +223,19 @@ class CnCostOrder(models.Model):
 
     def action_post(self):
         for rec in self:
+            if rec.state == "posted":
+                raise UserError("成本归集单 %s 已结转，不能重复生成凭证。" % (rec.name or rec.id))
             if not rec.account_wip_id or not rec.account_finished_id:
                 raise UserError("缺少生产成本或库存商品科目配置。")
+            # 已生成过凭证（可能仍在审核/记账）：不重复建单，只尝试同步状态
+            existing = rec.move_ids.filtered(lambda m: m.state != "cancel")
+            if existing:
+                rec._sync_posted_state()
+                if rec.state != "posted":
+                    raise UserError(
+                        "成本归集单 %s 的结转凭证已生成，正在审核/记账中，请勿重复提交；"
+                        "待凭证全部过账后点「同步凭证状态」。" % (rec.name or rec.id))
+                continue
             material = round(rec.direct_material or 0.0, 2)
             labor = round(rec.direct_labor or 0.0, 2)
             overhead = round(rec.overhead or 0.0, 2)
@@ -265,9 +278,25 @@ class CnCostOrder(models.Model):
                     "%s 完工入库结转" % (rec.name or rec.id),
                     [(rec.account_finished_id.id, finished, 0.0),
                      (rec.account_wip_id.id, 0.0, finished)]))
-            if moves:
+            if moves and all(m.state == "posted" for m in moves):
                 rec.state = "posted"
+            elif moves:
+                rec.message_post(body=(
+                    "结转凭证已生成。当前启用了凭证审核，需审核并过账后，"
+                    "点「同步凭证状态」完成本单结转。"))
         return True
+
+    def action_sync_posted(self):
+        """凭证审核/过账后，把全部凭证已 posted 的成本单同步为已结转。"""
+        for rec in self:
+            rec._sync_posted_state()
+        return True
+
+    def _sync_posted_state(self):
+        for rec in self:
+            moves = rec.move_ids.filtered(lambda m: m.state != "cancel")
+            if moves and all(m.state == "posted" for m in moves):
+                rec.state = "posted"
 
     def action_view_moves(self):
         self.ensure_one()

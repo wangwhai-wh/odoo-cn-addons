@@ -15,6 +15,8 @@ class CnPaymentStatement(models.Model):
     date_to = fields.Date(string='账单截止日')
     file = fields.Binary(string='账单文件', attachment=True)
     file_name = fields.Char(string='文件名')
+    file_hash = fields.Char(string='文件SHA256', copy=False, index=True, readonly=True,
+                            help='按账单原始字节计算，用于拦截同一文件重复导入。')
     line_ids = fields.One2many('cn.payment.statement.line', 'statement_id', string='账单明细')
     state = fields.Selection([
         ('imported', '已导入'),
@@ -41,6 +43,15 @@ class CnPaymentStatement(models.Model):
             if vals.get('name', '/') == '/':
                 vals['name'] = self.env['ir.sequence'].next_by_code('cn.payment.statement') or '/'
         return super().create(vals_list)
+
+    def init(self):
+        super().init()
+        # 同一渠道同一账单文件只允许导入一次（并发双击/重复回调的数据库兜底）。
+        self.env.cr.execute("""
+            CREATE UNIQUE INDEX IF NOT EXISTS cn_payment_statement_channel_hash_uniq
+            ON cn_payment_statement (channel_id, file_hash)
+            WHERE file_hash IS NOT NULL AND file_hash <> ''
+        """)
 
     def action_auto_match(self):
         for st in self:
@@ -81,30 +92,44 @@ class CnPaymentStatementLine(models.Model):
     def _auto_match(self):
         receipt_model = self.env['cn.payment.receipt']
         for line in self:
-            candidates = receipt_model.browse()
+            if line.state != 'unmatched':
+                continue
+            receipt = receipt_model.browse()
+            ambiguous = False
+
+            def _unique(domain):
+                # 只在恰好一张候选时自动核销；0 张走兜底，多张不猜配，留人工确认。
+                matches = receipt_model.search(domain, limit=2)
+                return matches if len(matches) == 1 else matches.browse()
+
             if line.trade_no:
-                candidates = receipt_model.search([
+                by_txn = receipt_model.search([
                     ('channel_id', '=', line.statement_id.channel_id.id),
                     ('trade_no', '=', line.trade_no),
                     ('state', '=', 'confirmed'),
                     ('is_refund', '=', False),
                     ('reconciled', '=', False),
-                ], limit=1)
-            if not candidates:
-                day_start = line.pay_time.replace(hour=0, minute=0, second=0) if line.pay_time else False
-                if day_start:
-                    candidates = receipt_model.search([
-                        ('channel_id', '=', line.statement_id.channel_id.id),
-                        ('amount', '=', line.amount),
-                        ('state', '=', 'confirmed'),
-                        ('is_refund', '=', False),
-                        ('reconciled', '=', False),
-                        ('pay_date', '>=', day_start),
-                        ('pay_date', '<', fields.Datetime.add(day_start, days=1)),
-                    ], limit=1)
-            if candidates:
-                line.write({'matched_receipt_id': candidates.id, 'state': 'matched'})
-                candidates.write({'reconciled': True})
+                ], limit=2)
+                if len(by_txn) == 1:
+                    receipt = by_txn
+                elif len(by_txn) > 1:
+                    # 同一交易号命中多张未核销单属于异常，转人工，不再退回金额盲匹配。
+                    ambiguous = True
+            elif line.pay_time:
+                day_start = line.pay_time.replace(hour=0, minute=0, second=0)
+                receipt = _unique([
+                    ('channel_id', '=', line.statement_id.channel_id.id),
+                    ('amount', '=', line.amount),
+                    ('state', '=', 'confirmed'),
+                    ('is_refund', '=', False),
+                    ('reconciled', '=', False),
+                    ('pay_date', '>=', day_start),
+                    ('pay_date', '<', fields.Datetime.add(day_start, days=1)),
+                ])
+
+            if receipt and not ambiguous:
+                line.write({'matched_receipt_id': receipt.id, 'state': 'matched'})
+                receipt.write({'reconciled': True})
 
     def action_create_receipt(self):
         """账单里有、系统里没登记过的流水：直接生成收款单并入账。"""

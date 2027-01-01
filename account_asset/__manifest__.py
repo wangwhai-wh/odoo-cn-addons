@@ -1,6 +1,6 @@
 {
     "name": "固定资产管理（account_asset 社区平替）",
-    "version": "20.0.1.0.1",
+    "version": "20.0.1.0.2",
     "category": "Accounting/Accounting",
     "author": "Custom (community replacement)",
     "summary": "固定资产卡片、折旧计划、月度折旧凭证；开源平替 Odoo 企业版 account_asset",

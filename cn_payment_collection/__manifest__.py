@@ -1,6 +1,6 @@
 {
     "name": "支付宝/微信收款 (cn_payment_collection)",
-    "version": "20.0.1.5.3",
+    "version": "20.0.1.5.7",
     "author": "Custom (cn_payment_collection)",
     "category": "Accounting/Localizations",
     "summary": "扫码收款、在线支付回调、收款单自动记账、支付宝/微信账单自动对账",

@@ -145,7 +145,12 @@ class MesOrder(models.Model):
         }
 
     def action_cancel(self):
-        self.write({'state': 'cancelled'})
+        for order in self:
+            if order.state == 'done':
+                raise UserError('已完工的工单不能取消；如需返工请重置对应工序或走退货/冲销流程。')
+            if order.state == 'cancelled':
+                continue
+            order.write({'state': 'cancelled'})
         return True
 
     def _mark_done_if_finished(self):
@@ -160,6 +165,9 @@ class MesOrder(models.Model):
     # ------------------------------------------------------------------
     def _create_finished_picking(self):
         for order in self:
+            # 并发完工时对工单行加锁，避免最后两道工序同时触发而重复建入库单
+            self.env.cr.execute("SELECT id FROM mes_order WHERE id = %s FOR UPDATE", (order.id,))
+            order.invalidate_recordset(['production_picking_id'])
             if order.production_picking_id:
                 continue
             # 三仓布局（cn_warehouse）：成品落「成品仓/成品存放」，原材料从「来料仓/来料入库」扣

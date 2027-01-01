@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 import base64
 import csv
+import hashlib
 import io
 import re
 
@@ -85,6 +86,16 @@ class CnPaymentImportWizard(models.TransientModel):
         if not self.file:
             raise UserError('请先选择账单文件。')
         raw = _file_bytes(self.file)
+        file_hash = hashlib.sha256(raw or b'').hexdigest()
+        duplicate = self.env['cn.payment.statement'].sudo().search([
+            ('channel_id', '=', self.channel_id.id),
+            ('file_hash', '=', file_hash),
+        ], limit=1)
+        if duplicate:
+            raise UserError(
+                '该账单文件已导入过（对账单 %s，%s 行）。为避免重复入账已拦截；'
+                '如确需重新导入，请先删除原对账单或更换文件。'
+                % (duplicate.name, duplicate.line_count))
         try:
             text = raw.decode(self.encoding, errors='ignore')
         except LookupError:
@@ -135,21 +146,46 @@ class CnPaymentImportWizard(models.TransientModel):
             'channel_id': self.channel_id.id,
             'file': base64.b64encode(raw).decode(),
             'file_name': self.file_name,
+            'file_hash': file_hash,
             'date_from': min(dates).date() if dates else False,
             'date_to': max(dates).date() if dates else False,
         })
+
+        # 明细级幂等：同一渠道下相同交易号+金额视为同一笔（手续费/退款金额不同不会误伤）；
+        # 同时防止同一文件内部出现完全重复行。空交易号（如现金行）不参与，靠文件哈希拦截。
+        existing_pairs = set()
+        txns = {v['trade_no'] for v in values if v.get('trade_no')}
+        if txns:
+            for rec in line_model.search([
+                ('channel_id', '=', self.channel_id.id),
+                ('trade_no', 'in', list(txns)),
+            ]):
+                existing_pairs.add((rec.trade_no, round(rec.amount or 0.0, 2)))
+
+        imported = 0
+        skipped = 0
+        seen_in_file = set()
         for vals in values:
+            trade_no = vals.get('trade_no') or ''
+            pair = (trade_no, round(vals.get('amount') or 0.0, 2)) if trade_no else None
+            if pair and (pair in existing_pairs or pair in seen_in_file):
+                skipped += 1
+                continue
             vals['statement_id'] = statement.id
             line_model.create(vals)
+            imported += 1
+            if pair:
+                seen_in_file.add(pair)
+
         statement.action_auto_match()
+        matched = len(statement.line_ids.filtered(lambda l: l.state == 'matched'))
+        unmatched = len(statement.line_ids.filtered(lambda l: l.state == 'unmatched'))
+        skip_msg = ('，跳过重复明细 %s 行' % skipped) if skipped else ''
         self.write({
             'statement_id': statement.id,
-            'imported_count': len(values),
-            'message': '导入 %s 行，自动匹配 %s 行，未匹配 %s 行，账单金额合计 %s。' % (
-                len(values),
-                len(statement.line_ids.filtered(lambda l: l.state == 'matched')),
-                len(statement.line_ids.filtered(lambda l: l.state == 'unmatched')),
-                statement.total_amount,
+            'imported_count': imported,
+            'message': '导入 %s 行%s，自动匹配 %s 行，未匹配 %s 行（多候选/无唯一匹配的保留人工确认），账单金额合计 %s。' % (
+                imported, skip_msg, matched, unmatched, statement.total_amount,
             ),
         })
         return {

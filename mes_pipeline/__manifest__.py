@@ -1,6 +1,6 @@
 {
     "name": "流水线 MES 管理 (mes_pipeline)",
-    "version": "20.0.3.1.1",
+    "version": "20.0.3.1.2",
     "category": "Manufacturing/Manufacturing",
     "author": "Custom (mes_pipeline)",
     "summary": "人机料法环信测七要素全打通：物料批次追溯 + 上岗资质拦截 + 工艺版本快照与首件确认 + 环境挂工单 + 超期量具硬拦截 + 设备保养维修 MTBF/MTTR",

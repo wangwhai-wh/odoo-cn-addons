@@ -101,6 +101,16 @@ class AccountMove(models.Model):
         for move in self:
             move.cn_review_state = 'reviewed' if move.cn_reviewed_by else 'draft'
 
+    def init(self):
+        super().init()
+        # 已过账凭证号数据库级唯一（草稿占位号 '/' 不参与）。
+        # no_gap 序列与应用层查重之外的最终并发兜底；建索引前已确认无历史重号。
+        self.env.cr.execute("""
+            CREATE UNIQUE INDEX IF NOT EXISTS l10n_cn_account_move_name_uniq
+            ON account_move (company_id, name)
+            WHERE state = 'posted' AND name IS NOT NULL AND name <> '/'
+        """)
+
     # ------------------------------------------------------------------
     # 凭证号
     # ------------------------------------------------------------------
