@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 {
     "name": "Social CRM Leads (WeChat OA / WeCom)",
-    "version": "20.0.1.0.5",
+    "version": "20.0.1.0.6",
     "category": "CRM",
     "summary": "WeChat Official Account and WeCom inbound messages to CRM leads",
     "description": """

@@ -1,10 +1,13 @@
-# Chinese translations for cn_social_crm.
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* cn_social_crm
+#
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 20.0\n"
+"Project-Id-Version: Odoo Server 20.0-20261217\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-02 00:00+0800\n"
-"PO-Revision-Date: 2027-01-02 00:00+0800\n"
+"POT-Creation-Date: 2027-01-02 13:54+0000\n"
+"PO-Revision-Date: 2027-01-02 13:54+0000\n"
 "Last-Translator: wangwhai\n"
 "Language-Team: Chinese (China)\n"
 "Language: zh_CN\n"
@@ -13,143 +16,423 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-msgid "Social CRM Leads (WeChat OA / WeCom)"
-msgstr "社交 CRM 线索（微信公众号 / 企业微信）"
+#. module: cn_social_crm
+#: model_terms:ir.ui.view,arch_db:cn_social_crm.view_cn_social_crm_settings_form
+msgid ""
+"<span class=\"text-muted\">AppID/AppSecret are shared with the installed "
+"WeChat login settings.</span>"
+msgstr "<span class=\"text-muted\">AppID/AppSecret 与已安装的微信登录设置共用。</span>"
 
-msgid "Inbound Social Messages"
-msgstr "社交消息记录"
+#. module: cn_social_crm
+#: model_terms:ir.ui.view,arch_db:cn_social_crm.view_cn_social_crm_settings_form
+msgid ""
+"<span class=\"text-muted\">CorpID/Secret are shared with the installed WeCom"
+" login settings.</span>"
+msgstr "<span class=\"text-muted\">CorpID/Secret 与已安装的企业微信登录设置共用。</span>"
 
-msgid "Social Message"
-msgstr "社交消息"
-
-msgid "Social Messages"
-msgstr "社交消息"
-
-msgid "Social CRM"
-msgstr "社交 CRM"
-
-msgid "Social Integration Settings"
-msgstr "社交集成设置"
-
-msgid "Platform"
-msgstr "平台"
-
-msgid "Direction"
-msgstr "方向"
-
-msgid "Status"
-msgstr "状态"
-
-msgid "Received"
-msgstr "已接收"
-
-msgid "Processed"
-msgstr "已处理"
-
-msgid "Ignored"
-msgstr "已忽略"
-
-msgid "Error"
-msgstr "错误"
-
-msgid "WeChat Official Account"
-msgstr "微信公众号"
-
-msgid "WeCom"
-msgstr "企业微信"
-
-msgid "External Message ID"
-msgstr "外部消息 ID"
-
-msgid "External User ID"
-msgstr "外部用户 ID"
-
-msgid "Receiver Account"
-msgstr "接收账号"
-
-msgid "Message Type"
-msgstr "消息类型"
-
-msgid "Event"
-msgstr "事件"
-
-msgid "Event Key"
-msgstr "事件 Key"
-
-msgid "Content"
-msgstr "内容"
-
-msgid "Decrypted Payload"
-msgstr "解密后的报文"
-
-msgid "Error Message"
-msgstr "错误信息"
-
-msgid "Received At"
-msgstr "接收时间"
-
-msgid "Processed At"
-msgstr "处理时间"
-
-msgid "Partner"
-msgstr "客户/联系人"
-
-msgid "CRM Lead"
-msgstr "CRM 线索"
-
-msgid "CRM Lead Created"
-msgstr "已创建 CRM 线索"
-
-msgid "Lead"
-msgstr "线索"
-
+#. module: cn_social_crm
+#: model:ir.model.fields,field_description:cn_social_crm.field_res_config_settings__cn_social_auto_create_lead
 msgid "Automatically create CRM leads"
 msgstr "自动创建 CRM 线索"
 
-msgid "Official Account Callback Token"
-msgstr "公众号回调 Token"
+#. module: cn_social_crm
+#: model:ir.model.fields,field_description:cn_social_crm.field_cn_social_message__lead_id
+msgid "CRM Lead"
+msgstr "CRM 线索"
 
-msgid "Official Account EncodingAESKey"
-msgstr "公众号 EncodingAESKey"
+#. module: cn_social_crm
+#. odoo-python
+#: code:addons/cn_social_crm/models/social_message.py:0
+msgid "CRM lead created: <a href='#id=%s&model=crm.lead'>%s</a>"
+msgstr "CRM 线索已创建：<a href='#id=%s&model=crm.lead'>%s</a>"
 
-msgid "WeCom Callback Token"
-msgstr "企业微信回调 Token"
-
-msgid "WeCom EncodingAESKey"
-msgstr "企业微信 EncodingAESKey"
-
-msgid "Lead Automation"
-msgstr "线索自动化"
-
-msgid "WeChat Official Account Callback"
-msgstr "微信公众号回调"
-
-msgid "WeCom Callback"
-msgstr "企业微信回调"
-
+#. module: cn_social_crm
+#: model_terms:ir.ui.view,arch_db:cn_social_crm.view_cn_social_crm_settings_form
 msgid "Callback URL"
 msgstr "回调地址"
 
-msgid "Token"
-msgstr "Token"
+#. module: cn_social_crm
+#: model:ir.model.fields,field_description:cn_social_crm.field_cn_social_message__content
+msgid "Content"
+msgstr "内容"
 
+#. module: cn_social_crm
+#: model_terms:ir.ui.view,arch_db:cn_social_crm.view_cn_social_crm_settings_form
+msgid "Create CRM leads for text messages and new-follower/scan events."
+msgstr "为文本消息、新关注和扫码事件创建 CRM 线索。"
+
+#. module: cn_social_crm
+#: model:ir.model.fields,help:cn_social_crm.field_res_config_settings__cn_social_auto_create_lead
+msgid "Create a CRM lead for eligible text messages and subscription events."
+msgstr "为符合条件的文本消息和订阅事件创建 CRM 线索。"
+
+#. module: cn_social_crm
+#: model_terms:ir.ui.view,arch_db:cn_social_crm.view_cn_social_crm_settings_form
+msgid "Create leads automatically"
+msgstr "自动创建线索"
+
+#. module: cn_social_crm
+#: model_terms:ir.ui.view,arch_db:cn_social_crm.view_cn_social_crm_settings_form
 msgid "Credentials"
 msgstr "凭证"
 
-msgid "Save"
-msgstr "保存"
+#. module: cn_social_crm
+#: model:ir.model.fields,field_description:cn_social_crm.field_cn_social_message__raw_xml
+#: model_terms:ir.ui.view,arch_db:cn_social_crm.view_cn_social_message_form
+msgid "Decrypted Payload"
+msgstr "解密后的报文"
 
+#. module: cn_social_crm
+#: model:ir.model.fields,field_description:cn_social_crm.field_cn_social_message__direction
+msgid "Direction"
+msgstr "方向"
+
+#. module: cn_social_crm
+#: model_terms:ir.ui.view,arch_db:cn_social_crm.view_cn_social_crm_settings_form
 msgid "Discard"
 msgstr "放弃"
 
-msgid "Search Social Messages"
-msgstr "搜索社交消息"
+#. module: cn_social_crm
+#: model:ir.model.fields,help:cn_social_crm.field_res_config_settings__cn_social_wecom_aes_key
+msgid ""
+"EncodingAESKey configured in the WeCom application receive-message "
+"configuration."
+msgstr "在企业微信应用接收消息配置中填写的 EncodingAESKey。"
 
-msgid "Processed"
-msgstr "已处理"
+#. module: cn_social_crm
+#: model:ir.model.fields.selection,name:cn_social_crm.selection__cn_social_message__status__error
+#: model_terms:ir.ui.view,arch_db:cn_social_crm.view_cn_social_message_search
+msgid "Error"
+msgstr "错误"
 
+#. module: cn_social_crm
+#: model:ir.model.fields,field_description:cn_social_crm.field_cn_social_message__error_message
+msgid "Error Message"
+msgstr "错误信息"
+
+#. module: cn_social_crm
+#: model:ir.model.fields,field_description:cn_social_crm.field_cn_social_message__event
+msgid "Event"
+msgstr "事件"
+
+#. module: cn_social_crm
+#: model:ir.model.fields,field_description:cn_social_crm.field_cn_social_message__event_key
+msgid "Event Key"
+msgstr "事件 Key"
+
+#. module: cn_social_crm
+#. odoo-python
+#: code:addons/cn_social_crm/models/social_message.py:0
+msgid "Event key: %s"
+msgstr "事件 Key：%s"
+
+#. module: cn_social_crm
+#: model:ir.model.fields,field_description:cn_social_crm.field_cn_social_message__external_message_id
+msgid "External Message ID"
+msgstr "外部消息 ID"
+
+#. module: cn_social_crm
+#: model:ir.model.fields,field_description:cn_social_crm.field_cn_social_message__external_user_id
+msgid "External User ID"
+msgstr "外部用户 ID"
+
+#. module: cn_social_crm
+#. odoo-python
+#: code:addons/cn_social_crm/models/social_message.py:0
+msgid "External user: %s"
+msgstr "外部用户：%s"
+
+#. module: cn_social_crm
+#: model:ir.model.fields.selection,name:cn_social_crm.selection__cn_social_message__status__ignored
+msgid "Ignored"
+msgstr "已忽略"
+
+#. module: cn_social_crm
+#: model:ir.model.fields.selection,name:cn_social_crm.selection__cn_social_message__direction__inbound
+msgid "Inbound"
+msgstr "入站"
+
+#. module: cn_social_crm
+#: model:ir.ui.menu,name:cn_social_crm.menu_cn_social_messages
+msgid "Inbound Messages"
+msgstr "社交消息记录"
+
+#. module: cn_social_crm
+#: model:ir.model,name:cn_social_crm.model_cn_social_message
+msgid "Inbound Social Message"
+msgstr "入站社交消息"
+
+#. module: cn_social_crm
+#: model:ir.actions.act_window,name:cn_social_crm.action_cn_social_message
+msgid "Inbound Social Messages"
+msgstr "社交消息记录"
+
+#. module: cn_social_crm
+#: model:ir.model,name:cn_social_crm.model_crm_lead
+msgid "Lead"
+msgstr "线索"
+
+#. module: cn_social_crm
+#: model_terms:ir.ui.view,arch_db:cn_social_crm.view_cn_social_crm_settings_form
+msgid "Lead Automation"
+msgstr "线索自动化"
+
+#. module: cn_social_crm
+#: model:ir.model.fields,field_description:cn_social_crm.field_cn_social_message__msg_type
+msgid "Message Type"
+msgstr "消息类型"
+
+#. module: cn_social_crm
+#. odoo-python
+#: code:addons/cn_social_crm/models/social_message.py:0
+msgid "New WeChat follower: %s"
+msgstr "新微信粉丝：%s"
+
+#. module: cn_social_crm
+#: model_terms:ir.actions.act_window,help:cn_social_crm.action_cn_social_message
+msgid "No social messages yet"
+msgstr "暂无社交消息"
+
+#. module: cn_social_crm
+#: model_terms:ir.ui.view,arch_db:cn_social_crm.view_cn_social_message_search
 msgid "Official Account"
 msgstr "公众号"
 
+#. module: cn_social_crm
+#: model:ir.model.fields,field_description:cn_social_crm.field_res_config_settings__cn_social_oa_token
+msgid "Official Account Callback Token"
+msgstr "公众号回调 Token"
+
+#. module: cn_social_crm
+#: model:ir.model.fields,field_description:cn_social_crm.field_res_config_settings__cn_social_oa_aes_key
+msgid "Official Account EncodingAESKey"
+msgstr "公众号 EncodingAESKey"
+
+#. module: cn_social_crm
+#: model:ir.model.fields.selection,name:cn_social_crm.selection__cn_social_message__direction__outbound
+msgid "Outbound"
+msgstr "出站"
+
+#. module: cn_social_crm
+#: model:ir.model.fields,field_description:cn_social_crm.field_cn_social_message__partner_id
+msgid "Partner"
+msgstr "客户/联系人"
+
+#. module: cn_social_crm
+#: model:ir.model.fields,field_description:cn_social_crm.field_cn_social_message__platform
+#: model_terms:ir.ui.view,arch_db:cn_social_crm.view_cn_social_message_search
+msgid "Platform"
+msgstr "平台"
+
+#. module: cn_social_crm
+#. odoo-python
+#: code:addons/cn_social_crm/models/social_message.py:0
+msgid "Platform: %s"
+msgstr "平台：%s"
+
+#. module: cn_social_crm
+#: model:ir.model.fields.selection,name:cn_social_crm.selection__cn_social_message__status__processed
+#: model_terms:ir.ui.view,arch_db:cn_social_crm.view_cn_social_message_search
+msgid "Processed"
+msgstr "已处理"
+
+#. module: cn_social_crm
+#: model:ir.model.fields,field_description:cn_social_crm.field_cn_social_message__processed_at
+msgid "Processed At"
+msgstr "处理时间"
+
+#. module: cn_social_crm
+#: model_terms:ir.ui.view,arch_db:cn_social_crm.view_cn_social_message_form
+msgid "Processing Error"
+msgstr "处理错误"
+
+#. module: cn_social_crm
+#: model:ir.model.fields.selection,name:cn_social_crm.selection__cn_social_message__status__received
+msgid "Received"
+msgstr "已接收"
+
+#. module: cn_social_crm
+#: model:ir.model.fields,field_description:cn_social_crm.field_cn_social_message__received_at
+msgid "Received At"
+msgstr "接收时间"
+
+#. module: cn_social_crm
+#: model_terms:ir.ui.view,arch_db:cn_social_crm.view_cn_social_message_search
 msgid "Received Date"
 msgstr "接收日期"
+
+#. module: cn_social_crm
+#. odoo-python
+#: code:addons/cn_social_crm/models/social_message.py:0
+msgid "Received at: %s"
+msgstr "接收时间：%s"
+
+#. module: cn_social_crm
+#: model:ir.model.fields,field_description:cn_social_crm.field_cn_social_message__external_to
+msgid "Receiver Account"
+msgstr "接收账号"
+
+#. module: cn_social_crm
+#. odoo-python
+#: code:addons/cn_social_crm/models/social_message.py:0
+msgid "Receiver: %s"
+msgstr "接收账号：%s"
+
+#. module: cn_social_crm
+#: model_terms:ir.ui.view,arch_db:cn_social_crm.view_cn_social_crm_settings_form
+msgid "Required for compatible or safe encryption mode."
+msgstr "兼容模式或安全加密模式下必填。"
+
+#. module: cn_social_crm
+#: model:ir.model.fields,help:cn_social_crm.field_res_config_settings__cn_social_oa_aes_key
+msgid ""
+"Required only when the Official Account callback uses compatible or safe "
+"encryption mode."
+msgstr "仅当公众号回调使用兼容模式或安全加密模式时需要填写。"
+
+#. module: cn_social_crm
+#: model_terms:ir.ui.view,arch_db:cn_social_crm.view_cn_social_crm_settings_form
+msgid "Save"
+msgstr "保存"
+
+#. module: cn_social_crm
+#: model_terms:ir.ui.view,arch_db:cn_social_crm.view_cn_social_message_search
+msgid "Search Social Messages"
+msgstr "搜索社交消息"
+
+#. module: cn_social_crm
+#: model:ir.ui.menu,name:cn_social_crm.menu_cn_social_crm_root
+#: model_terms:ir.ui.view,arch_db:cn_social_crm.view_cn_social_crm_settings_form
+msgid "Social CRM"
+msgstr "社交 CRM"
+
+#. module: cn_social_crm
+#: model:ir.module.module,shortdesc:base.module_cn_social_crm
+msgid "Social CRM Leads (WeChat OA / WeCom)"
+msgstr "社交 CRM 线索（微信公众号 / 企业微信）"
+
+#. module: cn_social_crm
+#: model_terms:ir.ui.view,arch_db:cn_social_crm.view_cn_social_crm_settings_form
+msgid "Social CRM Settings"
+msgstr "社交 CRM 设置"
+
+#. module: cn_social_crm
+#: model:ir.actions.act_window,name:cn_social_crm.action_cn_social_crm_settings
+#: model:ir.ui.menu,name:cn_social_crm.menu_cn_social_settings
+msgid "Social Integration Settings"
+msgstr "社交集成设置"
+
+#. module: cn_social_crm
+#: model_terms:ir.ui.view,arch_db:cn_social_crm.view_cn_social_message_form
+msgid "Social Message"
+msgstr "社交消息"
+
+#. module: cn_social_crm
+#: model:ir.model.fields,field_description:cn_social_crm.field_crm_lead__social_message_count
+msgid "Social Message Count"
+msgstr "社交消息数量"
+
+#. module: cn_social_crm
+#: model:ir.model.fields,field_description:cn_social_crm.field_crm_lead__social_message_ids
+#: model_terms:ir.ui.view,arch_db:cn_social_crm.view_cn_social_message_list
+#: model_terms:ir.ui.view,arch_db:cn_social_crm.view_crm_lead_form_social
+msgid "Social Messages"
+msgstr "社交消息"
+
+#. module: cn_social_crm
+#. odoo-python
+#: code:addons/cn_social_crm/models/social_message.py:0
+msgid "Social message"
+msgstr "社交消息"
+
+#. module: cn_social_crm
+#: model:ir.model.fields,field_description:cn_social_crm.field_cn_social_message__status
+#: model_terms:ir.ui.view,arch_db:cn_social_crm.view_cn_social_message_search
+msgid "Status"
+msgstr "状态"
+
+#. module: cn_social_crm
+#: model_terms:ir.ui.view,arch_db:cn_social_crm.view_cn_social_crm_settings_form
+msgid "Token"
+msgstr "Token"
+
+#. module: cn_social_crm
+#: model:ir.model.fields,help:cn_social_crm.field_res_config_settings__cn_social_oa_token
+msgid "Token configured in the WeChat Official Account server configuration."
+msgstr "微信公众号服务器配置中的 Token。"
+
+#. module: cn_social_crm
+#: model:ir.model.fields,help:cn_social_crm.field_res_config_settings__cn_social_wecom_token
+msgid ""
+"Token configured in the WeCom application receive-message configuration."
+msgstr "企业微信应用接收消息配置中的 Token。"
+
+#. module: cn_social_crm
+#. odoo-python
+#: code:addons/cn_social_crm/models/social_message.py:0
+msgid "Type/Event: %s / %s"
+msgstr "类型/事件：%s / %s"
+
+#. module: cn_social_crm
+#: model_terms:ir.ui.view,arch_db:cn_social_crm.view_cn_social_message_form
+msgid "View CRM Lead"
+msgstr "查看 CRM 线索"
+
+#. module: cn_social_crm
+#: model:ir.model.fields.selection,name:cn_social_crm.selection__cn_social_message__platform__wechat_oa
+msgid "WeChat Official Account"
+msgstr "微信公众号"
+
+#. module: cn_social_crm
+#: model_terms:ir.ui.view,arch_db:cn_social_crm.view_cn_social_crm_settings_form
+msgid "WeChat Official Account Callback"
+msgstr "微信公众号回调"
+
+#. module: cn_social_crm
+#: model_terms:ir.actions.act_window,help:cn_social_crm.action_cn_social_message
+msgid "WeChat Official Account and WeCom callbacks will appear here."
+msgstr "微信公众号和企业微信回调消息将显示在这里。"
+
+#. module: cn_social_crm
+#: model:ir.module.module,summary:base.module_cn_social_crm
+msgid "WeChat Official Account and WeCom inbound messages to CRM leads"
+msgstr "微信公众号和企业微信入站消息自动生成 CRM 线索"
+
+#. module: cn_social_crm
+#. odoo-python
+#: code:addons/cn_social_crm/models/social_message.py:0
+msgid "WeChat event: %s"
+msgstr "微信事件：%s"
+
+#. module: cn_social_crm
+#. odoo-python
+#: code:addons/cn_social_crm/models/social_message.py:0
+msgid "WeChat message"
+msgstr "微信消息"
+
+#. module: cn_social_crm
+#. odoo-python
+#: code:addons/cn_social_crm/models/social_message.py:0
+msgid "WeChat scan event: %s"
+msgstr "微信扫码事件：%s"
+
+#. module: cn_social_crm
+#: model:ir.model.fields.selection,name:cn_social_crm.selection__cn_social_message__platform__wecom
+#: model_terms:ir.ui.view,arch_db:cn_social_crm.view_cn_social_message_search
+msgid "WeCom"
+msgstr "企业微信"
+
+#. module: cn_social_crm
+#: model_terms:ir.ui.view,arch_db:cn_social_crm.view_cn_social_crm_settings_form
+msgid "WeCom Callback"
+msgstr "企业微信回调"
+
+#. module: cn_social_crm
+#: model:ir.model.fields,field_description:cn_social_crm.field_res_config_settings__cn_social_wecom_token
+msgid "WeCom Callback Token"
+msgstr "企业微信回调 Token"
+
+#. module: cn_social_crm
+#: model:ir.model.fields,field_description:cn_social_crm.field_res_config_settings__cn_social_wecom_aes_key
+msgid "WeCom EncodingAESKey"
+msgstr "企业微信 EncodingAESKey"
