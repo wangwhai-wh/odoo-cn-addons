@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_cn_social_crm_root"
+              name="Social CRM"
+              parent="crm.crm_menu_root"
+              sequence="60"/>
+
+    <menuitem id="menu_cn_social_messages"
+              name="Inbound Messages"
+              parent="menu_cn_social_crm_root"
+              action="action_cn_social_message"
+              sequence="10"/>
+
+    <menuitem id="menu_cn_social_settings"
+              name="Social Integration Settings"
+              parent="menu_cn_social_crm_root"
+              action="action_cn_social_crm_settings"
+              groups="base.group_system"
+              sequence="100"/>
+</odoo>

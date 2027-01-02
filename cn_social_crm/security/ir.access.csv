@@ -1,0 +1,3 @@
+id,name,model_id,group_id/id,operation,domain
+access_cn_social_message_sales,cn.social.message sales user,cn.social.message,sales_team.group_sale_salesman,cru,
+access_cn_social_message_manager,cn.social.message sales manager,cn.social.message,sales_team.group_sale_manager,crud,

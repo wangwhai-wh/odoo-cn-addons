@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="utm_source_wechat_oa" model="utm.source">
+            <field name="name">WeChat Official Account</field>
+        </record>
+        <record id="utm_source_wecom" model="utm.source">
+            <field name="name">WeCom</field>
+        </record>
+    </data>
+</odoo>

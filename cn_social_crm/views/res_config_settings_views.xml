@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_cn_social_crm_settings_form" model="ir.ui.view">
+        <field name="name">cn.social.crm.settings.form</field>
+        <field name="model">res.config.settings</field>
+        <field name="arch" type="xml">
+            <form string="Social CRM Settings" js_class="base_settings">
+                <header>
+                    <button name="execute" type="object" string="Save"
+                            class="btn-primary"/>
+                    <button name="cancel" type="object" string="Discard"
+                            class="btn-secondary"/>
+                </header>
+                <sheet>
+                    <app string="Social CRM" name="cn_social_crm">
+                        <block title="Lead Automation">
+                            <setting string="Create leads automatically"
+                                     help="Create CRM leads for text messages and new-follower/scan events.">
+                                <field name="cn_social_auto_create_lead"/>
+                            </setting>
+                        </block>
+                        <block title="WeChat Official Account Callback">
+                            <setting string="Callback URL">
+                                <span class="text-muted">/cn_social_crm/webhook/wechat_oa</span>
+                            </setting>
+                            <setting string="Token">
+                                <field name="cn_social_oa_token"/>
+                            </setting>
+                            <setting string="EncodingAESKey"
+                                     help="Required for compatible or safe encryption mode.">
+                                <field name="cn_social_oa_aes_key" password="True"/>
+                            </setting>
+                            <setting string="Credentials">
+                                <span class="text-muted">AppID/AppSecret are shared with the installed WeChat login settings.</span>
+                            </setting>
+                        </block>
+                        <block title="WeCom Callback">
+                            <setting string="Callback URL">
+                                <span class="text-muted">/cn_social_crm/webhook/wecom</span>
+                            </setting>
+                            <setting string="Token">
+                                <field name="cn_social_wecom_token"/>
+                            </setting>
+                            <setting string="EncodingAESKey">
+                                <field name="cn_social_wecom_aes_key" password="True"/>
+                            </setting>
+                            <setting string="Credentials">
+                                <span class="text-muted">CorpID/Secret are shared with the installed WeCom login settings.</span>
+                            </setting>
+                        </block>
+                    </app>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_cn_social_crm_settings" model="ir.actions.act_window">
+        <field name="name">Social Integration Settings</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="target">current</field>
+        <field name="context">{'module': 'cn_social_crm'}</field>
+    </record>
+</odoo>
