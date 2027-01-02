@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="channel_social_wechat_oa" model="cn.lead.channel">
+            <field name="name">WeChat Official Account</field>
+            <field name="code">social_wechat_oa</field>
+            <field name="channel_type">wechat_oa</field>
+            <field name="source_id" ref="cn_social_crm.utm_source_wechat_oa"/>
+            <field name="assignment_type">manual</field>
+        </record>
+        <record id="channel_social_wecom" model="cn.lead.channel">
+            <field name="name">WeCom</field>
+            <field name="code">social_wecom</field>
+            <field name="channel_type">wecom</field>
+            <field name="source_id" ref="cn_social_crm.utm_source_wecom"/>
+            <field name="assignment_type">manual</field>
+        </record>
+    </data>
+</odoo>

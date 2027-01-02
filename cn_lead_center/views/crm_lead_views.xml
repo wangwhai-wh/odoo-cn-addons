@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_crm_lead_form_lead_center" model="ir.ui.view">
+        <field name="name">crm.lead.form.lead.center</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_lead_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_acquisition_events" type="object"
+                        class="oe_stat_button" icon="fa-bolt"
+                        invisible="acquisition_event_count == 0">
+                    <field name="acquisition_event_count" widget="statinfo"
+                           string="Acquisition Events"/>
+                </button>
+                <button name="action_view_first_visit" type="object"
+                        class="oe_stat_button" icon="fa-eye"
+                        invisible="not first_visit_id">
+                    <span class="o_stat_text">First Visit</span>
+                </button>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="Lead Center" name="lead_center_page">
+                    <group>
+                        <group string="Attribution">
+                            <field name="acquisition_channel_id"/>
+                            <field name="first_touch_at"/>
+                            <field name="first_visit_id"/>
+                            <field name="referral_id"/>
+                        </group>
+                        <group string="Response SLA">
+                            <field name="sla_state"/>
+                            <field name="sla_deadline"/>
+                            <field name="first_response_at"/>
+                            <field name="sla_overdue"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_crm_lead_assignment_kanban" model="ir.ui.view">
+        <field name="name">crm.lead.assignment.kanban</field>
+        <field name="model">crm.lead</field>
+        <field name="arch" type="xml">
+            <kanban string="Lead Assignment Board" default_group_by="user_id"
+                    class="o_kanban_small_column" quick_create="false">
+                <field name="name"/>
+                <field name="user_id"/>
+                <field name="acquisition_channel_id"/>
+                <field name="sla_state"/>
+                <field name="sla_deadline"/>
+                <field name="first_response_at"/>
+                <field name="referral_id"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex justify-content-between">
+                            <strong class="o_kanban_record_title"><field name="name"/></strong>
+                        </div>
+                        <div class="mt-2 text-muted">
+                            <field name="acquisition_channel_id"/>
+                        </div>
+                        <div class="mt-1">
+                            <span class="badge text-bg-warning"
+                                  t-if="record.sla_state.raw_value === 'pending'">待响应</span>
+                            <span class="badge text-bg-danger"
+                                  t-if="record.sla_state.raw_value === 'overdue'">已超时</span>
+                            <span class="badge text-bg-success"
+                                  t-if="record.sla_state.raw_value === 'met'">已达标</span>
+                            <span class="badge text-bg-secondary"
+                                  t-if="record.sla_state.raw_value === 'late'">延迟响应</span>
+                        </div>
+                        <div class="mt-2 small text-muted">
+                            Deadline: <field name="sla_deadline"/>
+                        </div>
+                        <div class="mt-1 small">
+                            <field name="referral_id"/>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="action_cn_lead_assignment_board" model="ir.actions.act_window">
+        <field name="name">Assignment Board</field>
+        <field name="res_model">crm.lead</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="domain">[('type','=','lead'),('active','=',True)]</field>
+        <field name="context">{'default_type': 'lead'}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No pending leads</p>
+        </field>
+    </record>
+</odoo>

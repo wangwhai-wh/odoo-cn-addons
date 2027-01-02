@@ -1,0 +1,635 @@
+# Chinese translations for cn_lead_center.
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"POT-Creation-Date: 2027-01-02 00:00+0800\n"
+"PO-Revision-Date: 2027-01-02 00:00+0800\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. module: cn_lead_center
+msgid "Lead Acquisition Center"
+msgstr "获客中心"
+
+#. module: cn_lead_center
+msgid "Lead Center"
+msgstr "获客中心"
+
+#. module: cn_lead_center
+msgid "Channels"
+msgstr "获客渠道"
+
+#. module: cn_lead_center
+msgid "Acquisition Channels"
+msgstr "获客渠道"
+
+#. module: cn_lead_center
+msgid "Acquisition Events"
+msgstr "获客事件"
+
+#. module: cn_lead_center
+msgid "Acquisition Event"
+msgstr "获客事件"
+
+#. module: cn_lead_center
+msgid "Channel Name"
+msgstr "渠道名称"
+
+#. module: cn_lead_center
+msgid "Tracking Code"
+msgstr "追踪码"
+
+#. module: cn_lead_center
+msgid "Channel Type"
+msgstr "渠道类型"
+
+#. module: cn_lead_center
+msgid "UTM Source"
+msgstr "UTM 来源"
+
+#. module: cn_lead_center
+msgid "UTM Medium"
+msgstr "UTM 媒介"
+
+#. module: cn_lead_center
+msgid "UTM Campaign"
+msgstr "UTM 活动"
+
+#. module: cn_lead_center
+msgid "Sales Team"
+msgstr "销售团队"
+
+#. module: cn_lead_center
+msgid "Assignment Mode"
+msgstr "分配方式"
+
+#. module: cn_lead_center
+msgid "Manual Assignment"
+msgstr "人工分配"
+
+#. module: cn_lead_center
+msgid "Fixed Owner"
+msgstr "固定负责人"
+
+#. module: cn_lead_center
+msgid "Round Robin"
+msgstr "轮询分配"
+
+#. module: cn_lead_center
+msgid "Round-robin Salespersons"
+msgstr "轮询销售人员"
+
+#. module: cn_lead_center
+msgid "Last Assigned User"
+msgstr "最近分配人"
+
+#. module: cn_lead_center
+msgid "Events"
+msgstr "事件"
+
+#. module: cn_lead_center
+msgid "Leads"
+msgstr "线索"
+
+#. module: cn_lead_center
+msgid "Event Type"
+msgstr "事件类型"
+
+#. module: cn_lead_center
+msgid "Form Submission"
+msgstr "表单提交"
+
+#. module: cn_lead_center
+msgid "QR Code Scan"
+msgstr "二维码扫描"
+
+#. module: cn_lead_center
+msgid "Referral"
+msgstr "转介绍"
+
+#. module: cn_lead_center
+msgid "Platform API"
+msgstr "平台 API"
+
+#. module: cn_lead_center
+msgid "Social Message"
+msgstr "社交消息"
+
+#. module: cn_lead_center
+msgid "Customer Name"
+msgstr "客户姓名"
+
+#. module: cn_lead_center
+msgid "Phone"
+msgstr "电话"
+
+#. module: cn_lead_center
+msgid "Email"
+msgstr "邮箱"
+
+#. module: cn_lead_center
+msgid "Company"
+msgstr "公司"
+
+#. module: cn_lead_center
+msgid "Demand / Message"
+msgstr "需求/消息"
+
+#. module: cn_lead_center
+msgid "Raw Payload"
+msgstr "原始报文"
+
+#. module: cn_lead_center
+msgid "CRM Lead"
+msgstr "CRM 线索"
+
+#. module: cn_lead_center
+msgid "View CRM Lead"
+msgstr "查看 CRM 线索"
+
+#. module: cn_lead_center
+msgid "Acquisition Channel"
+msgstr "获客渠道"
+
+#. module: cn_lead_center
+msgid "Normalized Phone"
+msgstr "标准化手机号"
+
+#. module: cn_lead_center
+msgid "First Touch At"
+msgstr "首次触达时间"
+
+#. module: cn_lead_center
+msgid "Acquisition Event Count"
+msgstr "获客事件数"
+
+#. module: cn_lead_center
+msgid "First Visit"
+msgstr "首次访问"
+
+#. module: cn_lead_center
+msgid "Referral Rewards"
+msgstr "推荐奖励"
+
+#. module: cn_lead_center
+msgid "First Response Deadline"
+msgstr "首次响应截止时间"
+
+#. module: cn_lead_center
+msgid "First Response At"
+msgstr "首次响应时间"
+
+#. module: cn_lead_center
+msgid "SLA Overdue"
+msgstr "SLA 超时"
+
+#. module: cn_lead_center
+msgid "SLA State"
+msgstr "SLA 状态"
+
+#. module: cn_lead_center
+msgid "No SLA"
+msgstr "未设置 SLA"
+
+#. module: cn_lead_center
+msgid "Pending"
+msgstr "待响应"
+
+#. module: cn_lead_center
+msgid "Met"
+msgstr "已按时响应"
+
+#. module: cn_lead_center
+msgid "Late"
+msgstr "超时后响应"
+
+#. module: cn_lead_center
+msgid "Overdue"
+msgstr "已超时"
+
+#. module: cn_lead_center
+msgid "Adapter Name"
+msgstr "适配器名称"
+
+#. module: cn_lead_center
+msgid "Type"
+msgstr "类型"
+
+#. module: cn_lead_center
+msgid "Default Channel"
+msgstr "默认渠道"
+
+#. module: cn_lead_center
+msgid "URL Token"
+msgstr "URL 令牌"
+
+#. module: cn_lead_center
+msgid "Signing Secret"
+msgstr "签名密钥"
+
+#. module: cn_lead_center
+msgid "Webhook URL"
+msgstr "Webhook 地址"
+
+#. module: cn_lead_center
+msgid "Last Received At"
+msgstr "最近接收时间"
+
+#. module: cn_lead_center
+msgid "First Response SLA (minutes)"
+msgstr "首次响应 SLA（分钟）"
+
+#. module: cn_lead_center
+msgid "Landing URL"
+msgstr "落地页 URL"
+
+#. module: cn_lead_center
+msgid "Poster Title"
+msgstr "海报标题"
+
+#. module: cn_lead_center
+msgid "Poster Subtitle"
+msgstr "海报副标题"
+
+#. module: cn_lead_center
+msgid "Tracking Link"
+msgstr "追踪链接"
+
+#. module: cn_lead_center
+msgid "QR Image URL"
+msgstr "二维码图片 URL"
+
+#. module: cn_lead_center
+msgid "Period Ad Cost"
+msgstr "周期广告成本"
+
+#. module: cn_lead_center
+msgid "Currency"
+msgstr "币种"
+
+#. module: cn_lead_center
+msgid "Visits"
+msgstr "访问量"
+
+#. module: cn_lead_center
+msgid "Adapters"
+msgstr "适配器"
+
+#. module: cn_lead_center
+msgid "Won Revenue"
+msgstr "赢单收入"
+
+#. module: cn_lead_center
+msgid "Lead-to-Won Rate (%)"
+msgstr "线索赢单率（%）"
+
+#. module: cn_lead_center
+msgid "Cost per Lead"
+msgstr "单线索成本"
+
+#. module: cn_lead_center
+msgid "ROI (%)"
+msgstr "ROI（%）"
+
+#. module: cn_lead_center
+msgid "Tracking code only allows letters, digits, '-' and '_' (2-40 chars)."
+msgstr "追踪码只能包含字母、数字、短横线和下划线，长度为 2-40 个字符。"
+
+#. module: cn_lead_center
+msgid "CRM Leads"
+msgstr "CRM 线索"
+
+#. module: cn_lead_center
+msgid "Summary"
+msgstr "汇总"
+
+#. module: cn_lead_center
+msgid "Channel"
+msgstr "渠道"
+
+#. module: cn_lead_center
+msgid "External Event ID"
+msgstr "外部事件 ID"
+
+#. module: cn_lead_center
+msgid "External User ID"
+msgstr "外部用户 ID"
+
+#. module: cn_lead_center
+msgid "Referrer"
+msgstr "来源页面"
+
+#. module: cn_lead_center
+msgid "Status"
+msgstr "状态"
+
+#. module: cn_lead_center
+msgid "Error Message"
+msgstr "错误信息"
+
+#. module: cn_lead_center
+msgid "Received At"
+msgstr "接收时间"
+
+#. module: cn_lead_center
+msgid "Processed At"
+msgstr "处理时间"
+
+#. module: cn_lead_center
+msgid "Visit"
+msgstr "访问"
+
+#. module: cn_lead_center
+msgid "Inbound Adapter"
+msgstr "入站适配器"
+
+#. module: cn_lead_center
+msgid "Inbound lead"
+msgstr "入站线索"
+
+#. module: cn_lead_center
+msgid "Channel: %s (%s)"
+msgstr "渠道：%s（%s）"
+
+#. module: cn_lead_center
+msgid "Customer"
+msgstr "客户"
+
+#. module: cn_lead_center
+msgid "Referral Code"
+msgstr "推荐码"
+
+#. module: cn_lead_center
+msgid "%s: %s"
+msgstr "%s：%s"
+
+#. module: cn_lead_center
+msgid "Landing: %s"
+msgstr "落地页：%s"
+
+#. module: cn_lead_center
+msgid "Referrer Name"
+msgstr "推荐人姓名"
+
+#. module: cn_lead_center
+msgid "Referral Channel"
+msgstr "推荐渠道"
+
+#. module: cn_lead_center
+msgid "Referrer Phone"
+msgstr "推荐人电话"
+
+#. module: cn_lead_center
+msgid "Note"
+msgstr "备注"
+
+#. module: cn_lead_center
+msgid "Reward per Won Lead"
+msgstr "每赢单一单奖励"
+
+#. module: cn_lead_center
+msgid "Referred Leads"
+msgstr "推荐线索"
+
+#. module: cn_lead_center
+msgid "Rewards"
+msgstr "奖励"
+
+#. module: cn_lead_center
+msgid "Paid Reward Amount"
+msgstr "已发放奖励金额"
+
+#. module: cn_lead_center
+msgid "Referral URL"
+msgstr "推荐链接"
+
+#. module: cn_lead_center
+msgid "Won Lead"
+msgstr "赢单线索"
+
+#. module: cn_lead_center
+msgid "Reward Amount"
+msgstr "奖励金额"
+
+#. module: cn_lead_center
+msgid "Conversion Time"
+msgstr "转化时间"
+
+#. module: cn_lead_center
+msgid "Approved At"
+msgstr "审核时间"
+
+#. module: cn_lead_center
+msgid "Paid At"
+msgstr "发放时间"
+
+#. module: cn_lead_center
+msgid "Referral code allows letters, digits, '-' and '_' (3-40 chars)."
+msgstr "推荐码只能包含字母、数字、短横线和下划线，长度为 3-40 个字符。"
+
+#. module: cn_lead_center
+msgid "New acquisition message merged by lead center:<br/>%s"
+msgstr "获客中心归并的新消息：<br/>%s"
+
+#. module: cn_lead_center
+msgid "Visit Key"
+msgstr "访问标识"
+
+#. module: cn_lead_center
+msgid "Visited At"
+msgstr "访问时间"
+
+#. module: cn_lead_center
+msgid "UTM Content"
+msgstr "UTM 内容"
+
+#. module: cn_lead_center
+msgid "UTM Term"
+msgstr "UTM 关键词"
+
+#. module: cn_lead_center
+msgid "Visitor Hash"
+msgstr "访客哈希"
+
+#. module: cn_lead_center
+msgid "User Agent"
+msgstr "用户代理"
+
+#. module: cn_lead_center
+msgid "First-touch Leads"
+msgstr "首次触达线索"
+
+#. module: cn_lead_center
+msgid "CRM lead linked by Lead Center: <a href='#id=%s&model=crm.lead'>%s</a>"
+msgstr "获客中心已关联 CRM 线索：<a href='#id=%s&model=crm.lead'>%s</a>"
+
+#. module: cn_lead_center
+msgid "Lead Center: mark overdue first response SLA"
+msgstr "获客中心：标记首次响应 SLA 超时"
+
+#. module: cn_lead_center
+msgid "WeChat Official Account"
+msgstr "微信公众号"
+
+#. module: cn_lead_center
+msgid "WeCom"
+msgstr "企业微信"
+
+#. module: cn_lead_center
+msgid "Attribution"
+msgstr "归因"
+
+#. module: cn_lead_center
+msgid "Response SLA"
+msgstr "响应 SLA"
+
+#. module: cn_lead_center
+msgid "Lead Assignment Board"
+msgstr "线索分配看板"
+
+#. module: cn_lead_center
+msgid "Assignment Board"
+msgstr "分配看板"
+
+#. module: cn_lead_center
+msgid "Lead API Adapters"
+msgstr "线索 API 适配器"
+
+#. module: cn_lead_center
+msgid "Lead API Adapter"
+msgstr "线索 API 适配器"
+
+#. module: cn_lead_center
+msgid "Reset URL Token"
+msgstr "重置 URL 令牌"
+
+#. module: cn_lead_center
+msgid "API Adapters"
+msgstr "API 适配器"
+
+#. module: cn_lead_center
+msgid "Open QR Poster"
+msgstr "打开二维码海报"
+
+#. module: cn_lead_center
+msgid "QR Poster Copy"
+msgstr "复制海报链接"
+
+#. module: cn_lead_center
+msgid "Assignment"
+msgstr "分配"
+
+#. module: cn_lead_center
+msgid "Cost and ROI"
+msgstr "成本与 ROI"
+
+#. module: cn_lead_center
+msgid "Search Channels"
+msgstr "搜索渠道"
+
+#. module: cn_lead_center
+msgid "Active"
+msgstr "启用"
+
+#. module: cn_lead_center
+msgid "Team"
+msgstr "团队"
+
+#. module: cn_lead_center
+msgid "Processing Error"
+msgstr "处理错误"
+
+#. module: cn_lead_center
+msgid "Search Acquisition Events"
+msgstr "搜索获客事件"
+
+#. module: cn_lead_center
+msgid "Processed"
+msgstr "已处理"
+
+#. module: cn_lead_center
+msgid "Error"
+msgstr "错误"
+
+#. module: cn_lead_center
+msgid "Received Date"
+msgstr "接收日期"
+
+#. module: cn_lead_center
+msgid "Referral Partners"
+msgstr "推荐人"
+
+#. module: cn_lead_center
+msgid "Referral Partner"
+msgstr "推荐人"
+
+#. module: cn_lead_center
+msgid "Referral Reward"
+msgstr "推荐奖励"
+
+#. module: cn_lead_center
+msgid "Approve"
+msgstr "审核通过"
+
+#. module: cn_lead_center
+msgid "Mark Paid"
+msgstr "标记已发放"
+
+#. module: cn_lead_center
+msgid "Reject"
+msgstr "驳回"
+
+#. module: cn_lead_center
+msgid "Referral Program"
+msgstr "推荐计划"
+
+#. module: cn_lead_center
+msgid "Channel ROI"
+msgstr "渠道 ROI"
+
+#. module: cn_lead_center
+msgid "Channel ROI Analysis"
+msgstr "渠道 ROI 分析"
+
+#. module: cn_lead_center
+msgid "Channel Visits"
+msgstr "渠道访问"
+
+#. module: cn_lead_center
+msgid "Channel Visit"
+msgstr "渠道访问"
+
+#. module: cn_lead_center
+msgid "Pending Approval"
+msgstr "待审核"
+
+#. module: cn_lead_center
+msgid "Approved"
+msgstr "已审核"
+
+#. module: cn_lead_center
+msgid "Paid"
+msgstr "已发放"
+
+#. module: cn_lead_center
+msgid "Rejected"
+msgstr "已驳回"
+
+#. module: cn_lead_center
+msgid "WeCom Customer Service"
+msgstr "企业微信客服"
+
+#. module: cn_lead_center
+msgid "Advertising Platform Generic Webhook"
+msgstr "广告平台通用 Webhook"
+
+#. module: cn_lead_center
+msgid "Official Website Form"
+msgstr "官网表单"
+
+#. module: cn_lead_center
+msgid "Other Webhook"
+msgstr "其他 Webhook"

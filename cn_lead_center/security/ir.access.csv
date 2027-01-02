@@ -1,0 +1,13 @@
+id,name,model_id,group_id/id,operation,domain
+access_cn_lead_channel_sales,cn.lead.channel sales user,cn.lead.channel,sales_team.group_sale_salesman,"cru",
+access_cn_lead_channel_manager,cn.lead.channel sales manager,cn.lead.channel,sales_team.group_sale_manager,"crud",
+access_cn_lead_event_sales,cn.lead.event sales user,cn.lead.event,sales_team.group_sale_salesman,"cru",
+access_cn_lead_event_manager,cn.lead.event sales manager,cn.lead.event,sales_team.group_sale_manager,"crud",
+access_cn_lead_visit_sales,cn.lead.visit sales user,cn.lead.visit,sales_team.group_sale_salesman,"cru",
+access_cn_lead_visit_manager,cn.lead.visit sales manager,cn.lead.visit,sales_team.group_sale_manager,"crud",
+access_cn_lead_referral_sales,cn.lead.referral sales user,cn.lead.referral,sales_team.group_sale_salesman,"cru",
+access_cn_lead_referral_manager,cn.lead.referral sales manager,cn.lead.referral,sales_team.group_sale_manager,"crud",
+access_cn_lead_reward_sales,cn.lead.reward sales read,cn.lead.reward,sales_team.group_sale_salesman,"r",
+access_cn_lead_reward_manager,cn.lead.reward manager,cn.lead.reward,sales_team.group_sale_manager,"crud",
+access_cn_lead_adapter_sales,cn.lead.adapter sales read,cn.lead.adapter,sales_team.group_sale_salesman,"r",
+access_cn_lead_adapter_manager,cn.lead.adapter manager,cn.lead.adapter,sales_team.group_sale_manager,"crud",

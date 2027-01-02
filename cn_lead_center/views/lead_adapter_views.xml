@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_cn_lead_adapter_list" model="ir.ui.view">
+        <field name="name">cn.lead.adapter.list</field>
+        <field name="model">cn.lead.adapter</field>
+        <field name="arch" type="xml">
+            <list string="Lead API Adapters">
+                <field name="name"/>
+                <field name="adapter_type"/>
+                <field name="channel_id"/>
+                <field name="event_count"/>
+                <field name="last_received_at"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_cn_lead_adapter_form" model="ir.ui.view">
+        <field name="name">cn.lead.adapter.form</field>
+        <field name="model">cn.lead.adapter</field>
+        <field name="arch" type="xml">
+            <form string="Lead API Adapter">
+                <header>
+                    <button name="action_reset_token" type="object" string="Reset URL Token"
+                            class="btn-secondary" confirm="Reset the webhook URL token?"/>
+                    <field name="active" widget="boolean_toggle"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box">
+                        <button name="action_view_events" type="object" class="oe_stat_button" icon="fa-bolt">
+                            <field name="event_count" widget="statinfo" string="Events"/>
+                        </button>
+                    </div>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="adapter_type"/>
+                            <field name="channel_id"/>
+                            <field name="token"/>
+                        </group>
+                        <group>
+                            <field name="secret" password="True"/>
+                            <field name="last_received_at"/>
+                        </group>
+                    </group>
+                    <group string="Webhook URL">
+                        <field name="webhook_url" readonly="1"/>
+                    </group>
+                    <p class="text-muted">
+                        Optional HMAC header: X-Cn-Signature: sha256=&lt;HMAC-SHA256(raw body, secret)&gt;.
+                        Real WeCom customer-service decryption and advertising-platform OAuth/pull APIs require platform credentials and official API specifications.
+                    </p>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_cn_lead_adapter" model="ir.actions.act_window">
+        <field name="name">API Adapters</field>
+        <field name="res_model">cn.lead.adapter</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

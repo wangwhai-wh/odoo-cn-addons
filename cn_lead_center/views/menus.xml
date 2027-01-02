@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_cn_lead_center_root"
+              name="Lead Center"
+              parent="crm.crm_menu_root"
+              sequence="61"/>
+
+    <menuitem id="menu_cn_lead_board"
+              name="Assignment Board"
+              parent="menu_cn_lead_center_root"
+              action="action_cn_lead_assignment_board"
+              sequence="5"/>
+
+    <menuitem id="menu_cn_lead_channels"
+              name="Channels &amp; QR"
+              parent="menu_cn_lead_center_root"
+              action="action_cn_lead_channel"
+              sequence="10"/>
+
+    <menuitem id="menu_cn_lead_events"
+              name="Acquisition Events"
+              parent="menu_cn_lead_center_root"
+              action="action_cn_lead_event"
+              sequence="20"/>
+
+    <menuitem id="menu_cn_lead_visits"
+              name="Visits &amp; Attribution"
+              parent="menu_cn_lead_center_root"
+              action="action_cn_lead_visit"
+              sequence="30"/>
+
+    <menuitem id="menu_cn_lead_referrals"
+              name="Referrals"
+              parent="menu_cn_lead_center_root"
+              action="action_cn_lead_referral"
+              sequence="40"/>
+
+    <menuitem id="menu_cn_lead_rewards"
+              name="Rewards"
+              parent="menu_cn_lead_center_root"
+              action="action_cn_lead_reward"
+              sequence="50"/>
+
+    <menuitem id="menu_cn_lead_adapters"
+              name="API Adapters"
+              parent="menu_cn_lead_center_root"
+              action="action_cn_lead_adapter"
+              sequence="60"/>
+
+    <menuitem id="menu_cn_lead_roi"
+              name="ROI Analysis"
+              parent="menu_cn_lead_center_root"
+              action="action_cn_lead_roi"
+              sequence="70"/>
+</odoo>

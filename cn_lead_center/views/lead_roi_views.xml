@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_cn_lead_channel_roi_graph" model="ir.ui.view">
+        <field name="name">cn.lead.channel.roi.graph</field>
+        <field name="model">cn.lead.channel</field>
+        <field name="arch" type="xml">
+            <graph string="Channel ROI" type="bar">
+                <field name="name" type="row"/>
+                <field name="lead_count" type="measure"/>
+                <field name="won_count" type="measure"/>
+                <field name="won_amount" type="measure"/>
+                <field name="ad_cost" type="measure"/>
+            </graph>
+        </field>
+    </record>
+    <record id="view_cn_lead_channel_roi_pivot" model="ir.ui.view">
+        <field name="name">cn.lead.channel.roi.pivot</field>
+        <field name="model">cn.lead.channel</field>
+        <field name="arch" type="xml">
+            <pivot string="Channel ROI">
+                <field name="channel_type" type="row"/>
+                <field name="name" type="col"/>
+                <field name="visit_count" type="measure"/>
+                <field name="lead_count" type="measure"/>
+                <field name="opportunity_count" type="measure"/>
+                <field name="won_count" type="measure"/>
+                <field name="won_amount" type="measure"/>
+                <field name="ad_cost" type="measure"/>
+                <field name="roi" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+    <record id="action_cn_lead_roi" model="ir.actions.act_window">
+        <field name="name">Channel ROI Analysis</field>
+        <field name="res_model">cn.lead.channel</field>
+        <field name="view_mode">graph,pivot,list</field>
+        <field name="search_view_id" ref="view_cn_lead_channel_search"/>
+    </record>
+</odoo>

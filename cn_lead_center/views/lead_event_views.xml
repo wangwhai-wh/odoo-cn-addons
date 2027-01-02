@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_cn_lead_event_list" model="ir.ui.view">
+        <field name="name">cn.lead.event.list</field>
+        <field name="model">cn.lead.event</field>
+        <field name="arch" type="xml">
+            <list string="Acquisition Events">
+                <field name="received_at"/>
+                <field name="channel_id"/>
+                <field name="event_type"/>
+                <field name="customer_name"/>
+                <field name="phone"/>
+                <field name="company"/>
+                <field name="content"/>
+                <field name="referral_id"/>
+                <field name="status"/>
+                <field name="lead_id"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_cn_lead_event_form" model="ir.ui.view">
+        <field name="name">cn.lead.event.form</field>
+        <field name="model">cn.lead.event</field>
+        <field name="arch" type="xml">
+            <form string="Acquisition Event">
+                <header>
+                    <button name="action_view_lead" type="object"
+                            class="btn-secondary" string="View CRM Lead"
+                            invisible="not lead_id"/>
+                    <field name="status" widget="statusbar"
+                           statusbar_visible="received,processed,ignored,error"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="channel_id"/>
+                            <field name="event_type"/>
+                            <field name="external_event_id"/>
+                            <field name="external_user_id"/>
+                            <field name="adapter_id"/>
+                        </group>
+                        <group>
+                            <field name="customer_name"/>
+                            <field name="phone"/>
+                            <field name="email"/>
+                            <field name="company"/>
+                            <field name="referral_id"/>
+                            <field name="visit_id"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="content" readonly="1"/>
+                        <field name="landing_url" readonly="1"/>
+                        <field name="referrer" readonly="1"/>
+                    </group>
+                    <notebook>
+                        <page string="Raw Payload">
+                            <field name="raw_payload" readonly="1"/>
+                        </page>
+                        <page string="Processing Error" invisible="not error_message">
+                            <field name="error_message" readonly="1"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_cn_lead_event_search" model="ir.ui.view">
+        <field name="name">cn.lead.event.search</field>
+        <field name="model">cn.lead.event</field>
+        <field name="arch" type="xml">
+            <search string="Search Acquisition Events">
+                <field name="name"/>
+                <field name="customer_name"/>
+                <field name="phone"/>
+                <field name="external_user_id"/>
+                <field name="external_event_id"/>
+                <field name="referral_id"/>
+                <filter name="filter_processed" string="Processed"
+                        domain="[('status','=','processed')]"/>
+                <filter name="filter_error" string="Error" domain="[('status','=','error')]"/>
+                <group>
+                    <filter name="group_channel" string="Channel"
+                            context="{'group_by':'channel_id'}"/>
+                    <filter name="group_type" string="Event Type"
+                            context="{'group_by':'event_type'}"/>
+                    <filter name="group_referral" string="Referral"
+                            context="{'group_by':'referral_id'}"/>
+                    <filter name="group_date" string="Received Date"
+                            context="{'group_by':'received_at:day'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_cn_lead_event" model="ir.actions.act_window">
+        <field name="name">Acquisition Events</field>
+        <field name="res_model">cn.lead.event</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_cn_lead_event_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No acquisition events yet</p>
+            <p>Public forms, QR visits, webhooks and normalized social touchpoints appear here.</p>
+        </field>
+    </record>
+</odoo>

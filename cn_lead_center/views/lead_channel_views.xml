@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_cn_lead_channel_list" model="ir.ui.view">
+        <field name="name">cn.lead.channel.list</field>
+        <field name="model">cn.lead.channel</field>
+        <field name="arch" type="xml">
+            <list string="Acquisition Channels">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="channel_type"/>
+                <field name="source_id"/>
+                <field name="assignment_type"/>
+                <field name="owner_id"/>
+                <field name="visit_count"/>
+                <field name="lead_count"/>
+                <field name="won_count"/>
+                <field name="won_amount"/>
+                <field name="roi"/>
+                <field name="active" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_cn_lead_channel_form" model="ir.ui.view">
+        <field name="name">cn.lead.channel.form</field>
+        <field name="model">cn.lead.channel</field>
+        <field name="arch" type="xml">
+            <form string="Acquisition Channel">
+                <header>
+                    <button name="action_open_poster" type="object" class="btn-secondary"
+                            string="Open QR Poster"/>
+                    <field name="active" widget="boolean_toggle"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box">
+                        <button name="action_view_visits" type="object" class="oe_stat_button" icon="fa-eye">
+                            <field name="visit_count" widget="statinfo" string="Visits"/>
+                        </button>
+                        <button name="action_view_events" type="object" class="oe_stat_button" icon="fa-bolt">
+                            <field name="event_count" widget="statinfo" string="Events"/>
+                        </button>
+                        <button name="action_view_leads" type="object" class="oe_stat_button" icon="fa-handshake-o">
+                            <field name="lead_count" widget="statinfo" string="Leads"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="Channel name"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="code"/>
+                            <field name="channel_type"/>
+                            <field name="sequence"/>
+                            <field name="target_url" placeholder="https://example.com/landing"/>
+                            <field name="track_url" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="source_id"/>
+                            <field name="medium_id"/>
+                            <field name="campaign_id"/>
+                            <field name="sla_minutes"/>
+                        </group>
+                    </group>
+                    <group string="QR Poster Copy">
+                        <group>
+                            <field name="poster_title"/>
+                        </group>
+                        <group>
+                            <field name="poster_subtitle"/>
+                        </group>
+                    </group>
+                    <group string="Assignment">
+                        <group>
+                            <field name="assignment_type"/>
+                            <field name="team_id"/>
+                        </group>
+                        <group>
+                            <field name="owner_id" invisible="assignment_type != 'fixed'"/>
+                            <field name="member_ids" widget="many2many_tags"
+                                   invisible="assignment_type != 'round_robin'"/>
+                            <field name="last_assigned_user_id" readonly="1"/>
+                        </group>
+                    </group>
+                    <group string="Cost and ROI">
+                        <group>
+                            <field name="ad_cost"/>
+                            <field name="currency_id"/>
+                        </group>
+                        <group>
+                            <field name="opportunity_count"/>
+                            <field name="won_count"/>
+                            <field name="won_amount"/>
+                            <field name="conversion_rate"/>
+                            <field name="cost_per_lead"/>
+                            <field name="roi"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_cn_lead_channel_search" model="ir.ui.view">
+        <field name="name">cn.lead.channel.search</field>
+        <field name="model">cn.lead.channel</field>
+        <field name="arch" type="xml">
+            <search string="Search Channels">
+                <field name="name"/>
+                <field name="code"/>
+                <field name="source_id"/>
+                <filter name="filter_active" string="Active" domain="[('active','=',True)]"/>
+                <filter name="filter_round_robin" string="Round Robin"
+                        domain="[('assignment_type','=','round_robin')]"/>
+                <group>
+                    <filter name="group_type" string="Type" context="{'group_by':'channel_type'}"/>
+                    <filter name="group_team" string="Team" context="{'group_by':'team_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_cn_lead_channel" model="ir.actions.act_window">
+        <field name="name">Acquisition Channels</field>
+        <field name="res_model">cn.lead.channel</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create your first acquisition channel</p>
+            <p>Use unique tracking codes, QR posters and SLA settings for each source.</p>
+        </field>
+    </record>
+</odoo>
